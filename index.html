@@ -1302,6 +1302,9 @@
   }
   .mGhost.mDanger{color:#b42318;border-color:#f0c8c2}
   .mEditHead{margin-top:6px;cursor:default}
+  .mTag.mWopOk{background:#e3f1e6;color:#1f6336}
+  .mTag.mWopBad{background:#fde4e1;color:#b42318}
+  a.mTag.mBc{background:#fdebe2;color:#a8441a;text-decoration:none}
   .mEditHead:active{transform:none}
 
   /* a phone that chose Desktop view: the way back */
@@ -6021,7 +6024,7 @@ function mOpenEdit(key, zone, jobId){
   mSt = {mode:'edit', key, zone, jobId, people:new Set(a.people), note, date:key, shift:zone};
   mOpenSheet(mDayLabel(key)+(zone === 'all' ? '' : ' · '+M_SHIFT[zone]),
     '<div class="mCard mEditHead"><span class="mBar" style="background:'+mEsc(j.color || '#9aa4ad')+'"></span><div class="mBody">'+
-      '<div class="mName">'+mEsc(j.name)+'</div>'+(j.num ? '<div class="mMeta"><span class="mTag">'+mEsc(j.num)+'</span></div>' : '')+'</div></div>'+
+      '<div class="mName">'+mEsc(j.name)+'</div>'+mEditTags(j, key)+'</div></div>'+
     '<div class="mField"><div class="mLabel">Technicians</div><div class="mChips" id="mShPeople">'+mPeopleHtml(mSt.people)+'</div></div>'+
     '<div class="mField"><div class="mLabel">Note <span class="mOpt">· for this day</span></div>'+
       '<textarea class="mText" id="mShNote" rows="3" placeholder="e.g. Meet the site manager at 7:30">'+mEsc(note)+'</textarea></div>'+
@@ -6029,6 +6032,17 @@ function mOpenEdit(key, zone, jobId){
       '<input class="mDate" id="mShDate" type="date" value="'+key+'" aria-label="Date">'+mSegHtml(zone)+'</div>',
     '<button type="button" class="mGhost mDanger" data-act="remove">Remove</button>'+
     '<button type="button" class="mGo" data-act="save">Save</button>');
+}
+/* PRO number, the BC job card and the WOP: green while valid on this date, red once expired */
+function mEditTags(j, key){
+  const t = [];
+  if(j.num) t.push('<span class="mTag">'+mEsc(j.num)+'</span>');
+  if(j.wop){
+    const bad = isPermitExpired(j, key), d = mDayLabel(j.wop).replace(/^\S+ /, '');
+    t.push('<span class="mTag '+(bad ? 'mWopBad' : 'mWopOk')+'">'+(bad ? 'WOP expired '+d : 'WOP until '+d)+'</span>');
+  }
+  if(j.link) t.push('<a class="mTag mBc" href="'+mEsc(j.link)+'" target="_blank" rel="noopener">Open in BC ↗</a>');
+  return t.length ? '<div class="mMeta">'+t.join('')+'</div>' : '';
 }
 function mDoSave(){
   const st = mSt; if(!st) return;
