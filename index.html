@@ -1110,7 +1110,7 @@
   body.mobile #mobileView{display:block}
   #mobileView{
     max-width:560px;margin:0 auto;
-    padding:0 16px calc(32px + env(safe-area-inset-bottom));
+    padding:0 16px calc(96px + env(safe-area-inset-bottom));
     color:var(--ink);-webkit-text-size-adjust:100%;
   }
   .mTop{
@@ -1156,7 +1156,11 @@
   .mCard{
     display:flex;gap:11px;background:#fff;border-radius:16px;padding:12px 13px;
     box-shadow:0 1px 2px rgba(16,24,32,.06),0 0 0 1px rgba(16,24,32,.05);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform var(--t-fast) var(--ease);
   }
+  .mCard:active{transform:scale(.985)}
+  .mCard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .mCard + .mCard{margin-top:8px}
   .mBar{width:5px;border-radius:3px;flex-shrink:0}
   .mBody{flex:1;min-width:0}
@@ -1169,9 +1173,137 @@
   .mPeople{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
   .mPerson{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef0ef;color:var(--ink)}
   .mNoCrew{font-size:12px;color:var(--grey-3);margin-top:8px}
-  .mEmpty{font-size:13px;color:var(--grey-3);border:1.5px dashed #d3d6d1;border-radius:16px;padding:11px 13px}
+  .mEmpty{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    font-family:inherit;font-size:13px;color:var(--grey-3);text-align:left;
+    background:transparent;border:1.5px dashed #d3d6d1;border-radius:16px;padding:11px 13px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mEmpty .mAdd{font-weight:600;color:var(--accent)}
+  .mEmpty:active{background:#eceeeb}
   .mFoot{margin-top:32px;text-align:center;font-size:13px;line-height:1.8;color:var(--grey-3)}
   .mFoot a{color:var(--grey-1);text-decoration:underline}
+  /* + : book a project */
+  #mFab{
+    position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;
+    width:58px;height:58px;border:none;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font:300 34px/1 'IBM Plex Sans',sans-serif;padding:0 0 3px;
+    box-shadow:0 6px 18px rgba(232,99,43,.38),0 2px 4px rgba(0,0,0,.12);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform var(--t-fast) var(--ease);
+  }
+  #mFab[hidden]{display:none}
+  #mFab:active{transform:scale(.92)}
+  body.mobile #toast{z-index:3000;bottom:calc(90px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+
+  /* bottom sheet: book / change a booking */
+  #mSheet{position:fixed;inset:0;z-index:2600;display:none}
+  #mSheet.open{display:block}
+  body.mSheetOpen{overflow:hidden}
+  .mShade{position:absolute;inset:0;background:rgba(16,24,32,.45);opacity:0;transition:opacity .22s var(--ease)}
+  #mSheet.in .mShade{opacity:1}
+  .mPanel{
+    position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;
+    max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;
+    background:var(--bg);border-radius:22px 22px 0 0;color:var(--ink);
+    box-shadow:0 -10px 30px rgba(0,0,0,.18);
+    transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  #mSheet.in .mPanel{transform:none}
+  .mPanel.tall{height:92vh;height:92dvh}   /* the book sheet: no jumping while the search narrows the list */
+  .mGrab{width:40px;height:5px;border-radius:3px;background:#c9ccc8;margin:8px auto 0;flex-shrink:0}
+  .mPanelHead{display:flex;align-items:center;gap:8px;padding:6px 16px 4px;flex-shrink:0}
+  .mPanelTitle{flex:1;min-width:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .mX{
+    width:34px;height:34px;border:none;border-radius:50%;background:#e4e6e3;color:var(--grey-1);
+    font-size:15px;line-height:1;cursor:pointer;flex-shrink:0;
+  }
+  .mPanelBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px;-webkit-overflow-scrolling:touch}
+  .mPanelFoot{
+    display:flex;gap:8px;flex-shrink:0;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);background:var(--bg);
+  }
+  .mField{margin-top:16px}
+  .mLabel{
+    display:flex;align-items:center;gap:6px;margin-bottom:8px;
+    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-3);
+  }
+  .mLabel .mOpt{font-weight:500;letter-spacing:0;text-transform:none}
+  .mWk{margin-left:auto;display:flex;align-items:center;gap:2px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--grey-1)}
+  .mWk button{width:30px;height:28px;border:none;border-radius:8px;background:none;font-size:18px;color:var(--grey-1);cursor:pointer}
+  .mWk button:active{background:#e4e6e3}
+  .mDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .mDays .mDay.past{opacity:.55}
+  .mDays .mDay.today{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .mDays .mDay.today .dw{color:var(--grey-3)}
+  .mDays .mDay.sel{background:var(--accent);color:#fff;box-shadow:none;opacity:1}
+  .mDays .mDay.sel .dw, .mDays .mDay.sel.hol .dn{color:#fff}
+  .mDays .mDay.sel .dot{background:#fff}
+  .mSearch{
+    width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 13px;
+    font:16px 'IBM Plex Sans',sans-serif;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;
+  }
+  .mSearch:focus, .mText:focus, .mDate:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #fdebe2}
+  .mProjList{
+    margin-top:8px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(16,24,32,.07);
+    max-height:236px;overflow-y:auto;overscroll-behavior:contain;
+  }
+  .mProj{
+    display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;
+    border:none;border-top:1px solid #eef0ef;background:none;text-align:left;
+    font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .mProj:first-child{border-top:none}
+  .mProj:active{background:#f5f6f4}
+  .mProj .pdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .mProj .pnm{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3;word-break:break-word}
+  .mProj .pno{display:block;font-size:12px;font-weight:500;color:var(--grey-3);margin-top:1px}
+  .mProj .pck{
+    width:22px;height:22px;border-radius:50%;border:1.5px solid #c9ccc8;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;
+  }
+  .mProj.sel{background:#fff6f1}
+  .mProj.sel .pck{background:var(--accent);border-color:var(--accent)}
+  .mProj.add .pnm{color:var(--accent)}
+  .mProj.add .pck{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+  .mNone{padding:14px 12px;font-size:13px;color:var(--grey-3)}
+  .mSeg{display:flex;background:#e4e6e3;border-radius:12px;padding:3px}
+  .mSeg button{
+    flex:1;height:38px;border:none;border-radius:9px;background:none;cursor:pointer;
+    font:600 14px 'IBM Plex Sans',sans-serif;color:var(--grey-1);
+  }
+  .mSeg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .mSeg button.on[data-v="night"]{background:var(--panel2);color:#fff}
+  .mChips{display:flex;flex-wrap:wrap;gap:6px}
+  .mChip{
+    height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;
+    font:600 13px 'IBM Plex Sans',sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;
+  }
+  .mChip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .mChip.on::before{content:'✓ '}
+  .mText{
+    display:block;width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+    font:16px/1.4 'IBM Plex Sans',sans-serif;color:var(--ink);background:#fff;resize:vertical;
+  }
+  .mDate{
+    display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;
+    font:16px 'IBM Plex Sans',sans-serif;color:var(--ink);background:#fff;margin-bottom:8px;
+  }
+  .mGo{
+    flex:1;height:50px;border:none;border-radius:14px;background:var(--accent);color:#fff;cursor:pointer;
+    font:700 16px 'IBM Plex Sans',sans-serif;
+  }
+  .mGo:disabled{background:#d9dbd8;color:#8b9196;cursor:default}
+  .mGhost{
+    height:50px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;
+    font:600 15px 'IBM Plex Sans',sans-serif;color:var(--ink);
+  }
+  .mGhost.mDanger{color:#b42318;border-color:#f0c8c2}
+  .mEditHead{margin-top:6px;cursor:default}
+  .mEditHead:active{transform:none}
+
   /* a phone that chose Desktop view: the way back */
   body.phoneSized:not(.mobile) #mobileBack{
     display:block;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2500;
@@ -1835,6 +1967,19 @@
   </div>
   <div class="mList" id="mList"></div>
   <div class="mFoot" id="mFoot"></div>
+  <button type="button" id="mFab" aria-label="Book a project" title="Book a project" hidden>+</button>
+</div>
+<div id="mSheet" aria-hidden="true">
+  <div class="mShade" data-act="close"></div>
+  <div class="mPanel" role="dialog" aria-modal="true" aria-labelledby="mSheetTitle">
+    <div class="mGrab"></div>
+    <div class="mPanelHead">
+      <div class="mPanelTitle" id="mSheetTitle"></div>
+      <button type="button" class="mX" data-act="close" aria-label="Close">✕</button>
+    </div>
+    <div class="mPanelBody" id="mSheetBody"></div>
+    <div class="mPanelFoot" id="mSheetFoot"></div>
+  </div>
 </div>
 <button type="button" id="mobileBack">Phone view</button>
 
@@ -5514,7 +5659,8 @@ function renderAll(){ renderJobs(); renderPeople(); renderBacklog(); renderNoteC
 
 /* ================= Phone view =================
    On a narrow screen the page shows one week (Monday to Sunday) as a list
-   instead of the month calendar and the side columns. Read-only for now.
+   instead of the month calendar and the side columns. + books a project;
+   tapping a booking changes its technicians and note, moves or removes it.
    "Desktop view" at the bottom switches to the full page, remembered on
    this device; a "Phone view" button then switches back. */
 const PHONE_Q = window.matchMedia('(max-width: 760px)');
@@ -5537,6 +5683,7 @@ function applyViewMode(){
   document.body.classList.toggle('phoneSized', phone);
   if(on === document.body.classList.contains('mobile')) return;
   document.body.classList.toggle('mobile', on);
+  if(!on) mCloseSheet();
   window.scrollTo(0, 0);
   if(on){ mJump = true; renderMobile(); }
   else renderCal();                 // the month boxes are sized from the page width
@@ -5574,7 +5721,8 @@ function mCard(key, b){
   if(b.zone === 'day')   tags.push('<span class="mTag mShiftDay">Day</span>');
   if(b.zone === 'night') tags.push('<span class="mTag mShiftNight">Night</span>');
   const firstName = (n)=> String(n || '').trim().split(/\s+/)[0] || '?';
-  return '<div class="mCard"><span class="mBar" style="background:'+mEsc(b.j.color || '#9aa4ad')+'"></span><div class="mBody">'+
+  return '<div class="mCard" role="button" tabindex="0" data-key="'+key+'" data-zone="'+b.zone+'" data-job="'+mEsc(b.j.id)+'"'+
+    ' aria-label="Change '+mEsc(b.j.name)+'"><span class="mBar" style="background:'+mEsc(b.j.color || '#9aa4ad')+'"></span><div class="mBody">'+
     '<div class="mName">'+mEsc(b.j.name)+'</div>'+
     (tags.length ? '<div class="mMeta">'+tags.join('')+'</div>' : '')+
     (note ? '<div class="mNote">'+mEsc(note)+'</div>' : '')+
@@ -5620,8 +5768,9 @@ function renderMobile(){
 
   const date = (d)=> d.getDate()+' '+M_MON[d.getMonth()];
   const cls = (x)=> (x.isToday ? ' today' : '')+(x.past ? ' past' : '');
+  const empty = (key)=> '<button type="button" class="mEmpty" data-book="'+key+'">Nothing booked<span class="mAdd">+ Book</span></button>';
   const daySection = (x)=> mSection('mSec'+x.i, x.isToday ? 'Today' : M_DAY[x.i], date(x.d), cls(x), mHoliday(x.key),
-    x.list.length ? x.list.map(b=>mCard(x.key, b)).join('') : '<div class="mEmpty">Nothing booked</div>');
+    x.list.length ? x.list.map(b=>mCard(x.key, b)).join('') : empty(x.key));
   let html = '';
   if(isLoaded){
     html = days.slice(0,5).map(daySection).join('');
@@ -5630,12 +5779,13 @@ function renderMobile(){
       // an empty weekend takes one line
       html += mSection('mSec5', 'Weekend', (sat.d.getMonth() === sun.d.getMonth() ? sat.d.getDate() : date(sat.d))+' – '+date(sun.d),
         (sat.isToday || sun.isToday ? ' today' : '')+(sun.past ? ' past' : ''),
-        mHoliday(sat.key)+mHoliday(sun.key), '<div class="mEmpty">Nothing booked</div>');
+        mHoliday(sat.key)+mHoliday(sun.key), empty(sat.key));
     } else {
       html += daySection(sat) + daySection(sun);
     }
   }
   document.getElementById('mList').innerHTML = html;
+  document.getElementById('mFab').hidden = !isLoaded;
 
   const foot = document.getElementById('mFoot');
   foot.innerHTML = (me ? '<span>'+mEsc(me.pmName || me.email)+'</span> · ' : '')+
@@ -5689,6 +5839,292 @@ document.getElementById('mobileBack').onclick = ()=>{
     if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) mShiftWeek(dx < 0 ? 1 : -1);
   }, {passive: true});
 })();
+/* ---- phone view: book a project, change a booking (a sheet from the bottom) ----
+   Bookings go in the same place as on the computer: Normal books the date's one
+   box (the Day box when the date is split); Day or Night splits the date first,
+   which moves what was there into Day, as the computer's split does. */
+let mSt = null;    // what the open sheet is filling in
+const M_SHIFT = {all:'Normal', day:'Day', night:'Night'};
+function mDayLabel(key){
+  const p = key.split('-'), d = new Date(+p[0], +p[1]-1, +p[2]);
+  return M_DAY[(d.getDay()+6)%7].slice(0,3)+' '+d.getDate()+' '+M_MON[d.getMonth()];
+}
+function mOpenSheet(title, body, foot, tall){
+  const sh = document.getElementById('mSheet');
+  sh.querySelector('.mPanel').classList.toggle('tall', !!tall);
+  document.getElementById('mSheetTitle').textContent = title;
+  document.getElementById('mSheetBody').innerHTML = body;
+  document.getElementById('mSheetFoot').innerHTML = foot;
+  document.getElementById('mSheetBody').scrollTop = 0;
+  sh.classList.add('open');
+  sh.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('mSheetOpen');
+  void sh.offsetHeight;             // lay it out off-screen first, so it slides in
+  sh.classList.add('in');
+}
+function mCloseSheet(){
+  const sh = document.getElementById('mSheet');
+  mSt = null;
+  if(!sh || !sh.classList.contains('open')) return;
+  sh.classList.remove('in');
+  sh.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('mSheetOpen');
+  if(document.activeElement && sh.contains(document.activeElement)) document.activeElement.blur();
+  setTimeout(()=>{ if(!sh.classList.contains('in')) sh.classList.remove('open'); }, 300);
+}
+function mSegHtml(v){
+  return '<div class="mSeg" id="mShShift" role="group" aria-label="Shift">'+
+    ['all','day','night'].map(k=>'<button type="button" data-act="shift" data-v="'+k+'"'+(k === v ? ' class="on"' : '')+'>'+M_SHIFT[k]+'</button>').join('')+
+    '</div>';
+}
+function mPeopleHtml(set){
+  if(!state.people.length) return '<div class="mNone" style="padding:0">No technicians yet. Add them on the computer.</div>';
+  return state.people.map(p=>'<button type="button" class="mChip'+(set.has(p.id) ? ' on' : '')+'" data-act="person" data-id="'+mEsc(p.id)+'"'+
+    ' aria-pressed="'+(set.has(p.id) ? 'true' : 'false')+'">'+mEsc(p.name)+'</button>').join('');
+}
+
+/* + : book a project on one or more days */
+function mOpenBook(key){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const pick = key || (mWeek.getTime() === mMonday(today).getTime() ? mKey(today) : null);
+  mSt = {mode:'book', week:new Date(mWeek), days:new Set(pick ? [pick] : []), jobId:null, newJob:null, q:'', shift:'all', people:new Set()};
+  mOpenSheet('Book a project',
+    '<div class="mField"><div class="mLabel">Days<span class="mWk"><button type="button" data-act="wk" data-n="-1" aria-label="Previous week">‹</button>'+
+      '<span id="mShWk"></span><button type="button" data-act="wk" data-n="1" aria-label="Next week">›</button></span></div>'+
+      '<div class="mDays" id="mShDays"></div></div>'+
+    '<div class="mField"><div class="mLabel">Project</div>'+
+      '<input class="mSearch" id="mShQ" type="search" placeholder="Search, or type a new one" autocomplete="off" enterkeyhint="done">'+
+      '<div class="mProjList" id="mShProj"></div></div>'+
+    '<div class="mField"><div class="mLabel">Shift</div>'+mSegHtml('all')+'</div>'+
+    '<div class="mField"><div class="mLabel">Technicians <span class="mOpt">· optional</span></div><div class="mChips" id="mShPeople"></div></div>',
+    '<button type="button" class="mGo" id="mShGo" data-act="book">Book</button>', true);
+  mBookDraw();
+}
+function mBookDraw(){
+  const st = mSt; if(!st || st.mode !== 'book') return;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const first = st.week, last = mPlusDays(st.week, 6);
+  document.getElementById('mShWk').textContent =
+    first.getDate()+(first.getMonth() === last.getMonth() ? '' : ' '+M_MON[first.getMonth()])+' – '+last.getDate()+' '+M_MON[last.getMonth()];
+  let days = '';
+  for(let i = 0; i < 7; i++){
+    const d = mPlusDays(st.week, i), key = mKey(d), sel = st.days.has(key);
+    days += '<button type="button" class="mDay'+(sel ? ' sel' : '')+(d.getTime() === today.getTime() ? ' today' : '')+(d < today ? ' past' : '')+
+      (holidayName(key) ? ' hol' : '')+(i >= 5 ? ' wknd' : '')+(mBookings(key).length ? ' has' : '')+'" data-act="day" data-key="'+key+'"'+
+      ' aria-pressed="'+(sel ? 'true' : 'false')+'" aria-label="'+M_DAY[i]+' '+d.getDate()+'">'+
+      '<span class="dw">'+M_DAY[i].slice(0,3)+'</span><span class="dn">'+d.getDate()+'</span><span class="dot"></span></button>';
+  }
+  document.getElementById('mShDays').innerHTML = days;
+  mProjDraw();
+  document.getElementById('mShPeople').innerHTML = mPeopleHtml(st.people);
+  mGoDraw();
+}
+function mProjDraw(){
+  const st = mSt; if(!st || st.mode !== 'book') return;
+  const q = st.q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const row = (j, sel)=> '<button type="button" class="mProj'+(sel ? ' sel' : '')+'" data-act="proj" data-id="'+mEsc(j.id)+'">'+
+    '<span class="pdot" style="background:'+mEsc(j.color || '#9aa4ad')+'"></span>'+
+    '<span class="pnm">'+mEsc(j.name)+(j.num ? '<span class="pno">'+mEsc(j.num)+'</span>' : '')+'</span>'+
+    '<span class="pck">'+(sel ? '✓' : '')+'</span></button>';
+  let html = '';
+  const chosen = st.jobId && state.jobs.find(j=>j.id === st.jobId);
+  if(chosen) html += row(chosen, true);
+  if(st.newJob){
+    html += '<button type="button" class="mProj sel" data-act="unnew"><span class="pdot" style="background:var(--accent)"></span>'+
+      '<span class="pnm">'+mEsc(st.newJob.name)+'<span class="pno">'+(st.newJob.num ? mEsc(st.newJob.num)+' · ' : '')+'new project</span></span>'+
+      '<span class="pck">✓</span></button>';
+  }
+  const hits = state.jobs.filter(j=> j !== chosen && words.every(w=>((j.name || '')+' '+(j.num || '')).toLowerCase().includes(w)));
+  html += hits.map(j=>row(j, false)).join('');
+  if(q){
+    const p = parseProjectLine(st.q), name = (p.name || p.num || st.q.trim()).toLowerCase();
+    const taken = state.jobs.some(j=> (j.name || '').toLowerCase() === name || (p.num && (j.num || '').toLowerCase() === p.num.toLowerCase()));
+    if(!taken) html += '<button type="button" class="mProj add" data-act="new"><span class="pdot" style="background:transparent"></span>'+
+      '<span class="pnm">Add “'+mEsc(st.q.trim())+'” as a new project</span><span class="pck">+</span></button>';
+  }
+  if(!html) html = '<div class="mNone">'+(state.jobs.length ? 'No project matches.' : 'No projects yet. Type a name to add one.')+'</div>';
+  document.getElementById('mShProj').innerHTML = html;
+}
+function mGoDraw(){
+  const st = mSt, go = document.getElementById('mShGo');
+  if(!st || !go || st.mode !== 'book') return;
+  const n = st.days.size;
+  go.disabled = !n || !(st.jobId || st.newJob);
+  go.textContent = !n ? 'Pick a day' : !(st.jobId || st.newJob) ? 'Pick a project' : 'Book'+(n > 1 ? ' on '+n+' days' : '');
+}
+function mBookNew(){
+  const st = mSt, raw = st.q.trim();
+  if(!raw) return;
+  const p = parseProjectLine(raw);
+  st.newJob = {num:p.num, name:p.name || p.num || raw};
+  st.jobId = null;
+  st.q = '';
+  const q = document.getElementById('mShQ'); q.value = ''; q.blur();
+  mProjDraw(); mGoDraw();
+}
+/* put one project on a date in the given shift; returns the zone it went in */
+function mPlace(key, shift, jobId, people){
+  const c = getCell(key);
+  if((shift === 'day' || shift === 'night') && !c.split){
+    c.zones.all.assigns.forEach(a=>mMoveNote(key+'|all|'+a.jobId, key+'|day|'+a.jobId));
+    c.zones.day.assigns = [...c.zones.day.assigns, ...c.zones.all.assigns];
+    c.zones.all = emptyZone();
+    c.split = true;
+  }
+  const zone = shift === 'night' ? 'night' : (c.split ? 'day' : 'all');
+  let a = findAssign(c.zones[zone], jobId);
+  if(!a){ a = {jobId, people:[]}; c.zones[zone].assigns.push(a); }
+  people.forEach(pid=>{ if(!a.people.includes(pid)) a.people.push(pid); });
+  return zone;
+}
+function mMoveNote(from, to){
+  if(!state.comments || !state.comments[from]) return;
+  state.comments[to] = state.comments[to] ? state.comments[to]+'\n'+state.comments[from] : state.comments[from];
+  delete state.comments[from];
+}
+function mUnplace(key, zone, jobId){
+  const c = state.cells[key];
+  if(!c || !c.zones[zone]) return;
+  c.zones[zone].assigns = c.zones[zone].assigns.filter(a=>a.jobId !== jobId);
+  if(state.comments) delete state.comments[key+'|'+zone+'|'+jobId];
+  // nothing left on the date: back to one clean box (an empty Day / Night split says nothing)
+  if(['all','day','night'].every(z=>zoneEmpty(c.zones[z]))) delete state.cells[key];
+}
+function mDoBook(){
+  const st = mSt; if(!st || !st.days.size) return;
+  let j = st.jobId && state.jobs.find(x=>x.id === st.jobId);
+  let added = false;
+  if(!j && st.newJob){
+    j = {id:uid(), name:st.newJob.name, num:st.newJob.num, color:randomJobColor(), created:Date.now()};
+    const link = bcJobUrl(j.num);
+    if(link) j.link = link;
+    state.jobs.push(j);
+    added = true;
+  }
+  if(!j){ toast('That project is no longer on the list'); return; }
+  const keys = [...st.days].sort();
+  keys.forEach(k=>mPlace(k, st.shift, j.id, [...st.people]));
+  save();
+  if(added) renderJobs();
+  renderCal();
+  mCloseSheet();
+  toast(j.name+' booked'+(keys.length > 1 ? ' on '+keys.length+' days' : ' on '+mDayLabel(keys[0])));
+}
+
+/* tap a booking: technicians, note, move, remove */
+function mOpenEdit(key, zone, jobId){
+  const c = state.cells[key], j = state.jobs.find(x=>x.id === jobId);
+  const a = c && c.zones[zone] && findAssign(c.zones[zone], jobId);
+  if(!a || !j) return;
+  const note = (state.comments && state.comments[key+'|'+zone+'|'+jobId]) || '';
+  mSt = {mode:'edit', key, zone, jobId, people:new Set(a.people), note, date:key, shift:zone};
+  mOpenSheet(mDayLabel(key)+(zone === 'all' ? '' : ' · '+M_SHIFT[zone]),
+    '<div class="mCard mEditHead"><span class="mBar" style="background:'+mEsc(j.color || '#9aa4ad')+'"></span><div class="mBody">'+
+      '<div class="mName">'+mEsc(j.name)+'</div>'+(j.num ? '<div class="mMeta"><span class="mTag">'+mEsc(j.num)+'</span></div>' : '')+'</div></div>'+
+    '<div class="mField"><div class="mLabel">Technicians</div><div class="mChips" id="mShPeople">'+mPeopleHtml(mSt.people)+'</div></div>'+
+    '<div class="mField"><div class="mLabel">Note <span class="mOpt">· for this day</span></div>'+
+      '<textarea class="mText" id="mShNote" rows="3" placeholder="e.g. Meet the site manager at 7:30">'+mEsc(note)+'</textarea></div>'+
+    '<div class="mField"><div class="mLabel">Move</div>'+
+      '<input class="mDate" id="mShDate" type="date" value="'+key+'" aria-label="Date">'+mSegHtml(zone)+'</div>',
+    '<button type="button" class="mGhost mDanger" data-act="remove">Remove</button>'+
+    '<button type="button" class="mGo" data-act="save">Save</button>');
+}
+function mDoSave(){
+  const st = mSt; if(!st) return;
+  const c = state.cells[st.key];
+  const a = c && c.zones[st.zone] && findAssign(c.zones[st.zone], st.jobId);
+  if(!a){ mCloseSheet(); renderCal(); toast('That booking has changed meanwhile'); return; }
+  const people = a.people.filter(p=>st.people.has(p)).concat([...st.people].filter(p=>!a.people.includes(p)));
+  const note = st.note.trim() ? st.note.replace(/\s+$/, '') : '';
+  const sameZone = st.shift === st.zone || (st.shift === 'all' && st.zone === 'day');
+  let msg = 'Saved';
+  if(st.date === st.key && sameZone){
+    a.people = people;
+    const ck = st.key+'|'+st.zone+'|'+st.jobId;
+    if(note) state.comments[ck] = note; else delete state.comments[ck];
+  } else {
+    mUnplace(st.key, st.zone, st.jobId);
+    const zone = mPlace(st.date, st.shift, st.jobId, people);
+    const ck = st.date+'|'+zone+'|'+st.jobId;
+    if(note) state.comments[ck] = state.comments[ck] && state.comments[ck] !== note ? state.comments[ck]+'\n'+note : note;
+    msg = 'Moved to '+mDayLabel(st.date)+(zone === 'all' ? '' : ' · '+M_SHIFT[zone]);
+  }
+  save(); renderCal(); mCloseSheet(); toast(msg);
+}
+function mDoRemove(){
+  const st = mSt; if(!st) return;
+  const j = state.jobs.find(x=>x.id === st.jobId);
+  if(!confirm('Remove '+(j ? j.name : 'this project')+' from '+mDayLabel(st.key)+'?')) return;
+  mUnplace(st.key, st.zone, st.jobId);
+  save(); renderCal(); mCloseSheet(); toast('Removed from '+mDayLabel(st.key));
+}
+
+document.getElementById('mFab').onclick = ()=>{ if(isLoaded) mOpenBook(null); };
+document.getElementById('mList').addEventListener('click', (e)=>{
+  if(!isLoaded) return;
+  const empty = e.target.closest('.mEmpty');
+  if(empty){ mOpenBook(empty.dataset.book); return; }
+  const card = e.target.closest('.mCard');
+  if(card) mOpenEdit(card.dataset.key, card.dataset.zone, card.dataset.job);
+});
+document.getElementById('mList').addEventListener('keydown', (e)=>{
+  const card = e.target.closest && e.target.closest('.mCard');
+  if(card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); card.click(); }
+});
+document.getElementById('mSheet').addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-act]');
+  const st = mSt;
+  if(!b) return;
+  const act = b.dataset.act;
+  if(act === 'close'){ mCloseSheet(); return; }
+  if(!st) return;
+  if(act === 'wk'){ st.week = mPlusDays(st.week, 7 * Number(b.dataset.n)); mBookDraw(); }
+  else if(act === 'day'){ const k = b.dataset.key; st.days.has(k) ? st.days.delete(k) : st.days.add(k); mBookDraw(); }
+  else if(act === 'proj'){
+    st.jobId = st.jobId === b.dataset.id ? null : b.dataset.id;
+    st.newJob = null;
+    if(st.jobId){ st.q = ''; const q = document.getElementById('mShQ'); q.value = ''; q.blur(); }
+    mProjDraw(); mGoDraw();
+  }
+  else if(act === 'new'){ mBookNew(); }
+  else if(act === 'unnew'){ st.newJob = null; mProjDraw(); mGoDraw(); }
+  else if(act === 'shift'){
+    st.shift = b.dataset.v;
+    document.querySelectorAll('#mShShift button').forEach(x=>x.classList.toggle('on', x.dataset.v === st.shift));
+  }
+  else if(act === 'person'){
+    const id = b.dataset.id;
+    st.people.has(id) ? st.people.delete(id) : st.people.add(id);
+    b.classList.toggle('on', st.people.has(id));
+    b.setAttribute('aria-pressed', st.people.has(id) ? 'true' : 'false');
+  }
+  else if(act === 'book') mDoBook();
+  else if(act === 'save') mDoSave();
+  else if(act === 'remove') mDoRemove();
+});
+document.getElementById('mSheet').addEventListener('input', (e)=>{
+  const st = mSt; if(!st) return;
+  if(e.target.id === 'mShQ'){ st.q = e.target.value; mProjDraw(); }
+  else if(e.target.id === 'mShNote') st.note = e.target.value;
+  else if(e.target.id === 'mShDate' && e.target.value) st.date = e.target.value;
+});
+document.getElementById('mSheet').addEventListener('change', (e)=>{
+  if(mSt && e.target.id === 'mShDate' && e.target.value) mSt.date = e.target.value;
+});
+document.getElementById('mSheet').addEventListener('keydown', (e)=>{
+  const st = mSt;
+  if(e.key === 'Escape'){ mCloseSheet(); return; }
+  if(st && e.target.id === 'mShQ' && e.key === 'Enter'){
+    e.preventDefault();
+    const only = document.querySelectorAll('#mShProj [data-act="proj"]:not(.sel)');
+    const add = document.querySelector('#mShProj [data-act="new"]');
+    if(only.length === 1) only[0].click();
+    else if(!only.length && add) mBookNew();
+    else e.target.blur();
+  }
+});
+
 /* back on the phone after a while: today may have moved on */
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderMobile(); });
 PHONE_Q.addEventListener('change', applyViewMode);
