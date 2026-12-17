@@ -1095,6 +1095,85 @@
     #rightbar{width:180px}
   }
 
+  /* ===== phone view: one week as a list =====
+     body.mobile is set from the screen width (see applyViewMode); the month
+     calendar and the side columns are hidden then. */
+  #mobileView, #mobileBack{display:none}
+  body.mobile{display:block;height:auto;min-height:100%;overflow:visible}
+  body.mobile #sidebar, body.mobile #toolsCol, body.mobile main,
+  body.mobile #rightRail, body.mobile #rightbar{display:none}
+  body.mobile #mobileView{display:block}
+  #mobileView{
+    max-width:560px;margin:0 auto;
+    padding:0 16px calc(32px + env(safe-area-inset-bottom));
+    color:var(--ink);-webkit-text-size-adjust:100%;
+  }
+  .mTop{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .mBrand{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .mHead{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .mTitleBox{flex:1;min-width:0}
+  .mTitle{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .mRange{font-size:13px;font-weight:500;color:var(--grey-2);margin-top:1px}
+  .mNav, .mToday{
+    height:36px;border:1px solid var(--line);background:#fff;border-radius:18px;
+    font-family:inherit;color:var(--ink);cursor:pointer;flex-shrink:0;
+  }
+  .mNav{width:36px;font-size:20px;line-height:1;padding:0 0 2px}
+  .mToday{padding:0 12px;font-size:13px;font-weight:600;color:var(--accent)}
+  .mToday[hidden]{display:none}
+  .mStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+  .mDay{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 0 6px;border:none;border-radius:14px;background:#fff;
+    font-family:inherit;color:var(--ink);cursor:pointer;
+    box-shadow:0 0 0 1px rgba(16,24,32,.06);
+  }
+  .mDay .dw{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-3)}
+  .mDay.wknd .dw{color:var(--accent)}
+  .mDay .dn{font-size:17px;font-weight:600;line-height:1.1}
+  .mDay.hol .dn{color:#1f6336}
+  .mDay .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+  .mDay.has .dot{background:var(--accent)}
+  .mDay.today{background:var(--ink);color:#fff;box-shadow:none}
+  .mDay.today .dw{color:rgba(255,255,255,.7)}
+  .mDay.today.hol .dn{color:#fff}
+  .mList{display:flex;flex-direction:column;gap:20px;padding-top:16px;min-height:60vh}
+  .mSecHead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px}
+  .mSecDay{font-size:16px;font-weight:700}
+  .mSecDate{font-size:13px;font-weight:500;color:var(--grey-3)}
+  .mSec.today .mSecDay{color:var(--accent)}
+  .mSec.past{opacity:.6}
+  .mHol{font-size:11px;font-weight:600;color:#1f6336;background:#e3f1e6;border-radius:6px;padding:1px 7px;align-self:center}
+  .mCard{
+    display:flex;gap:11px;background:#fff;border-radius:16px;padding:12px 13px;
+    box-shadow:0 1px 2px rgba(16,24,32,.06),0 0 0 1px rgba(16,24,32,.05);
+  }
+  .mCard + .mCard{margin-top:8px}
+  .mBar{width:5px;border-radius:3px;flex-shrink:0}
+  .mBody{flex:1;min-width:0}
+  .mName{font-size:15px;font-weight:600;line-height:1.3;word-break:break-word}
+  .mMeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .mTag{font-size:11px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef0ef;color:var(--grey-1)}
+  .mTag.mShiftDay{background:#fdebe2;color:#a8441a}
+  .mTag.mShiftNight{background:#2b3137;color:#fff}
+  .mNote{font-size:13px;line-height:1.4;color:var(--grey-1);margin-top:6px;white-space:pre-wrap;word-break:break-word}
+  .mPeople{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .mPerson{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef0ef;color:var(--ink)}
+  .mNoCrew{font-size:12px;color:var(--grey-3);margin-top:8px}
+  .mEmpty{font-size:13px;color:var(--grey-3);border:1.5px dashed #d3d6d1;border-radius:16px;padding:11px 13px}
+  .mFoot{margin-top:32px;text-align:center;font-size:13px;line-height:1.8;color:var(--grey-3)}
+  .mFoot a{color:var(--grey-1);text-decoration:underline}
+  /* a phone that chose Desktop view: the way back */
+  body.phoneSized:not(.mobile) #mobileBack{
+    display:block;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2500;
+    padding:10px 16px;border:none;border-radius:22px;background:var(--accent);color:#fff;
+    font:600 14px 'IBM Plex Sans',sans-serif;box-shadow:var(--sh-2);cursor:pointer;
+  }
+
   @media (max-width:860px){
     #sidebar{width:170px}
     .hint{display:none}
@@ -1734,6 +1813,26 @@
     </div>
   </div>
 </div>
+
+<!-- ===== PHONE VIEW : one week as a list; shown instead of everything above on a narrow screen ===== -->
+<div id="mobileView">
+  <div class="mTop" id="mTop">
+    <div class="mBrand">Project Scheduler</div>
+    <div class="mHead">
+      <div class="mTitleBox">
+        <div class="mTitle" id="mTitle">This week</div>
+        <div class="mRange" id="mRange"></div>
+      </div>
+      <button type="button" class="mToday" id="mToday" hidden>Today</button>
+      <button type="button" class="mNav" id="mPrev" aria-label="Previous week">‹</button>
+      <button type="button" class="mNav" id="mNext" aria-label="Next week">›</button>
+    </div>
+    <div class="mStrip" id="mStrip"></div>
+  </div>
+  <div class="mList" id="mList"></div>
+  <div class="mFoot" id="mFoot"></div>
+</div>
+<button type="button" id="mobileBack">Phone view</button>
 
 <div id="gateOverlay" class="restoreOverlay gate show in">
   <div class="restoreBox">
@@ -4152,6 +4251,7 @@ function renderCal(){
   // those expand on hover
   scheduleOverflowCheck();
   renderSummary();
+  if(document.body.classList.contains('mobile')) renderMobile();
 }
 
 /* ================= Summary table (all days of the month) ================= */
@@ -5347,6 +5447,188 @@ document.addEventListener('pointerdown', (e)=>{
 });
 
 function renderAll(){ renderJobs(); renderPeople(); renderBacklog(); renderNoteCards(); renderPermits(); renderCal(); }
+
+/* ================= Phone view =================
+   On a narrow screen the page shows one week (Monday to Sunday) as a list
+   instead of the month calendar and the side columns. Read-only for now.
+   "Desktop view" at the bottom switches to the full page, remembered on
+   this device; a "Phone view" button then switches back. */
+const PHONE_Q = window.matchMedia('(max-width: 760px)');
+const COARSE_Q = window.matchMedia('(pointer: coarse)');
+const VIEW_KEY = 'portal-view';
+const M_DAY  = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const M_MON  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let mWeek = mMonday(new Date());   // Monday of the week on screen
+let mJump = true;                  // on the next draw, scroll to today
+
+/* a phone: narrow, or a touch screen whose short side is phone-sized (landscape) */
+function phoneSized(){
+  return !WOP_MODE && (PHONE_Q.matches || (COARSE_Q.matches && Math.min(screen.width, screen.height) < 600));
+}
+function applyViewMode(){
+  const phone = phoneSized();
+  let pref = null;
+  try{ pref = localStorage.getItem(VIEW_KEY); }catch(e){}
+  const on = phone && pref !== 'desktop';
+  document.body.classList.toggle('phoneSized', phone);
+  if(on === document.body.classList.contains('mobile')) return;
+  document.body.classList.toggle('mobile', on);
+  window.scrollTo(0, 0);
+  if(on){ mJump = true; renderMobile(); }
+  else renderCal();                 // the month boxes are sized from the page width
+}
+function mMonday(d){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+  return x;
+}
+function mPlusDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function mKey(d){ return dateKey(d.getFullYear(), d.getMonth(), d.getDate()); }
+function mEsc(v){
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+/* the projects booked on a day, in the order the calendar shows them */
+function mBookings(key){
+  const c = state.cells[key];
+  if(!c || !c.zones) return [];
+  const out = [];
+  const add = (zone)=>{
+    const z = c.zones[zone];
+    ((z && z.assigns) || []).forEach(a=>{
+      const j = state.jobs.find(x=>x.id === a.jobId);
+      if(j) out.push({j, a, zone});
+    });
+  };
+  if(c.split){ add('day'); add('night'); } else add('all');
+  return out;
+}
+function mCard(key, b){
+  const people = (b.a.people || []).map(pid=>state.people.find(p=>p.id === pid)).filter(Boolean);
+  const note = state.comments && state.comments[key+'|'+b.zone+'|'+b.j.id];
+  const tags = [];
+  if(b.j.num) tags.push('<span class="mTag">'+mEsc(b.j.num)+'</span>');
+  if(b.zone === 'day')   tags.push('<span class="mTag mShiftDay">Day</span>');
+  if(b.zone === 'night') tags.push('<span class="mTag mShiftNight">Night</span>');
+  const firstName = (n)=> String(n || '').trim().split(/\s+/)[0] || '?';
+  return '<div class="mCard"><span class="mBar" style="background:'+mEsc(b.j.color || '#9aa4ad')+'"></span><div class="mBody">'+
+    '<div class="mName">'+mEsc(b.j.name)+'</div>'+
+    (tags.length ? '<div class="mMeta">'+tags.join('')+'</div>' : '')+
+    (note ? '<div class="mNote">'+mEsc(note)+'</div>' : '')+
+    (people.length
+      ? '<div class="mPeople">'+people.map(p=>'<span class="mPerson" title="'+mEsc(p.name)+'">'+mEsc(firstName(p.name))+'</span>').join('')+'</div>'
+      : '<div class="mNoCrew">No technician yet</div>')+
+    '</div></div>';
+}
+function mSection(id, head, date, cls, holHtml, inner){
+  return '<section class="mSec'+cls+'" id="'+id+'"><div class="mSecHead"><span class="mSecDay">'+head+'</span>'+
+    '<span class="mSecDate">'+date+'</span>'+holHtml+'</div>'+inner+'</section>';
+}
+function mHoliday(key){
+  const h = holidayName(key);
+  return h ? '<span class="mHol" title="'+mEsc(holidayNote(key))+'">'+mEsc(h)+'</span>' : '';
+}
+function renderMobile(){
+  if(!document.body.classList.contains('mobile')) return;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const thisWeek = mMonday(today);
+  const diff = Math.round((mWeek - thisWeek) / 604800000);   // weeks from this one
+  const days = [];
+  for(let i = 0; i < 7; i++){
+    const d = mPlusDays(mWeek, i), key = mKey(d);
+    days.push({i, d, key, list: isLoaded ? mBookings(key) : [], isToday: d.getTime() === today.getTime(), past: d < today});
+  }
+  const first = days[0].d, last = days[6].d;
+
+  document.getElementById('mTitle').textContent =
+    diff === 0 ? 'This week' : diff === 1 ? 'Next week' : diff === -1 ? 'Last week'
+    : 'Week of '+first.getDate()+' '+M_MON[first.getMonth()];
+  document.getElementById('mRange').textContent =
+    first.getDate()+(first.getMonth() === last.getMonth() ? '' : ' '+M_MON[first.getMonth()])+
+    (first.getFullYear() === last.getFullYear() ? '' : ' '+first.getFullYear())+
+    ' – '+last.getDate()+' '+M_MON[last.getMonth()]+' '+last.getFullYear();
+  document.getElementById('mToday').hidden = diff === 0;
+
+  document.getElementById('mStrip').innerHTML = days.map(x=>
+    '<button type="button" class="mDay'+(x.list.length ? ' has' : '')+(x.isToday ? ' today' : '')+
+    (holidayName(x.key) ? ' hol' : '')+(x.i >= 5 ? ' wknd' : '')+'" data-i="'+x.i+'" aria-label="'+M_DAY[x.i]+' '+x.d.getDate()+'">'+
+    '<span class="dw">'+M_DAY[x.i].slice(0,3)+'</span><span class="dn">'+x.d.getDate()+'</span><span class="dot"></span></button>'
+  ).join('');
+
+  const date = (d)=> d.getDate()+' '+M_MON[d.getMonth()];
+  const cls = (x)=> (x.isToday ? ' today' : '')+(x.past ? ' past' : '');
+  const daySection = (x)=> mSection('mSec'+x.i, x.isToday ? 'Today' : M_DAY[x.i], date(x.d), cls(x), mHoliday(x.key),
+    x.list.length ? x.list.map(b=>mCard(x.key, b)).join('') : '<div class="mEmpty">Nothing booked</div>');
+  let html = '';
+  if(isLoaded){
+    html = days.slice(0,5).map(daySection).join('');
+    const sat = days[5], sun = days[6];
+    if(!sat.list.length && !sun.list.length){
+      // an empty weekend takes one line
+      html += mSection('mSec5', 'Weekend', (sat.d.getMonth() === sun.d.getMonth() ? sat.d.getDate() : date(sat.d))+' – '+date(sun.d),
+        (sat.isToday || sun.isToday ? ' today' : '')+(sun.past ? ' past' : ''),
+        mHoliday(sat.key)+mHoliday(sun.key), '<div class="mEmpty">Nothing booked</div>');
+    } else {
+      html += daySection(sat) + daySection(sun);
+    }
+  }
+  document.getElementById('mList').innerHTML = html;
+
+  const foot = document.getElementById('mFoot');
+  foot.innerHTML = (me ? '<span>'+mEsc(me.pmName || me.email)+'</span> · ' : '')+
+    '<a href="#" id="mDesk">Desktop view</a> · <a href="#" id="mOut">Log out</a>';
+  document.getElementById('mDesk').onclick = (e)=>{
+    e.preventDefault();
+    try{ localStorage.setItem(VIEW_KEY, 'desktop'); }catch(err){}
+    applyViewMode();
+  };
+  document.getElementById('mOut').onclick = (e)=>{ e.preventDefault(); logOutNow(); };
+
+  if(mJump && isLoaded){
+    mJump = false;
+    const t = days.find(x=>x.isToday);
+    if(t) requestAnimationFrame(()=>mScrollTo(t.i, false));
+    else window.scrollTo(0, 0);
+  }
+}
+/* scroll a day to just under the sticky header (Sat / Sun share the weekend line) */
+function mScrollTo(i, smooth){
+  const sec = document.getElementById('mSec'+i) || (i === 6 ? document.getElementById('mSec5') : null);
+  if(!sec) return;
+  const top = sec.getBoundingClientRect().top + window.scrollY - document.getElementById('mTop').offsetHeight - 12;
+  window.scrollTo({top: Math.max(0, top), behavior: smooth === false ? 'auto' : 'smooth'});
+}
+function mShiftWeek(n){
+  mWeek = n === 0 ? mMonday(new Date()) : mPlusDays(mWeek, 7 * n);
+  mJump = true;
+  renderMobile();
+}
+document.getElementById('mPrev').onclick  = ()=> mShiftWeek(-1);
+document.getElementById('mNext').onclick  = ()=> mShiftWeek(1);
+document.getElementById('mToday').onclick = ()=> mShiftWeek(0);
+document.getElementById('mStrip').addEventListener('click', (e)=>{
+  const b = e.target.closest('.mDay');
+  if(b) mScrollTo(Number(b.dataset.i));
+});
+document.getElementById('mobileBack').onclick = ()=>{
+  try{ localStorage.removeItem(VIEW_KEY); }catch(e){}
+  applyViewMode();
+};
+/* swipe left / right for the next / previous week */
+(function(){
+  const box = document.getElementById('mobileView');
+  let start = null;
+  box.addEventListener('touchstart', (e)=>{ const t = e.touches[0]; start = {x: t.clientX, y: t.clientY}; }, {passive: true});
+  box.addEventListener('touchend', (e)=>{
+    if(!start) return;
+    const t = e.changedTouches[0], dx = t.clientX - start.x, dy = t.clientY - start.y;
+    start = null;
+    if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) mShiftWeek(dx < 0 ? 1 : -1);
+  }, {passive: true});
+})();
+/* back on the phone after a while: today may have moved on */
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderMobile(); });
+PHONE_Q.addEventListener('change', applyViewMode);
+applyViewMode();
 
 // load saved data first, THEN render (load() calls renderAll when done).
 // don't render the empty default first — that risks an empty-state save on close.

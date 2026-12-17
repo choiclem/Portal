@@ -9,7 +9,8 @@ PM용 작업 스케줄러: https://choiclem.github.io/Portal/
 - **덮어쓰기 방지**: 다른 창이나 컴퓨터에서 먼저 저장했으면, 바뀐 부분(프로젝트, 테크니션, 달력, 목록, 코멘트, WOP 기억 등)이 서로 다르면 둘 다 합쳐서 저장. 같은 부분을 양쪽에서 바꿨을 때만 저장을 멈추고 다시 불러오라고 함. 이 화면에 저장 안 된 변경이 없으면 새 내용을 조용히 불러옴.
 - **테크니션**: Manage에서 SSSP 테크니션 목록 중 내가 쓰는 사람을 체크. 목록에 없는 사람(하청, 단기)은 + Add row 로 이 스케줄러에만 추가. 이메일과 전화는 내 스케줄에만 저장, SSSP 목록은 안 바뀜.
 - **예전 스케줄러에서 가져오기**: 예전 파일에서 🔗 Backup 으로 저장한 .json 을 고르면, 테크니션 이름을 SSSP 목록과 맞춰 보여준 뒤 가져옴.
-- **화면 순서**: Projects/Technicians 열, 달력, Urgent/New/Notes 열 (옆 열은 모두 어두운 배경).
+- **화면 순서**: Projects/Technicians 열, 달력, Urgent/New/Notes 열 (옆 열은 모두 어두운 배경). Urgent/New/Notes 열은 처음엔 숨겨져 있고, 오른쪽 끝 세로 띠를 눌러 열고 닫음 (숨겨져 있을 때 띠에 Urgent/New 개수 표시).
+- **휴대폰 화면**: 화면이 좁으면(폰) 같은 주소에서 한 주(월~일) 목록으로 보임. 날짜별 프로젝트 카드(색, PRO 번호, Day/Night, 코멘트, 테크니션), 공휴일 표시, 빈 주말은 한 줄. ‹ › 또는 좌우로 밀어서 주 이동, Today로 이번 주. 지금은 보기만 가능. 맨 아래 Desktop view로 큰 화면(이 기기에서 기억), 오른쪽 아래 Phone view로 돌아옴.
 - **Tools 버튼** (Projects 제목 옆): Other Project Tools 창을 Projects 옆, 달력 위에 띄움 (버튼 크기만큼, 달력 크기는 그대로). 다시 누르거나 Esc, 달력을 클릭하면 닫힘. 열려 있는 동안 프로젝트를 끌어다 놓을 수 있음.
 - **Manage 버튼** (Technicians 제목 옆): 프로젝트와 테크니션 목록 편집 창. 위의 Projects / Technicians 탭으로 바꿈. 저장 안 한 변경이 있으면 탭을 바꾸기 전에 물어봄.
 - **Other Project Tools**: Create SSSP, Create VO, WOP form | PDF combine & PO, PS3 generator, e-Sign. 누르면 모두 새 창(탭)으로 열림. 위의 세 개는 프로젝트 박스를 끌어다 놓을 수 있고, 끌고 올라가면 주황색으로 바뀜.
