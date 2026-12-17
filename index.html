@@ -770,7 +770,7 @@
   }
   #projNotePop .pnWop label{
     font-size:var(--fs-sm);font-weight:700;color:var(--grey-2);
-    letter-spacing:.02em;white-space:nowrap;
+    letter-spacing:.02em;white-space:nowrap;min-width:72px;
   }
   #projNotePop .pnWopInput{
     flex:1;min-width:0;
@@ -1446,11 +1446,11 @@
       <h2>Other Project Tools</h2>
       <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project</div>
     </div>
-    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
-    <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" title="Start an SSSP in a new window (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" title="Start a Variation in a new window (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
     <button class="pdfBtn rBtn rDrop" data-drop="wop" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
     <div class="rDivider"></div>
-    <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
+    <button class="pdfBtn rBtn" id="poBtn" title="Combine PDFs and check a PO against the shared price list (new window)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
     <a class="pdfBtn rBtn" id="ps3Link" href="https://choiclem.github.io/PS3-document/" target="_blank" rel="noopener" title="ARGUS PS3 Generator (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l4 4v3"/><path d="M8 8h5M8 11.5h3"/><circle cx="16.5" cy="15" r="3"/><path d="M15 17.6L14.2 21l2.3-1.2 2.3 1.2-.8-3.4"/></svg><span>PS3 generator</span><span class="rOut" aria-hidden="true">↗</span></a>
     <a class="pdfBtn rBtn" id="signLink" href="https://choiclem.github.io/sign-doc/" target="_blank" rel="noopener" title="Argus e-Sign (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M4 21.5h16"/></svg><span>e-Sign</span><span class="rOut" aria-hidden="true">↗</span></a>
   </div>
@@ -1571,6 +1571,11 @@
     <label for="pnWop">WOP expiry</label>
     <input type="date" id="pnWop" class="pnWopInput">
     <button type="button" id="pnWopClear" class="pnWopClear" title="Clear expiry date">×</button>
+  </div>
+  <div class="pnWop">
+    <label for="pnSssp" title="The day the SSSP PDF was made. Create SSSP fills it in for a project dropped on it.">SSSP ✓</label>
+    <input type="date" id="pnSssp" class="pnWopInput">
+    <button type="button" id="pnSsspClear" class="pnWopClear" title="Clear SSSP date">×</button>
   </div>
   <div class="pnColors" id="pnColors"></div>
 </div>
@@ -2256,6 +2261,7 @@ async function load(){
     cloud.keepDailyCopy(copyDay, JSON.parse(savedJson));
   }
   if(WOP_MODE){ openWop(); return; }
+  readInbox();
   /* one-time: projects saved before links were generated automatically get
      their BC job link now, if they have a PRO number and no link yet.
      Runs once (flag in state), so a link cleared on purpose later stays clear.
@@ -2739,6 +2745,8 @@ function openProjectNote(jobId, anchorEl, ctx){
   pnArea.value = j.note || '';
   const wopEl = document.getElementById('pnWop');
   if(wopEl) wopEl.value = j.wop || '';
+  const ssspEl = document.getElementById('pnSssp');
+  if(ssspEl) ssspEl.value = j.sssp || '';
   buildColorSwatches(j);
   buildTechPicker();
   projNotePop.classList.add('show');
@@ -2877,6 +2885,21 @@ document.getElementById('pnWopClear').onclick = ()=>{
   delete j.wop;
   document.getElementById('pnWop').value = '';
   save(); renderCal(); renderPermits();
+};
+/* SSSP date editing (also set by Create SSSP when the PDF is made) */
+document.getElementById('pnSssp').addEventListener('change', ()=>{
+  const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
+  if(!j) return;
+  const v = document.getElementById('pnSssp').value;
+  if(v) j.sssp = v; else delete j.sssp;
+  save();
+});
+document.getElementById('pnSsspClear').onclick = ()=>{
+  const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
+  if(!j) return;
+  delete j.sssp;
+  document.getElementById('pnSssp').value = '';
+  save();
 };
 document.getElementById('pnClose').onclick = closeProjectNote;
 // click outside closes the popup (bubble phase; chip handlers stopPropagation when they open it)
@@ -3526,9 +3549,99 @@ function openTool(kind, jobId){
     window.open(location.pathname + '?wop' + (j ? '=' + encodeURIComponent(j.id) : ''), '_blank');
     return;
   }
-  const label = kind === 'sssp' ? 'Create SSSP' : 'Create VO';
-  toast(label + (j ? ' for "' + j.name + '"' : '') + ': coming in the next update');
+  if(kind === 'po'){ window.open('po.html', '_blank'); return; }
+  if(kind === 'sssp'){
+    window.open(cloud.ssspUrl + (j ? '?from=' + handOff(ssspHandoff(j)) : ''), '_blank');
+    return;
+  }
+  if(kind === 'vo'){
+    const h = {kind:'vo', pm: me.pmName || ''};
+    if(j) Object.assign(h, {jobId:j.id, num:j.num||'', name:j.name, quote:j.quote||null, voLast:j.voLast||0});
+    window.open('vo.html?from=' + handOff(h), '_blank');
+  }
 }
+
+/* ================= hand-over to the SSSP Generator and the VO form =================
+   Both are on this same site, so they share this browser's storage with the
+   scheduler. The details for the new window are left under a one-off key (gone
+   after a day); what those pages send back is put in an inbox that the
+   scheduler window empties: the quotation details an SSSP read (for the next
+   VO), the day its PDF was made (SSSP ✓ in the project popup), and each VO
+   number used. A message that arrives while the scheduler is closed is picked
+   up the next time it opens. */
+const HANDOFF_PREFIX = 'portal-handoff:';
+const INBOX_KEY = 'portal-inbox';
+function handOff(payload){
+  const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  try{
+    for(let i = localStorage.length - 1; i >= 0; i--){
+      const k = localStorage.key(i);
+      if(!k || !k.startsWith(HANDOFF_PREFIX)) continue;
+      let at = 0;
+      try{ at = JSON.parse(localStorage.getItem(k)).at || 0; }catch(e){}
+      if(Date.now() - at > 86400000) localStorage.removeItem(k);
+    }
+    localStorage.setItem(HANDOFF_PREFIX + key, JSON.stringify(Object.assign({}, payload, {userId: me.id, at: Date.now()})));
+  }catch(e){ console.warn('Hand-over not stored:', e); }
+  return key;
+}
+/* For the SSSP: its first day on the calendar and everyone put on it (any day).
+   Technicians from the SSSP list are ticked there; the others are named. */
+function ssspHandoff(j){
+  let first = '';
+  const ids = new Set();
+  Object.keys(state.cells).sort().forEach(k=>{
+    const c = state.cells[k];
+    if(!c || !c.zones) return;
+    Object.values(c.zones).forEach(zd=>{
+      const a = zd && zd.assigns && findAssign(zd, j.id);
+      if(!a) return;
+      if(!first) first = k;
+      (a.people || []).forEach(id=>ids.add(id));
+    });
+  });
+  const techs = [], others = [];
+  ids.forEach(id=>{
+    const p = state.people.find(x=>x.id===id);
+    if(!p) return;
+    if(p.ssspId && ssspTechs.some(t=>t.id===p.ssspId)) techs.push(p.ssspId);
+    else others.push(p.name);
+  });
+  return {kind:'sssp', jobId:j.id, num:j.num||'', name:j.name, date:first, techs, others};
+}
+function readInbox(){
+  if(WOP_MODE || !isLoaded || stopped || !me) return;
+  let box = [];
+  try{ box = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]'); }catch(e){}
+  if(!Array.isArray(box)) box = [];
+  const mine = box.filter(m=>m && m.userId === me.id);
+  if(!mine.length) return;
+  localStorage.setItem(INBOX_KEY, JSON.stringify(box.filter(m=>!(m && m.userId === me.id))));
+  const said = [];
+  mine.forEach(m=>{
+    const j = state.jobs.find(x=>x.id===m.jobId);
+    if(!j) return;
+    if(m.type === 'quote' && m.quote){
+      j.quote = {client: m.quote.client||'', attention: m.quote.attention||'', area: m.quote.area||''};
+      said.push('Quotation details kept for ' + j.name);
+    }else if(m.type === 'sssp' && /^\d{4}-\d{2}-\d{2}$/.test(m.date || '')){
+      j.sssp = m.date;
+      said.push('SSSP ✓ for ' + j.name);
+    }else if(m.type === 'vo' && +m.num > 0){
+      j.voLast = Math.max(+j.voLast || 0, +m.num);
+      said.push('VO-' + String(m.num).padStart(2, '0') + ' used for ' + j.name);
+    }
+  });
+  if(!said.length) return;
+  save();
+  if(pnCurrentJob){
+    const j = state.jobs.find(x=>x.id===pnCurrentJob);
+    const el = document.getElementById('pnSssp');
+    if(j && el && document.activeElement !== el) el.value = j.sssp || '';
+  }
+  toast(said.join(' · '));
+}
+window.addEventListener('storage', e=>{ if(e.key === INBOX_KEY) readInbox(); });
 
 /* ================= calendar ================= */
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -5794,8 +5907,8 @@ function openWop(){
   const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.value = v; };
   set('wFormDate', wopToday());
   // the PM is almost always the same person, so carry that much over
-  set('wPm', st.last.pm || '');
-  set('wMobile', st.last.mobile || '');
+  set('wPm', (me && me.pmName) || st.last.pm || '');
+  set('wMobile', (me && me.pmPhone) || st.last.mobile || '');
   // opened for a project: the address used for it last time, else its name
   const job = WOP_JOB ? state.jobs.find(x=>x.id===WOP_JOB) : null;
   if(job){
@@ -5919,9 +6032,9 @@ async function closeWopWindow(){
 
 /* ---------- wiring ---------- */
 document.getElementById('wopFormBtn').onclick = ()=> openTool('wop');
-document.querySelectorAll('#rightActions [data-soon]').forEach(b=>{
-  b.onclick = ()=> toast(b.textContent.trim()+': coming in the next update');
-});
+document.getElementById('ssspBtn').onclick = ()=> openTool('sssp');
+document.getElementById('voBtn').onclick   = ()=> openTool('vo');
+document.getElementById('poBtn').onclick   = ()=> openTool('po');
 document.getElementById('wopClose').onclick = ()=> WOP_MODE ? closeWopWindow() : closeWop();
 document.getElementById('wopClear').onclick = clearWop;
 document.getElementById('wopSave').onclick = wopSaveAsPdf;

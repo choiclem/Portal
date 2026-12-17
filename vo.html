@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variation · Argus Fire</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #b8b8b8; font-family: Arial, sans-serif; font-size: 13px; color: #111; padding: 16px; }
+
+.toolbar { max-width: 800px; margin: 0 auto 12px; display: flex; gap: 8px; align-items: center; }
+.toolbar-title { flex: 1; font-size: 12px; color: #555; }
+.toolbar-for { display:block; font-size: 13px; font-weight: bold; color: #111; }
+.btn { font-size: 12px; padding: 7px 15px; border: 1.5px solid #333; background: #f0f0f0; cursor: pointer; }
+.btn:hover { background: #333; color: #fff; }
+.btn-orange { background: #E87722; color: #fff; border-color: #E87722; }
+.btn-orange:hover { background: #c96210; border-color: #c96210; }
+
+.sheet { max-width: 800px; margin: 0 auto; background: #fff; box-shadow: 0 3px 20px rgba(0,0,0,0.25); }
+.page { padding: 18px 22px 22px; }
+
+.logo-banner { display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; margin-bottom:10px; border-bottom:3px solid #E87722; }
+.logo-banner img { height:40px; object-fit:contain; }
+.form-ref { font-size:10px; color:#999; text-align:right; line-height:1.5; }
+
+.form-title-row { background:#1a1a1a; color:#fff; font-size:14px; font-weight:bold; letter-spacing:0.06em; padding:6px 10px; text-align:center; text-transform:uppercase; margin-bottom:0; }
+
+/* Tables */
+table { width:100%; border-collapse:collapse; }
+.party-tbl td, .info-tbl td, .desc-tbl td, .price-tbl th, .price-tbl td,
+.total-tbl td, .cond-tbl td, .sig-tbl td, .comments-tbl td { border:1px solid #bbb; padding:3px 5px; vertical-align:middle; word-break:break-word; overflow-wrap:break-word; }
+
+.lbl-dark { background:#dfdfdf; font-weight:bold; font-size:12px; white-space:nowrap; }
+.lbl { background:#efefef; font-size:11px; color:#444; white-space:nowrap; vertical-align:middle; }
+.inp { background:transparent; border:none; outline:none; font-family:Arial; font-size:12px; color:#111; width:100%; }
+.inp-yellow { background:#ffffcc !important; }
+textarea.inp { resize:none; line-height:1.4; overflow:hidden; }
+.price-tbl td input { background:transparent; border:none; outline:none; font-family:Arial; font-size:12px; color:#111; width:100%; }
+.sig-inp { background:transparent; border:none; border-bottom:1px solid #ccc; outline:none; font-family:Arial; font-size:12px; width:100%; }
+.photo-caption-area input { width:100%; border:none; outline:none; font-family:Arial; font-size:12px; background:transparent; }
+
+.section-title { background:#d8d8d8; font-weight:bold; font-size:12px; padding:5px 8px; border:1px solid #bbb; border-top:none; text-transform:uppercase; letter-spacing:0.03em; }
+
+.price-tbl { border-top:none; }
+.price-tbl th { background:#ccffcc; font-size:11px; font-weight:600; text-align:center; padding:4px 5px; }
+.col-num { width:26px; text-align:center; color:#999; font-size:11px; }
+.col-desc { }
+.col-qty { width:46px; text-align:center; }
+.col-unit { width:54px; text-align:center; }
+.col-rate { width:75px; text-align:right; }
+.col-amt { width:85px; text-align:right; }
+.col-del { width:22px; text-align:center; border-left:none !important; }
+
+.add-row-btn { width:100%; background:none; border:1px dashed #ccc; border-top:none; padding:5px; font-size:11px; cursor:pointer; color:#aaa; font-family:Arial; }
+.add-row-btn:hover { background:#f9f9f9; color:#333; border-color:#555; }
+
+.total-tbl { border-top:2px solid #555; }
+.total-label { font-weight:bold; font-size:13px; }
+.total-val { font-weight:bold; font-size:16px; color:#c0392b; text-align:right; width:100px; }
+
+.cond-label { background:#efefef; font-weight:bold; font-size:11px; vertical-align:top; width:200px; padding:5px 7px; }
+.cond-tbl textarea { width:100%; background:transparent; border:none; outline:none; font-family:Arial; font-size:12px; resize:none; min-height:50px; }
+
+.sig-lbl2 { background:#efefef; font-size:11px; color:#444; white-space:nowrap; }
+.approval-stamp { display:inline-block; border:2px solid #2c5f2e; color:#2c5f2e; font-weight:bold; font-size:11px; letter-spacing:0.1em; padding:2px 7px; opacity:0.35; transition:opacity 0.15s; }
+.approval-stamp.active { opacity:1; }
+
+.comments-tbl textarea { width:100%; background:transparent; border:none; outline:none; font-family:Arial; font-size:12px; resize:none; min-height:50px; }
+.comments-lbl { background:#efefef; font-weight:bold; font-size:11px; vertical-align:top; white-space:nowrap; width:80px; }
+
+.page-footer { display:flex; justify-content:space-between; font-size:9px; color:#bbb; padding-top:6px; border-top:1px solid #eee; margin-top:8px; }
+
+/* Photos */
+.page-divider { border-top:2px solid #ddd; }
+.photo-page { page-break-before: always; break-before: page; }
+.photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; page-break-inside:avoid; }
+.photo-slot-wrapper { display:flex; flex-direction:column; border:1px solid #ccc; page-break-inside:avoid; break-inside:avoid; }
+.photo-slot { aspect-ratio:4/3; position:relative; background:#f0f0f0; overflow:hidden; cursor:pointer; }
+.photo-slot:hover { background:#ececec; }
+.photo-slot img { width:100%; height:100%; object-fit:contain; display:block; background:#f0f0f0; }
+.photo-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:#ccc; pointer-events:none; }
+.photo-placeholder svg { width:26px; height:26px; }
+.photo-placeholder span { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; }
+.photo-slot.has-image .photo-placeholder { display:none; }
+.photo-slot.has-image .photo-remove { display:flex !important; }
+.photo-remove { position:absolute; top:5px; right:5px; background:rgba(0,0,0,0.5); color:#fff; border:none; width:22px; height:22px; cursor:pointer; font-size:13px; border-radius:50%; display:none; align-items:center; justify-content:center; z-index:10; }
+.photo-caption-area { padding:4px 7px; border-top:1px solid #ddd; background:#fff; }
+.photo-caption-label { font-size:9px; color:#ccc; text-transform:uppercase; margin-bottom:2px; }
+.photo-caption-area input { width:100%; border:none; outline:none; font-family:Arial; font-size:12px; background:transparent; }
+.add-more-btn { grid-column:1/-1; border:1.5px dashed #ccc; background:none; padding:12px; font-size:11px; cursor:pointer; color:#aaa; font-family:Arial; }
+.add-more-btn:hover { border-color:#333; color:#333; }
+.file-input { display:none; }
+
+@media print {
+  body { background:white; padding:0; margin:0; }
+  .toolbar { display:none; }
+  .sheet { max-width:100%; box-shadow:none; width:100%; }
+  .page { padding:8mm 10mm; }
+  .add-row-btn, .add-more-btn, .photo-remove { display:none !important; }
+  .col-del { display:none; }
+  .photo-page { page-break-before:always; break-before:page; }
+  .photo-slot-wrapper { page-break-inside:avoid; break-inside:avoid; }
+  @page { margin:0; size:A4 portrait; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="toolbar-title"><span class="toolbar-for" id="voFor"></span>Argus Fire Systems Service Ltd – Variation Submittal VS1.2</span>
+  <button class="btn" id="voPrint">&#9113; Print / Save PDF</button>
+  <button class="btn btn-orange" id="voNew">&#8635; New Form</button>
+</div>
+
+<div class="sheet">
+  <div class="page">
+
+    <!-- LOGO -->
+    <div class="logo-banner">
+      <img src="assets/argus-logo.jpg" alt="Argus Fire Protection">
+      <div class="form-ref">Form Ref VS1.2 &middot; Rev Mar 2003<br>New Zealand Contractors&rsquo; Federation<br>The NZ Building Subcontractors&rsquo; Federation Inc.</div>
+    </div>
+
+    <div class="form-title-row">Variation Submittal</div>
+
+    <!-- FROM / TO -->
+    <table class="party-tbl">
+      <tr>
+        <td class="lbl-dark" style="width:75px;" rowspan="3">FROM<br>(Payee)</td>
+        <td class="lbl" style="width:65px;">COMPANY<br>Name</td>
+        <td style="width:250px;"><input class="inp" type="text" value="Argus Fire Systems Service Ltd"></td>
+        <td class="lbl-dark" style="width:65px;" rowspan="3">TO<br>(Payer)</td>
+        <td class="lbl" style="width:65px;">COMPANY<br>Name</td>
+        <td><input class="inp" type="text" id="voToCompany" placeholder="Company / Organisation name"></td>
+      </tr>
+      <tr>
+        <td class="lbl">Address</td>
+        <td><input class="inp" type="text" value="Level 1 / 485 Great South Road, Penrose"></td>
+        <td class="lbl">Attention</td>
+        <td><input class="inp" type="text" id="voAttention" placeholder="Contact person"></td>
+      </tr>
+      <tr>
+        <td class="lbl">Contact</td>
+        <td><input class="inp" type="text" id="voContact" placeholder="Contact name"></td>
+        <td class="lbl">Mob</td>
+        <td><input class="inp" type="text" placeholder="Mobile number"></td>
+      </tr>
+    </table>
+
+    <!-- PROJECT INFO -->
+    <table class="info-tbl" style="border-top:none;">
+      <tr>
+        <td class="lbl" style="width:90px;">Project</td>
+        <td><input class="inp inp-yellow" type="text" id="voProject" placeholder="Project name / address"></td>
+        <td class="lbl" style="width:65px;">Trade</td>
+        <td style="width:180px;"><input class="inp" type="text" value="Fire Protection"></td>
+        <td class="lbl" style="width:65px;">Our Ref</td>
+        <td style="width:130px;"><input class="inp" type="text" id="voOurRef" placeholder="PRO-XXXXXXX"></td>
+      </tr>
+      <tr>
+        <td class="lbl">Site Location</td>
+        <td colspan="3"><input class="inp inp-yellow" type="text" id="voSite" placeholder="Site / location details"></td>
+        <td class="lbl">Date Received</td>
+        <td><input class="inp" type="date" id="voDate"></td>
+      </tr>
+      <tr>
+        <td class="lbl">Variation Description</td>
+        <td colspan="3"><input class="inp" type="text" placeholder="Brief one-line description of the variation"></td>
+        <td class="lbl">Document Ref</td>
+        <td><input class="inp" type="text" id="voDocRef" placeholder="VO-01"></td>
+      </tr>
+    </table>
+
+    <!-- DETAILED DESCRIPTION -->
+    <table class="desc-tbl" style="border-top:none;">
+      <tr>
+        <td style="background:#efefef; font-size:10px; color:#555; line-height:1.6; width:160px; vertical-align:top; padding:6px;">
+          Detailed description of work / explanation / reason for variation (unless stated in an instruction) e.g. what was done, why the work is a variation, who instructed, how and when.
+        </td>
+        <td style="vertical-align:top;">
+          <textarea class="inp" id="descTextarea" rows="8" placeholder="" oninput="autoExpand(this)"></textarea>
+        </td>
+        <td style="background:#efefef; text-align:center; vertical-align:middle; width:95px; font-size:11px; font-weight:600; line-height:1.7; padding:6px;">
+          Submitted<br>Price As<br>Detailed Below<br>
+          <div style="margin-top:4px; font-size:16px; font-weight:bold; color:#c0392b;" id="totalDisplayTop">$0.00</div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- PRICE BREAKDOWN -->
+    <div class="section-title">Variation Price Breakdown</div>
+    <table class="price-tbl">
+      <thead>
+        <tr>
+          <th class="col-num" rowspan="2">#</th>
+          <th class="col-desc" rowspan="2">Description</th>
+          <th class="col-qty" rowspan="2">Qty</th>
+          <th colspan="3">Amount</th>
+          <th class="col-del" rowspan="2"></th>
+        </tr>
+        <tr>
+          <th class="col-unit">Unit</th>
+          <th class="col-rate">Rate ($)</th>
+          <th class="col-amt">Amount ($)</th>
+        </tr>
+      </thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+    <button class="add-row-btn" onclick="addRow()">+ Add Line Item</button>
+
+    <!-- TOTAL -->
+    <table class="total-tbl">
+      <tr>
+        <td class="total-label">TOTAL VARIATION (GST exclusive)</td>
+        <td class="total-val" id="totalDisplay">$0.00</td>
+        <td style="width:22px; border-left:none;"></td>
+      </tr>
+    </table>
+
+    <!-- CONDITIONS -->
+    <table class="cond-tbl" style="border-top:none;">
+      <tr>
+        <td class="cond-label">THIS VARIATION PRICE IS SUBJECT TO THE FOLLOWING CONDITIONS:</td>
+        <td><textarea placeholder="e.g. Prices valid 30 days, subject to access being provided, etc."></textarea></td>
+      </tr>
+    </table>
+
+    <!-- SIGNATURES -->
+    <table class="sig-tbl" style="border-top:none;">
+      <tr>
+        <td class="sig-lbl2" style="width:65px;">SIGNED</td>
+        <td style="width:180px;"><input class="sig-inp" type="text" placeholder=""></td>
+        <td class="sig-lbl2" style="width:45px;">DATE</td>
+        <td style="width:120px;"><input class="sig-inp" type="text" placeholder=""></td>
+        <td class="sig-lbl2">APPROVAL REQUESTED BY</td>
+        <td><input class="sig-inp" type="text" placeholder="Name"></td>
+      </tr>
+      <tr>
+        <td class="sig-lbl2">APPROVED BY</td>
+        <td><input class="sig-inp" type="text" placeholder=""></td>
+        <td class="sig-lbl2">VO REF</td>
+        <td><input class="sig-inp" type="text" placeholder=""></td>
+        <td colspan="2">
+          <div style="display:flex; align-items:center; gap:16px; padding:2px 0;">
+            <label style="font-size:11px; cursor:pointer; display:flex; align-items:center; gap:7px;">
+              <input type="checkbox" onchange="document.getElementById('stamp').classList.toggle('active',this.checked)">
+              <span class="approval-stamp" id="stamp">APPROVED</span>
+            </label>
+            <label style="font-size:11px; cursor:pointer; display:flex; align-items:center; gap:7px;">
+              <input type="checkbox" onchange="document.getElementById('stamp-rejected').classList.toggle('active',this.checked)">
+              <span class="approval-stamp" id="stamp-rejected" style="border-color:#c0392b; color:#c0392b;">REJECTED</span>
+            </label>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- COMMENTS -->
+    <table class="comments-tbl" style="border-top:none;">
+      <tr>
+        <td class="comments-lbl">COMMENTS</td>
+        <td><textarea style="min-height:75px;"></textarea></td>
+      </tr>
+    </table>
+
+    <div class="page-footer">
+      <span>Original Copy &ndash; Yellow &middot; File Copy &ndash; White</span>
+      <span>To Reorder: Forms Control Ltd &middot; Ph 09 570 2272 &middot; orders@formscontrol.co.nz</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2: PHOTOS -->
+  <div class="page photo-page">
+    <div class="logo-banner">
+      <img src="assets/argus-logo.jpg" alt="Argus Fire Protection">
+      <div class="form-ref" style="display:flex; align-items:center; gap:6px; font-size:11px;">
+        Project: <input type="text" id="voProject2" style="border:none; border-bottom:1px solid #ccc; outline:none; font-family:Arial; font-size:12px; width:230px; background:transparent;">
+        Our Ref: <input type="text" id="voOurRef2" style="border:none; border-bottom:1px solid #ccc; outline:none; font-family:Arial; font-size:12px; width:120px; background:transparent;">
+      </div>
+    </div>
+
+    <div class="form-title-row" style="margin-bottom:16px;">Variation Photos &ndash; Supporting Documentation</div>
+    <div class="photo-grid" id="photoGrid"></div>
+
+    <div class="page-footer">
+      <span>Photo Record &ndash; VS1.2 Attachment</span><span>Page 2</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function autoExpand(el){
+  el.style.height='auto';
+  el.style.height=(el.scrollHeight)+'px';
+}
+
+let rows = [], rowCounter = 0;
+
+function fmt(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+
+function addRow(){
+  rowCounter++;
+  const id = rowCounter;
+  rows.push(id);
+  const tr = document.createElement('tr');
+  tr.id = 'row-'+id;
+  tr.innerHTML = `
+    <td class="col-num">${id}</td>
+    <td class="col-desc"><input type="text" placeholder=""></td>
+    <td class="col-qty"><input type="number" id="qty-${id}" placeholder="" min="0" step="any" style="text-align:center;" oninput="calcRow(${id})"></td>
+    <td class="col-unit"><input type="text" placeholder="ea/hr" style="text-align:center;"></td>
+    <td class="col-rate"><input type="number" id="rate-${id}" placeholder="" min="0" step="0.01" style="text-align:right;" oninput="calcRow(${id})"></td>
+    <td class="col-amt"><input type="number" id="amt-${id}" placeholder="" step="0.01" style="text-align:right; font-weight:600; color:#111;" oninput="updateTotal()"></td>
+    <td class="col-del"><button onclick="removeRow(${id})" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px;" onmouseover="this.style.color='#c0392b'" onmouseout="this.style.color='#ccc'">&#x2715;</button></td>`;
+  document.getElementById('priceBody').appendChild(tr);
+}
+
+function calcRow(id){
+  const qty  = parseFloat(document.getElementById('qty-'+id)?.value)  || 0;
+  const rate = parseFloat(document.getElementById('rate-'+id)?.value) || 0;
+  const amtEl = document.getElementById('amt-'+id);
+  if(amtEl){
+    amtEl.value = (qty && rate) ? (qty * rate).toFixed(2) : '';
+  }
+  updateTotal();
+}
+
+function removeRow(id){
+  document.getElementById('row-'+id)?.remove();
+  rows=rows.filter(r=>r!==id); updateTotal();
+}
+
+function updateTotal(){
+  let t=0;
+  rows.forEach(id=>{ const el=document.getElementById('amt-'+id); if(el) t+=parseFloat(el.value)||0; });
+  const s=fmt(t);
+  document.getElementById('totalDisplay').textContent=s;
+  document.getElementById('totalDisplayTop').textContent=s;
+}
+
+for(let i=0;i<14;i++) addRow();
+
+// Set row 1 defaults: Labour 2 men x 8 hours, rate 145.00
+const r1desc = document.querySelector('#row-1 .col-desc input');
+const r1rate = document.getElementById('rate-1');
+if(r1desc) r1desc.value = 'Labour 2 men x 8 hours';
+if(r1rate){ r1rate.value = '145.00'; }
+
+// Set row 3 default: Materials
+const r3desc = document.querySelector('#row-3 .col-desc input');
+if(r3desc) r3desc.value = 'Materials';
+
+// PHOTOS
+let photoSlots=[];
+function initPhotos(){
+  for(let i=0;i<6;i++) addPhotoSlot();
+  const btn=document.createElement('button');
+  btn.className='add-more-btn'; btn.textContent='+ Add More Photo Slots';
+  btn.onclick=()=>{addPhotoSlot();addPhotoSlot();};
+  document.getElementById('photoGrid').appendChild(btn);
+}
+
+function addPhotoSlot(){
+  const grid=document.getElementById('photoGrid');
+  const addBtn=grid.querySelector('.add-more-btn');
+  const id='ph-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  const w=document.createElement('div'); w.className='photo-slot-wrapper';
+  const s=document.createElement('div'); s.className='photo-slot'; s.id=id;
+  const fi=document.createElement('input'); fi.type='file'; fi.accept='image/*'; fi.className='file-input';
+  fi.onchange=e=>loadPhoto(e,id);
+  const ph=document.createElement('div'); ph.className='photo-placeholder';
+  ph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Click to upload</span>';
+  const rm=document.createElement('button'); rm.className='photo-remove'; rm.textContent='x';
+  rm.onclick=e=>{e.stopPropagation();clearPhoto(id);};
+  const img=document.createElement('img'); img.style.display='none';
+  s.appendChild(fi); s.appendChild(ph); s.appendChild(img); s.appendChild(rm);
+  s.onclick=()=>fi.click();
+  const cap=document.createElement('div'); cap.className='photo-caption-area';
+  cap.innerHTML='<div class="photo-caption-label">Caption / Description</div><input type="text" placeholder="Describe this photo...">';
+  w.appendChild(s); w.appendChild(cap);
+  if(addBtn) grid.insertBefore(w,addBtn); else grid.appendChild(w);
+  photoSlots.push(id);
+}
+
+function loadPhoto(e,id){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const s=document.getElementById(id);
+    const img=s.querySelector('img');
+    img.src=ev.target.result; img.style.display='block';
+    s.classList.add('has-image');
+  };
+  r.readAsDataURL(f);
+}
+
+function clearPhoto(id){
+  const s=document.getElementById(id);
+  const img=s.querySelector('img');
+  img.src=''; img.style.display='none';
+  s.classList.remove('has-image');
+  s.querySelector('input[type=file]').value='';
+}
+
+
+initPhotos();
+</script>
+<script>
+/* Opened by the Job Scheduler (Create VO). The scheduler leaves the details in
+   this browser (same site): PM, and for a project dropped on the button its name,
+   PRO number, the quotation details an SSSP read for it, and the last VO number.
+   Nothing typed here is kept. Printing uses up the VO number and tells the
+   scheduler, so the next VO for the project gets the next one; printing the
+   same VO again does not. */
+(function(){
+  const HANDOFF = 'portal-handoff:', INBOX = 'portal-inbox';
+  const $id = id => document.getElementById(id);
+  const pad2 = n => String(n).padStart(2, '0');
+  const d = new Date();
+  $id('voDate').value = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+
+  const key = new URLSearchParams(location.search).get('from');
+  let h = null;
+  if(key){ try{ h = JSON.parse(localStorage.getItem(HANDOFF + key)); }catch(e){} }
+  if(!h || h.kind !== 'vo') h = null;
+  if(h && h.pm) $id('voContact').value = h.pm;
+
+  if(h && h.jobId){
+    const q = h.quote || {};
+    $id('voProject').value = h.name || '';
+    $id('voOurRef').value = h.num || '';
+    $id('voSite').value = q.area || '';
+    $id('voToCompany').value = q.client || '';
+    $id('voAttention').value = q.attention || '';
+    // the next number: after the last one used, also one the scheduler has not picked up yet
+    let last = +h.voLast || 0;
+    try{ JSON.parse(localStorage.getItem(INBOX) || '[]').forEach(m=>{ if(m && m.type === 'vo' && m.jobId === h.jobId) last = Math.max(last, +m.num || 0); }); }catch(e){}
+    $id('voDocRef').value = 'VO-' + pad2(last + 1);
+    $id('voFor').textContent = 'VO for ' + (h.num ? h.num + ' · ' : '') + (h.name || '');
+  }else{
+    $id('voFor').textContent = 'New VO';
+  }
+  const mirror = (a, b)=>{ const from = $id(a), to = $id(b); const copy = ()=>{ to.value = from.value; }; from.addEventListener('input', copy); copy(); };
+  mirror('voProject', 'voProject2');
+  mirror('voOurRef', 'voOurRef2');
+
+  const voNumber = ()=>{ const m = /^\s*VO-?\s*(\d+)\s*$/i.exec($id('voDocRef').value); return m ? +m[1] : 0; };
+  let used = 0;   // the number this window has used up already
+  function useNumber(){
+    if(!h || !h.jobId) return;
+    const n = voNumber();
+    if(!n || n === used) return;
+    used = n;
+    try{
+      const box = JSON.parse(localStorage.getItem(INBOX) || '[]');
+      box.push({ type:'vo', jobId:h.jobId, userId:h.userId, num:n, at:Date.now() });
+      localStorage.setItem(INBOX, JSON.stringify(box.slice(-50)));
+      // New Form opens this page again: it should start from the number after this one
+      h.voLast = Math.max(+h.voLast || 0, n);
+      localStorage.setItem(HANDOFF + key, JSON.stringify(h));
+    }catch(e){}
+  }
+  const fileName = ()=> ([$id('voDocRef').value, $id('voOurRef').value, $id('voProject').value]
+    .map(v=>v.trim()).filter(Boolean).join(' ') || 'Variation').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+  let titleBefore = '';
+  // Ctrl+P counts too
+  addEventListener('beforeprint', ()=>{ useNumber(); titleBefore = document.title; document.title = fileName(); });
+  addEventListener('afterprint', ()=>{ if(titleBefore) document.title = titleBefore; });
+  $id('voPrint').onclick = ()=> window.print();
+  $id('voNew').onclick = ()=>{
+    if(confirm('Start a new VO? What is in this one is not kept.')) location.reload();
+  };
+  if(h && h.jobId) document.title = $id('voDocRef').value + ' · ' + (h.num ? h.num + ' ' : '') + (h.name || '');
+})();
+</script>
+</body>
+</html>
