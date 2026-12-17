@@ -4,27 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PDF combine & PO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>window.priceCloudReady = new Promise(r => { window.resolvePriceCloud = r; });</script>
 <style>
   :root{
-    --bg:#111417; --panel:#1a1f24; --panel2:#20262c;
-    --ink:#e8ecef; --dim:#8a949e; --line:#2c343b;
-    --accent:#4da3ff; --ok:#3ecf8e; --err:#ff6b6b;
+    /* the scheduler's dark side columns and orange */
+    --bg:#1b1f22; --panel:#22272b; --panel2:#2b3137;
+    --ink:#e9ecee; --dim:#9aa3ab; --line:#3a4149;
+    --accent:#e8632b; --ok:#3ecf8e; --err:#ff6b6b;
     --mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     background:var(--bg); color:var(--ink);
-    font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font:14px/1.5 'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     min-height:100vh; display:flex; justify-content:center; padding:40px 16px;
   }
   .app{width:100%;max-width:720px}
   .apphead{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
   .apphead h1{flex:1}
-  h1{font-size:17px;font-weight:600;letter-spacing:-.2px}
+  h1{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;letter-spacing:.05em;line-height:1.2;text-transform:uppercase}
   .hbtn{
     background:var(--panel);border:1px solid var(--line);color:var(--ink);
     border-radius:7px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;
@@ -193,7 +196,7 @@
     width:100%;border:none;background:transparent;color:#1c2128;
     padding:6px 8px;font-size:12.5px;font-family:var(--mono);outline:none;
   }
-  .sheet input:focus{background:#dbeafe;box-shadow:inset 0 0 0 2px var(--accent)}
+  .sheet input:focus{background:#fdebe2;box-shadow:inset 0 0 0 2px var(--accent)}
   .sheet td.pcol{width:110px}
   .pp-add{
     background:var(--panel2);border:1px dashed var(--line);color:var(--dim);
