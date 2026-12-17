@@ -999,7 +999,34 @@
   }
   body.toolsOpen #toolsCol{display:block}
   body.toolsOpen.toolsIn #toolsCol{opacity:1;transform:none}
-  /* ===== right column (backlog + notes), dark like the others ===== */
+  /* ===== right column (backlog + notes), dark like the others =====
+     Hidden when the page opens; the thin rail at the right edge shows / hides it. */
+  body:not(.rightOpen) #rightbar{display:none}
+  #rightRail{
+    width:26px;flex-shrink:0;
+    background:var(--panel);color:#cfd5da;
+    border:none;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:12px 0;cursor:pointer;font-family:inherit;
+    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
+  }
+  #rightRail:hover{background:var(--panel2);color:#fff}
+  #rightRail:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  #rightRail .railChev{font-size:var(--fs-lg);line-height:1}
+  #rightRail .railLabel{
+    writing-mode:vertical-rl;white-space:nowrap;
+    font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+  }
+  /* how many are waiting, so a hidden urgent project is not forgotten */
+  #rightRail .railCount{
+    min-width:18px;padding:1px 4px;border-radius:9px;
+    font-size:var(--fs-xs);font-weight:700;line-height:1.4;text-align:center;color:#fff;
+  }
+  #rightRail .railCount.urgent{background:var(--accent)}
+  #rightRail .railCount.new{background:rgba(255,255,255,.2)}
+  #rightRail .railCount:empty, body.rightOpen #rightRail .railCount{display:none}
+  body.wopMode #rightRail{display:none}
   #rightbar{
     width:230px;flex-shrink:0;
     background:var(--panel);color:#e9ecee;
@@ -1522,7 +1549,13 @@
   </div>
 </main>
 
-<!-- ===== RIGHT COLUMN : backlog drop zones + notes ===== -->
+<!-- ===== RIGHT COLUMN : backlog drop zones + notes; hidden until the rail is clicked ===== -->
+<button type="button" id="rightRail" aria-controls="rightbar" aria-expanded="false" title="Show urgent / new projects and notes">
+  <span class="railChev" aria-hidden="true">‹</span>
+  <span class="railCount urgent" id="railUrgent"></span>
+  <span class="railCount new" id="railNew"></span>
+  <span class="railLabel">Urgent · New · Notes</span>
+</button>
 <aside id="rightbar">
   <div class="rbox">
     <div class="rboxHead">Urgent project to be scheduled</div>
@@ -3225,6 +3258,12 @@ function renderBacklog(){
       list.appendChild(chip);
     });
   });
+  [['railUrgent','urgent'],['railNew','new']].forEach(([id, bucket])=>{
+    const el = document.getElementById(id), n = (state.backlog[bucket]||[]).length;
+    if(!el) return;
+    el.textContent = n || '';
+    el.title = n ? n+' '+bucket : '';
+  });
 }
 
 
@@ -4823,6 +4862,17 @@ function setToolsShown(on){
 }
 setToolsShown(false);
 document.getElementById('toolsBtn').onclick = ()=> setToolsShown(!toolsWanted);
+
+/* right column (Urgent / New / Notes): hidden when the page opens */
+function setRightShown(on){
+  const rail = document.getElementById('rightRail');
+  document.body.classList.toggle('rightOpen', on);
+  rail.setAttribute('aria-expanded', on ? 'true' : 'false');
+  rail.title = (on ? 'Hide' : 'Show')+' urgent / new projects and notes';
+  rail.querySelector('.railChev').textContent = on ? '›' : '‹';
+  renderCal();   // the calendar is wider or narrower now
+}
+document.getElementById('rightRail').onclick = ()=> setRightShown(!document.body.classList.contains('rightOpen'));
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && toolsWanted) setToolsShown(false); });
 document.querySelector('main').addEventListener('pointerdown', ()=>{ if(toolsWanted) setToolsShown(false); });
 document.getElementById('manageClose').onclick = closeManage;
