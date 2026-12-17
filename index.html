@@ -188,7 +188,7 @@
   }
   .jobChip{color:#fff;position:relative}
   /* the delete × is lifted out of the flow so the number row gets the chip's
-     full width — otherwise the badge pushes the folder button onto a second line */
+     full width — otherwise the badge pushes the LINK button onto a second line */
   .jobChip .chipDel{position:absolute;top:2px;right:5px;margin-left:0;z-index:1}
   .jobChip .chipBody{flex:1 1 auto;width:100%}
   .jobChip .chipName{padding-right:13px}
@@ -229,16 +229,6 @@
   }
   .jobChip .linkBtn:hover{background:#fff;color:#000;transform:scale(1.15)}
   .jobChip .linkBtn:active{transform:scale(.94)}
-  /* second shortcut, same shape as LINK, for the project's folder */
-  .jobChip .folderBtn{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    color:rgba(0,0,0,.6);background:rgba(255,255,255,.55);
-    border:none;border-radius:5px;padding:0 4px;cursor:pointer;
-    flex-shrink:0;line-height:1.4;
-    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-med) var(--ease-pop);
-  }
-  .jobChip .folderBtn:hover{background:#fff;color:#000;transform:scale(1.15)}
-  .jobChip .folderBtn:active{transform:scale(.94)}
   /* not set up yet — opaque fills so they stay legible on top of any of the
      18 project colours instead of blending into the chip */
   .jobChip .linkBtn.unset{
@@ -247,17 +237,6 @@
     font-weight:700;
   }
   .jobChip .linkBtn.unset:hover{background:#ffdf85;color:#5c4300}
-  .jobChip .folderBtn{display:inline-flex;align-items:center;padding:1px 4px}
-  .jobChip .fIcon{
-    width:13px;height:13px;display:block;
-    fill:none;stroke:currentColor;stroke-width:1.4;
-    stroke-linecap:round;stroke-linejoin:round;
-  }
-  .jobChip .folderBtn.unset{
-    background:#ffe9a8;
-    color:#7a5a00;
-  }
-  .jobChip .folderBtn.unset:hover{background:#ffdf85;color:#5c4300}
   .personChip{
     background:#3a4149;color:#eef1f3;
     border-left:3px solid #9aa4ad;
@@ -2957,8 +2936,7 @@ function renderJobs(){
     const newBadge = jobIsNew(j) ? '<span class="chipNew" title="Added in the last 3 days">N</span>' : '';
     const numHtml = j.num
       ? '<span class="chipNumRow">'+newBadge+'<span class="chipNum">'+esc(j.num)+'</span>'+
-        '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button>'+
-        '<button type="button" class="folderBtn'+(j.folder?'':' unset')+'" data-jid="'+j.id+'">'+folderIcon(j.folder)+'</button></span>'
+        '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button></span>'
       : (newBadge ? '<span class="chipNumRow">'+newBadge+'</span>' : '');
     el.innerHTML = '<span class="chipBody">'+numHtml+'<span class="chipName">'+esc(j.name)+'</span></span>';
     const del = document.createElement('button');
@@ -2972,20 +2950,13 @@ function renderJobs(){
         openProjectLink(j);
       };
     }
-    const folderBtn = el.querySelector('.folderBtn');
-    if(folderBtn){
-      folderBtn.onclick = (e)=>{
-        e.stopPropagation();
-        openProjectFolder(j);
-      };
-    }
     attachDrag(el, {t:'job', id:j.id, label:j.name, color:j.color});
     box.appendChild(el);
   });
   applyJobSearchFilter();
 }
 
-/* Folder icon, shared by the sidebar chip and the project note card:
+/* Folder icon for the project popup:
    papers inside when a folder link is set, an X across it when it isn't. */
 function folderIcon(hasFolder){
   const body = hasFolder
