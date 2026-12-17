@@ -803,6 +803,7 @@
   #projNotePop .pnSsspBtn.done{background:#1f6336;color:#fff}
   #projNotePop .pnSsspBtn:hover{filter:brightness(.94)}
   #projNotePop .pnSsspBtn:active{transform:scale(.96)}
+  #projNotePop .pnSsspBtn.dropOn{background:var(--accent);color:#fff;filter:none;transform:scale(1.06);box-shadow:0 0 0 3px #fdebe2}
 
   /* permit marker shown before the project name — green while valid, red once expired */
   .permitWarn{
@@ -1836,7 +1837,7 @@
     <button type="button" id="pnWopClear" class="pnWopClear" title="Clear expiry date">×</button>
   </div>
   <div class="pnWop">
-    <label title="Create SSSP marks it Done when the SSSP PDF is made for a project dropped on it">SSSP</label>
+    <label title="Done once the SSSP PDF is made for this project. Drop a quotation PDF on the button to make its SSSP.">SSSP</label>
     <button type="button" class="pnSsspBtn" id="pnSssp">Not done</button>
   </div>
   <div class="pnColors" id="pnColors"></div>
@@ -3187,7 +3188,8 @@ function showSsspState(j){
   const done = !!(j && j.sssp);
   b.textContent = done ? 'Done' : 'Not done';
   b.classList.toggle('done', done);
-  b.title = done ? 'Click to mark the SSSP as not done' : 'Click to mark the SSSP as done';
+  b.title = (done ? 'Click to mark the SSSP as not done' : 'Click to mark the SSSP as done')+
+    ' · drop a quotation PDF here to make this project\'s SSSP';
 }
 document.getElementById('pnSssp').addEventListener('click', ()=>{
   const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
@@ -3895,37 +3897,48 @@ function stashQuoteFile(key, f){
     };
   });
 }
-function openSsspWithQuote(f){
+/* j: the project it is for (a PDF dropped on the SSSP button in its popup),
+   which fills the SSSP in as a project dragged onto Create SSSP does */
+function openSsspWithQuote(f, j){
   const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  const url = cloud.ssspUrl + '?quote=' + key;
+  const url = cloud.ssspUrl + (j ? '?from=' + handOff(ssspHandoff(j)) + '&' : '?') + 'quote=' + key;
   const w = window.open(url, '_blank');      // straight away: the SSSP waits a moment for the file
   stashQuoteFile(key, f).then(()=>{
     if(w) return;
     gate('Open the SSSP',
-      'Your browser held back the new window. Open a new SSSP with '+f.name+' read in?',
+      'Your browser held back the new window. Open a new SSSP'+(j ? ' for '+j.name : '')+' with '+f.name+' read in?',
       [['Open SSSP', ()=>{ ungate(); window.open(url, '_blank'); }], ['Cancel', ungate, true]]);
   }).catch(err=> toast('The quotation could not be passed on: '+(err.message || err)));
 }
+/* Create SSSP takes a quotation PDF for a new SSSP; the SSSP button in a project's
+   popup takes one for a new SSSP of that project */
 (function(){
-  const btn = document.getElementById('ssspBtn');
+  const btns = [document.getElementById('ssspBtn'), document.getElementById('pnSssp')];
   const hasFiles = (e)=> !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
-  const onBtn = (e)=> !!(e.target && e.target.closest && e.target.closest('#ssspBtn'));
+  const target = (e)=>{
+    if(!isLoaded || !e.target || !e.target.closest) return null;
+    const b = e.target.closest('#ssspBtn, #pnSssp');
+    if(b && b.id === 'pnSssp' && !state.jobs.some(x=>x.id === pnCurrentJob)) return null;
+    return b;
+  };
+  const light = (b)=> btns.forEach(x=>x && x.classList.toggle('dropOn', x === b));
   window.addEventListener('dragover', (e)=>{
     if(!hasFiles(e)) return;
     e.preventDefault();
-    const on = onBtn(e) && isLoaded;
-    e.dataTransfer.dropEffect = on ? 'copy' : 'none';
-    btn.classList.toggle('dropOn', on);
+    const b = target(e);
+    e.dataTransfer.dropEffect = b ? 'copy' : 'none';
+    light(b);
   });
-  window.addEventListener('dragleave', (e)=>{ if(!e.relatedTarget) btn.classList.remove('dropOn'); });
+  window.addEventListener('dragleave', (e)=>{ if(!e.relatedTarget) light(null); });
   window.addEventListener('drop', (e)=>{
     if(!hasFiles(e)) return;
     e.preventDefault();
-    btn.classList.remove('dropOn');
-    if(!onBtn(e) || !isLoaded) return;
+    light(null);
+    const b = target(e);
+    if(!b) return;
     const f = [...e.dataTransfer.files].find(x=> /\.pdf$/i.test(x.name) || x.type === 'application/pdf');
     if(!f){ toast('Drop the quotation as a PDF'); return; }
-    openSsspWithQuote(f);
+    openSsspWithQuote(f, b.id === 'pnSssp' ? state.jobs.find(x=>x.id === pnCurrentJob) : null);
   });
 })();
 
