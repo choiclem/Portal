@@ -66,7 +66,7 @@
     overflow:hidden;
   }
 
-  /* ===== project column (beside the right bar), split top / bottom ===== */
+  /* ===== first column (Projects / Technicians), split top / bottom ===== */
   #sidebar{
     overflow-x:hidden;
     width:225px;flex-shrink:0;
@@ -984,32 +984,33 @@
 
   ::-webkit-scrollbar{width:9px;height:9px}
   ::-webkit-scrollbar-thumb{background:var(--grey-3);border-radius:5px}
-  #sidebar ::-webkit-scrollbar-thumb{background:#4a525a}
+  #sidebar ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#4a525a}
 
-  /* ===== right sidebar (backlog + notes) ===== */
+  /* ===== second column (tools + backlog), dark like the first ===== */
   #rightbar{
     width:230px;flex-shrink:0;
-    background:#fff;border-left:1px solid #11151a;
+    background:var(--panel);color:#e9ecee;
+    border-left:1px solid #11151a;
     display:flex;flex-direction:column;
   }
   .rbox{
     display:flex;flex-direction:column;min-height:0;
-    border-bottom:1px solid var(--line);
+    border-top:1px solid rgba(255,255,255,.08);
     flex:1;
   }
   .rboxHead{
     font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--grey-1);
+    letter-spacing:.06em;text-transform:uppercase;color:#cfd5da;
     padding:11px 14px 8px;flex-shrink:0;
   }
   .dropList{
     flex:1;min-height:60px;overflow-y:auto;
     padding:6px 10px 12px;display:flex;flex-direction:column;gap:8px;
-    margin:0 8px 10px;border:1.5px dashed #cfd2cd;border-radius:5px;
+    margin:0 8px 10px;border:1.5px dashed rgba(255,255,255,.18);border-radius:5px;
   }
-  .dropList.drop{border-color:var(--accent);background:rgba(232,99,43,.06)}
+  .dropList.drop{border-color:var(--accent);background:rgba(232,99,43,.12)}
   .dropList .placeholder{
-    font-size:var(--fs-sm);color:#a6abb0;text-align:center;padding:14px 4px;line-height:1.4;
+    font-size:var(--fs-sm);color:var(--grey-3);text-align:center;padding:14px 4px;line-height:1.4;
     pointer-events:none;
   }
   .backChip{
@@ -1040,7 +1041,6 @@
   body.dragActive .rActions .rBtn{pointer-events:none}
   .rActions .rDrop.dropOn{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px) scale(1.03);box-shadow:var(--sh-2)}
   .rIcon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .rbox:last-child{border-bottom:none}
 
   @media (max-width:980px){
     #rightbar{width:180px}
@@ -1374,6 +1374,66 @@
 </head>
 <body>
 
+<!-- ===== FIRST COLUMN : Projects (top) / Technicians (bottom) ===== -->
+<aside id="sidebar">
+  <div class="section" id="projectSection">
+    <div class="panelHead">
+      <h2>Projects <span class="countBadge" id="jobCount">0</span>
+        <button class="manageBtn" id="manageBtn" title="Open the project list editor">Manage</button>
+      </h2>
+      <div class="panelTip">Drag or double-click to add the project</div>
+      <div class="addRow">
+        <textarea id="jobInput" rows="1"></textarea>
+        <button id="jobAdd">Add</button>
+      </div>
+    </div>
+    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search projects…">
+    <div class="searchDivider"></div>
+    <div class="itemList" id="jobList"></div>
+  </div>
+
+  <div class="sidebarResizer" id="sidebarResizer" title="Drag to resize"></div>
+
+  <div class="section" id="techSection">
+    <div class="panelHead">
+      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
+        <button class="manageBtn" id="techManageBtn" title="Open the technician list editor">Manage</button>
+      </h2>
+      <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
+    </div>
+    <div class="addRow techCollapsible">
+      <input id="personInput" type="text" placeholder="Name" maxlength="20">
+      <button id="personAdd">Add</button>
+    </div>
+    <div class="itemList" id="personList"></div>
+  </div>
+</aside>
+
+<!-- ===== SECOND COLUMN : Other Project Tools + backlog drop zones ===== -->
+<aside id="rightbar">
+  <div class="rActions" id="rightActions">
+    <div class="rHead">
+      <h2>Other Project Tools</h2>
+      <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project</div>
+    </div>
+    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="wop" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
+    <div class="rDivider"></div>
+    <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
+    <a class="pdfBtn rBtn" id="ps3Link" href="https://choiclem.github.io/PS3-document/" target="_blank" rel="noopener" title="ARGUS PS3 Generator (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l4 4v3"/><path d="M8 8h5M8 11.5h3"/><circle cx="16.5" cy="15" r="3"/><path d="M15 17.6L14.2 21l2.3-1.2 2.3 1.2-.8-3.4"/></svg><span>PS3 generator</span><span class="rOut" aria-hidden="true">↗</span></a>
+    <a class="pdfBtn rBtn" id="signLink" href="https://choiclem.github.io/sign-doc/" target="_blank" rel="noopener" title="Argus e-Sign (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M4 21.5h16"/></svg><span>e-Sign</span><span class="rOut" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="rbox">
+    <div class="rboxHead">Urgent project to be scheduled</div>
+    <div class="dropList" id="urgentList" data-bucket="urgent"></div>
+  </div>
+  <div class="rbox">
+    <div class="rboxHead">New project waiting to be scheduled</div>
+    <div class="dropList" id="newList" data-bucket="new"></div>
+  </div>
+</aside>
+
 <!-- ===== CALENDAR ===== -->
 <main>
   <div class="topbar">
@@ -1434,66 +1494,6 @@
     </div>
   </div>
 </main>
-
-<!-- ===== PROJECT COLUMN (beside the right bar) : Projects (top) / Technicians (bottom) ===== -->
-<aside id="sidebar">
-  <div class="section" id="projectSection">
-    <div class="panelHead">
-      <h2>Projects <span class="countBadge" id="jobCount">0</span>
-        <button class="manageBtn" id="manageBtn" title="Open the project list editor">Manage</button>
-      </h2>
-      <div class="panelTip">Drag or double-click to add the project</div>
-      <div class="addRow">
-        <textarea id="jobInput" rows="1"></textarea>
-        <button id="jobAdd">Add</button>
-      </div>
-    </div>
-    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search projects…">
-    <div class="searchDivider"></div>
-    <div class="itemList" id="jobList"></div>
-  </div>
-
-  <div class="sidebarResizer" id="sidebarResizer" title="Drag to resize"></div>
-
-  <div class="section" id="techSection">
-    <div class="panelHead">
-      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
-        <button class="manageBtn" id="techManageBtn" title="Open the technician list editor">Manage</button>
-      </h2>
-      <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
-    </div>
-    <div class="addRow techCollapsible">
-      <input id="personInput" type="text" placeholder="Name" maxlength="20">
-      <button id="personAdd">Add</button>
-    </div>
-    <div class="itemList" id="personList"></div>
-  </div>
-</aside>
-
-<!-- ===== RIGHT COLUMN : backlog drop zones + action buttons ===== -->
-<aside id="rightbar">
-  <div class="rActions" id="rightActions">
-    <div class="rHead">
-      <h2>Other Project Tools</h2>
-      <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project</div>
-    </div>
-    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
-    <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
-    <button class="pdfBtn rBtn rDrop" data-drop="wop" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
-    <div class="rDivider"></div>
-    <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
-    <a class="pdfBtn rBtn" id="ps3Link" href="https://choiclem.github.io/PS3-document/" target="_blank" rel="noopener" title="ARGUS PS3 Generator (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l4 4v3"/><path d="M8 8h5M8 11.5h3"/><circle cx="16.5" cy="15" r="3"/><path d="M15 17.6L14.2 21l2.3-1.2 2.3 1.2-.8-3.4"/></svg><span>PS3 generator</span><span class="rOut" aria-hidden="true">↗</span></a>
-    <a class="pdfBtn rBtn" id="signLink" href="https://choiclem.github.io/sign-doc/" target="_blank" rel="noopener" title="Argus e-Sign (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M4 21.5h16"/></svg><span>e-Sign</span><span class="rOut" aria-hidden="true">↗</span></a>
-  </div>
-  <div class="rbox">
-    <div class="rboxHead">Urgent project to be scheduled</div>
-    <div class="dropList" id="urgentList" data-bucket="urgent"></div>
-  </div>
-  <div class="rbox">
-    <div class="rboxHead">New project waiting to be scheduled</div>
-    <div class="dropList" id="newList" data-bucket="new"></div>
-  </div>
-</aside>
 
 <div id="ghost"></div>
 <div id="toast"></div>

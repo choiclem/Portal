@@ -9,8 +9,8 @@ PM용 작업 스케줄러: https://choiclem.github.io/Portal/
 - **덮어쓰기 방지**: 다른 창이나 컴퓨터에서 먼저 저장했으면, 바뀐 부분(프로젝트, 테크니션, 달력, 목록, 코멘트, WOP 기억 등)이 서로 다르면 둘 다 합쳐서 저장. 같은 부분을 양쪽에서 바꿨을 때만 저장을 멈추고 다시 불러오라고 함. 이 화면에 저장 안 된 변경이 없으면 새 내용을 조용히 불러옴.
 - **테크니션**: Manage에서 SSSP 테크니션 목록 중 내가 쓰는 사람을 체크. 목록에 없는 사람(하청, 단기)은 + Add row 로 이 스케줄러에만 추가. 이메일과 전화는 내 스케줄에만 저장, SSSP 목록은 안 바뀜.
 - **예전 스케줄러에서 가져오기**: 예전 파일에서 🔗 Backup 으로 저장한 .json 을 고르면, 테크니션 이름을 SSSP 목록과 맞춰 보여준 뒤 가져옴.
-- **화면 순서**: 달력, Projects/Technicians 열, 오른쪽 바.
-- **Other Project Tools (오른쪽 위)**: Create SSSP, Create VO, WOP form | PDF combine & PO, PS3 generator, e-Sign. 누르면 모두 새 창(탭)으로 열림. 위의 세 개는 프로젝트 박스를 끌어다 놓을 수 있고, 끌고 올라가면 주황색으로 바뀜. Create SSSP, Create VO, PDF combine & PO는 다음 단계에서 연결.
+- **화면 순서**: Projects/Technicians 열, Other Project Tools + Urgent/New 열 (둘 다 어두운 배경), 달력.
+- **Other Project Tools (두 번째 열 위)**: Create SSSP, Create VO, WOP form | PDF combine & PO, PS3 generator, e-Sign. 누르면 모두 새 창(탭)으로 열림. 위의 세 개는 프로젝트 박스를 끌어다 놓을 수 있고, 끌고 올라가면 주황색으로 바뀜. Create SSSP, Create VO, PDF combine & PO는 다음 단계에서 연결.
 - **WOP form**: 같은 페이지를 ?wop 로 연 것이라 기억한 내용이 같은 스케줄에 저장됨. 프로젝트를 끌어다 놓으면 그 프로젝트에 지난번 쓴 주소(처음이면 프로젝트 이름)가 들어가고, 그 주소로 저장된 고객 정보도 채워짐.
 - **공휴일, Business Central 링크, 스케줄 초기화**: SSSP Admin → Scheduler settings. 초기화는 90일보다 오래된 달력, 이번 달 이전 달력, 전부 중에서 고름 (달력만 지우면 프로젝트, 테크니션, Urgent/New는 남음). 원래 스케줄은 그 PM의 History에 그날 사본으로 남음.
 
