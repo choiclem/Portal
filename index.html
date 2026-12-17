@@ -787,20 +787,16 @@
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
   }
   #projNotePop .pnWopClear:hover{background:var(--bad);color:#fff}
-  /* SSSP: Not done | Done */
-  #projNotePop .pnSeg{
-    flex:1;min-width:0;display:flex;
-    border:1px solid var(--line);border-radius:5px;overflow:hidden;
+  /* SSSP: only the state shows (Not done / Done); a click switches it */
+  #projNotePop .pnSsspBtn{
+    border:none;border-radius:5px;padding:4px 12px;
+    font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;
+    background:#ffe9a8;color:#7a5a00;
+    transition:filter var(--t-fast) var(--ease),transform var(--t-fast) var(--ease);
   }
-  #projNotePop .pnSeg button{
-    flex:1;border:none;background:#fff;color:var(--grey-2);
-    padding:4px 6px;font-family:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;
-    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
-  }
-  #projNotePop .pnSeg button + button{border-left:1px solid var(--line)}
-  #projNotePop .pnSeg button:hover{background:#f3f4f2;color:var(--ink)}
-  #projNotePop .pnSeg button.on[data-v="0"]{background:#ffe9a8;color:#7a5a00}
-  #projNotePop .pnSeg button.on[data-v="1"]{background:#1f6336;color:#fff}
+  #projNotePop .pnSsspBtn.done{background:#1f6336;color:#fff}
+  #projNotePop .pnSsspBtn:hover{filter:brightness(.94)}
+  #projNotePop .pnSsspBtn:active{transform:scale(.96)}
 
   /* permit marker shown before the project name — green while valid, red once expired */
   .permitWarn{
@@ -1700,10 +1696,7 @@
   </div>
   <div class="pnWop">
     <label title="Create SSSP marks it Done when the SSSP PDF is made for a project dropped on it">SSSP</label>
-    <div class="pnSeg" id="pnSssp" role="group" aria-label="SSSP">
-      <button type="button" data-v="0">Not done</button>
-      <button type="button" data-v="1">Done</button>
-    </div>
+    <button type="button" class="pnSsspBtn" id="pnSssp">Not done</button>
   </div>
   <div class="pnColors" id="pnColors"></div>
 </div>
@@ -3036,23 +3029,19 @@ document.getElementById('pnWopClear').onclick = ()=>{
 /* SSSP Done / Not done. Create SSSP marks it Done when the PDF is made; the
    day it was marked is kept in j.sssp (YYYY-MM-DD), Not done removes it. */
 function showSsspState(j){
-  document.querySelectorAll('#pnSssp button').forEach(b=>{
-    const on = (b.dataset.v === '1') === !!(j && j.sssp);
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  const b = document.getElementById('pnSssp');
+  const done = !!(j && j.sssp);
+  b.textContent = done ? 'Done' : 'Not done';
+  b.classList.toggle('done', done);
+  b.title = done ? 'Click to mark the SSSP as not done' : 'Click to mark the SSSP as done';
 }
-document.getElementById('pnSssp').addEventListener('click', (e)=>{
-  const b = e.target.closest('button');
-  const j = b && pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
+document.getElementById('pnSssp').addEventListener('click', ()=>{
+  const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
   if(!j) return;
-  if(b.dataset.v === '1'){
-    if(j.sssp) return;
+  if(j.sssp) delete j.sssp;
+  else {
     const d = new Date();
     j.sssp = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  } else {
-    if(!j.sssp) return;
-    delete j.sssp;
   }
   showSsspState(j);
   save();
