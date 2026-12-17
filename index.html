@@ -164,13 +164,6 @@
     padding:4px 10px 10px;
     display:flex;flex-direction:column;gap:4px;
   }
-  .resetBtn{
-    flex-shrink:0;margin:0 12px 12px;
-    background:none;border:1px solid #5a3b3b;color:#c98a8a;
-    font-size:var(--fs-sm);font-weight:600;letter-spacing:.04em;
-    border-radius:5px;padding:6px 8px;cursor:pointer;font-family:inherit;
-  }
-  .resetBtn:hover{background:#3a2222;border-color:#8a4a4a;color:#e6a0a0}
 
   .jobChip,.personChip{
     display:flex;align-items:center;gap:8px;
@@ -1002,7 +995,6 @@
     border-bottom:1px solid var(--line);
     flex:1;
   }
-  .rbox:last-of-type{border-bottom:none}
   .rboxHead{
     font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
     letter-spacing:.06em;text-transform:uppercase;color:var(--grey-1);
@@ -1027,9 +1019,12 @@
   .backChip .dot{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.85);flex-shrink:0}
   .backChip .x{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:var(--fs-base);line-height:1;padding:0 2px}
   .backChip .x:hover{color:#fff}
-  /* buttons at the foot of the right bar (empty for now) */
-  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:8px;padding:12px}
-  .rActions:empty{display:none}
+  /* action buttons at the top of the right bar */
+  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:12px;border-bottom:1px solid var(--line)}
+  .rActions .rBtn{width:100%;justify-content:flex-start;gap:9px;padding:7px 12px}
+  .rActions .rBtn:hover{transform:translateY(-1px)}
+  .rIcon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .rbox:last-child{border-bottom:none}
 
   @media (max-width:980px){
     #rightbar{width:180px}
@@ -1395,7 +1390,6 @@
       <button id="personAdd">Add</button>
     </div>
     <div class="itemList" id="personList"></div>
-    <button class="resetBtn" id="resetBtn">Reset everything</button>
   </div>
 </aside>
 
@@ -1407,7 +1401,6 @@
       <div class="savedStamp" id="savedStamp"></div>
       <div class="whoLine" id="whoLine"></div>
     </div>
-    <button class="saveBtn ghostBtn" id="copyTableBtn">📋 Copy table</button>
     <button class="saveBtn ghostBtn" id="historyBtn" title="Go back to how your schedule was on an earlier day (30 days are kept)">🕘 History</button>
     <div class="techMailWrap">
       <button class="saveBtn ghostBtn" id="techMailBtn">Email to tech ▾</button>
@@ -1415,7 +1408,6 @@
     </div>
     <button class="pdfBtn" id="pdfBtn">Download PDF</button>
     <div class="monthNavWrap">
-      <button class="pdfBtn" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form and save it as a PDF">WOP form</button>
       <div class="monthNav">
         <button id="prevM" aria-label="Previous month">‹</button>
         <span id="monthLabel"></span>
@@ -1464,6 +1456,12 @@
 
 <!-- ===== RIGHT COLUMN : backlog drop zones + action buttons ===== -->
 <aside id="rightbar">
+  <div class="rActions" id="rightActions">
+    <button class="pdfBtn rBtn" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
+    <button class="pdfBtn rBtn" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
+    <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
+    <button class="pdfBtn rBtn" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form and save it as a PDF"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
+  </div>
   <div class="rbox">
     <div class="rboxHead">Urgent project to be scheduled</div>
     <div class="dropList" id="urgentList" data-bucket="urgent"></div>
@@ -1472,7 +1470,6 @@
     <div class="rboxHead">New project waiting to be scheduled</div>
     <div class="dropList" id="newList" data-bucket="new"></div>
   </div>
-  <div class="rActions" id="rightActions"></div>
 </aside>
 
 <div id="ghost"></div>
@@ -2434,129 +2431,6 @@ function buildScheduleText(personId){
   return { subject, body };
 }
 
-/* Excel-style table: rows = dates (+ shift rows), columns = technicians.
-   Tab-separated so pasting into Excel/Sheets splits into real columns. */
-function buildScheduleTable(){
-  const today = new Date(); today.setHours(0,0,0,0);
-  const keys = Object.keys(state.cells).filter(k=>{
-    const c = state.cells[k];
-    if(!cellHasContent(c)) return false;
-    const [yy,mm,dd] = k.split('-').map(Number);
-    const dt = new Date(yy, mm-1, dd); dt.setHours(0,0,0,0);
-    return dt >= today;
-  }).sort();
-
-  if(!keys.length){
-    return { subject:'Work Schedule', body:'No upcoming scheduled days.' };
-  }
-
-  // only include technicians who actually appear in these upcoming days
-  const usedPeople = new Set();
-  const cellLabel = (zd)=>{
-    if(!zd || !zd.assigns) return {};
-    const byPerson = {};
-    zd.assigns.forEach(a=>{
-      const j = state.jobs.find(x=>x.id===a.jobId); if(!j) return;
-      const proj = (j.num? '['+j.num+'] ':'') + j.name;
-      a.people.forEach(pid=>{
-        usedPeople.add(pid);
-        byPerson[pid] = byPerson[pid] ? (byPerson[pid]+', '+proj) : proj;
-      });
-    });
-    return byPerson;
-  };
-
-  // pre-compute every row first (so we know which people are used)
-  const rows = [];
-  keys.forEach(k=>{
-    const [yy,mm,dd] = k.split('-').map(Number);
-    const dt = new Date(yy, mm-1, dd);
-    const dateStr = String(dd).padStart(2,'0')+'/'+String(mm).padStart(2,'0')+'/'+yy;
-    const dayStr = DOW_NAMES[dt.getDay()].slice(0,3);
-    const c = state.cells[k];
-    if(c.split){
-      rows.push({ date:dateStr, day:dayStr, shift:'Day',   cells: cellLabel(c.zones.day) });
-      rows.push({ date:'',      day:'',     shift:'Night', cells: cellLabel(c.zones.night) });
-    } else {
-      rows.push({ date:dateStr, day:dayStr, shift:'',      cells: cellLabel(c.zones.all) });
-    }
-  });
-
-  // keep technicians in their saved sidebar order, limited to ones actually used
-  const people = state.people.filter(p=>usedPeople.has(p.id));
-  if(!people.length){
-    return { subject:'Work Schedule', body:'No upcoming scheduled days with technicians assigned.' };
-  }
-
-  const header = ['Date','Day','Shift', ...people.map(p=>p.name)].join('\t');
-  const lines = [header];
-  rows.forEach(r=>{
-    const line = [r.date, r.day, r.shift, ...people.map(p=> r.cells[p.id] || '')].join('\t');
-    lines.push(line);
-  });
-
-  const fmt = (k)=>{ const [a,b,c]=k.split('-'); return c+'/'+b+'/'+a; };
-  const subject = 'Work Schedule — '+fmt(keys[0])+' onward';
-  const body = 'Work Schedule (from '+fmt(keys[0])+')\n'+
-               '(Tip: paste this into Excel/Google Sheets — it will split into columns)\n\n'+
-               lines.join('\n');
-  return { subject, body, rows, people, dateLabel:'from '+fmt(keys[0]) };
-}
-
-/* build a real HTML <table> (with borders) from the same schedule data —
-   pasting this into Gmail/Outlook/Excel keeps it as an actual grid */
-function buildScheduleHtmlTable(){
-  const data = buildScheduleTable();
-  if(!data.rows || !data.rows.length){
-    return { subject: data.subject, html: '<p>'+esc(data.body)+'</p>' };
-  }
-
-  // Technician columns use different soft colours when using "Copy table".
-  // The colours are applied inline so they survive when pasted into Gmail, Outlook, Excel or Sheets.
-  const techColColors = [
-    '#fff2cc', '#d9ead3', '#d0e0e3', '#cfe2f3', '#d9d2e9',
-    '#ead1dc', '#fce5cd', '#e2f0d9', '#d9eaf7', '#f4cccc',
-    '#e6e0f8', '#d9eadf'
-  ];
-  const techColor = (i)=>techColColors[i % techColColors.length];
-
-  const th = (t, bg, color)=>'<th style="border:1px solid #999;background:'+(bg||'#1d2226')+';color:'+(color||'#fff')+';padding:6px 10px;font-family:Arial,sans-serif;font-size:12px;text-align:left;">'+esc(t)+'</th>';
-  const td = (t, bold, bg)=>'<td style="border:1px solid #ccc;background:'+(bg||'#fff')+';padding:5px 9px;font-family:Arial,sans-serif;font-size:12px;'+(bold?'font-weight:bold;':'')+'">'+esc(t||'')+'</td>';
-
-  let html = '<table style="border-collapse:collapse;">';
-  html += '<tr>'+th('Date')+th('Day')+th('Shift')+
-          data.people.map((p,i)=>th(p.name, techColor(i), '#1d2226')).join('')+'</tr>';
-  data.rows.forEach(r=>{
-    html += '<tr>'+td(r.date,true)+td(r.day)+td(r.shift)+
-            data.people.map((p,i)=>td(r.cells[p.id]||'', false, techColor(i))).join('')+'</tr>';
-  });
-  html += '</table>';
-  return { subject: data.subject, html, plainFallback: data.body };
-}
-
-document.getElementById('copyTableBtn').onclick = async ()=>{
-  const btn = document.getElementById('copyTableBtn');
-  const { html, plainFallback } = buildScheduleHtmlTable();
-  try{
-    if(navigator.clipboard && window.ClipboardItem){
-      const item = new ClipboardItem({
-        'text/html': new Blob([html], {type:'text/html'}),
-        'text/plain': new Blob([plainFallback || html.replace(/<[^>]+>/g,' ')], {type:'text/plain'})
-      });
-      await navigator.clipboard.write([item]);
-    } else if(navigator.clipboard && navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(plainFallback || '');
-    } else {
-      throw new Error('Clipboard API unavailable');
-    }
-    btn.textContent = '✓ Table copied'; btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent='📋 Copy table'; btn.classList.remove('copied'); }, 1800);
-    toast('Paste into Gmail/Outlook or Excel — it will appear as a real table.');
-  }catch(e){
-    toast('Copy failed — your browser may block clipboard access here.');
-  }
-};
-
 /* Email to tech: dropdown of technicians; pick one -> email their schedule to them */
 const techMailWrap = document.querySelector('.techMailWrap');
 const techMailMenu = document.getElementById('techMailMenu');
@@ -2890,22 +2764,6 @@ document.addEventListener('click', (e)=>{
   closeProjectNote();
 });
 window.addEventListener('resize', ()=>{ if(projNotePop.classList.contains('in')) closeProjectNote(); });
-
-/* Reset everything — password protected */
-document.getElementById('resetBtn').onclick = ()=>{
-  if(!confirm('This will erase EVERYTHING: all projects, technicians, calendar assignments, the Urgent/New lists and notes. This cannot be undone.\n\nContinue?')) return;
-  const pw = prompt('Enter password to confirm full reset (password: 1234):');
-  if(pw === null) return;
-  if(pw !== '1234'){ toast('Wrong password — nothing was deleted.'); return; }
-  state = {
-    jobs: [], people: [], cells: {}, nextColor: 0,
-    drafts: {job:'', person:''},
-    backlog: {urgent:[], new:[]}, comments: {}
-  };
-  jobInput.value=''; personInput.value='';
-  save(true); renderAll();
-  toast('Everything has been reset.');
-};
 
 /* ================= toast ================= */
 let toastTimer=null;
@@ -5852,6 +5710,9 @@ function wopSaveAsPdf(){
 
 /* ---------- wiring ---------- */
 document.getElementById('wopFormBtn').onclick = openWop;
+document.querySelectorAll('#rightActions [data-soon]').forEach(b=>{
+  b.onclick = ()=> toast(b.textContent.trim()+': coming in the next update');
+});
 document.getElementById('wopClose').onclick = closeWop;
 document.getElementById('wopClear').onclick = clearWop;
 document.getElementById('wopSave').onclick = wopSaveAsPdf;

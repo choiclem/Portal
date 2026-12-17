@@ -88,3 +88,31 @@ set data = jsonb_set(data, '{scheduler}',
   {"date":"2027-12-27","name":"Christmas Day","note":"observed — Christmas Day falls on Sat 25 Dec"},
   {"date":"2027-12-28","name":"Boxing Day","note":"observed — Boxing Day falls on Sun 26 Dec"}]'::jsonb))
 where id = 1 and data->'scheduler'->'holidays' is null;
+
+-- =========================================================================
+-- Reset a PM's schedule (SSSP Admin page). Same as supabase/schedule-reset.sql
+-- =========================================================================
+-- The admin empties a PM's schedule from the SSSP Admin page. The admin never
+-- sees what is in it. The schedule as it was is kept as that day's copy in the
+-- PM's History, so the PM can go back to it.
+create or replace function public.admin_reset_schedule(p_user uuid) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare
+  old jsonb;
+begin
+  if not public.is_admin() then raise exception 'Admins only.'; end if;
+  select data into old from public.schedules where user_id = p_user for update;
+  if old is null then return false; end if;   -- nothing saved yet
+  insert into public.schedule_history (user_id, day, data, saved_at)
+    values (p_user, (now() at time zone 'Pacific/Auckland')::date, old, now())
+    on conflict (user_id, day) do update set data = excluded.data, saved_at = excluded.saved_at;
+  update public.schedules
+    set data = '{"jobs":[],"people":[],"cells":{},"nextColor":0,"drafts":{"job":"","person":""},"backlog":{"urgent":[],"new":[]},"comments":{}}'::jsonb,
+        version = version + 1,
+        updated_at = now()
+    where user_id = p_user;
+  return true;
+end;
+$$;
+revoke execute on function public.admin_reset_schedule from public, anon;
+grant execute on function public.admin_reset_schedule to authenticated;
