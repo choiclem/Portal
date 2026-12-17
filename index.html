@@ -218,12 +218,6 @@
     border-radius:5px;padding:0 3px;line-height:1.4;flex-shrink:0;
     min-width:12px;text-align:center;
   }
-  .jobChip .chipSssp{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    border-radius:5px;padding:0 4px;line-height:1.4;flex-shrink:0;white-space:nowrap;
-  }
-  .jobChip .chipSssp.done{background:#1f6336;color:#fff}
-  .jobChip .chipSssp.todo{background:#ffe9a8;color:#7a5a00;font-weight:700}
   .jobChip .chipNumRow{
     display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:3px;
     padding-bottom:3px;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:1px;
@@ -793,6 +787,20 @@
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
   }
   #projNotePop .pnWopClear:hover{background:var(--bad);color:#fff}
+  /* SSSP: Not done | Done */
+  #projNotePop .pnSeg{
+    flex:1;min-width:0;display:flex;
+    border:1px solid var(--line);border-radius:5px;overflow:hidden;
+  }
+  #projNotePop .pnSeg button{
+    flex:1;border:none;background:#fff;color:var(--grey-2);
+    padding:4px 6px;font-family:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;
+    transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
+  }
+  #projNotePop .pnSeg button + button{border-left:1px solid var(--line)}
+  #projNotePop .pnSeg button:hover{background:#f3f4f2;color:var(--ink)}
+  #projNotePop .pnSeg button.on[data-v="0"]{background:#ffe9a8;color:#7a5a00}
+  #projNotePop .pnSeg button.on[data-v="1"]{background:#1f6336;color:#fff}
 
   /* permit marker shown before the project name — green while valid, red once expired */
   .permitWarn{
@@ -1691,9 +1699,11 @@
     <button type="button" id="pnWopClear" class="pnWopClear" title="Clear expiry date">×</button>
   </div>
   <div class="pnWop">
-    <label for="pnSssp" title="The day the SSSP PDF was made. Create SSSP fills it in for a project dropped on it.">SSSP ✓</label>
-    <input type="date" id="pnSssp" class="pnWopInput">
-    <button type="button" id="pnSsspClear" class="pnWopClear" title="Clear SSSP date">×</button>
+    <label title="Create SSSP marks it Done when the SSSP PDF is made for a project dropped on it">SSSP</label>
+    <div class="pnSeg" id="pnSssp" role="group" aria-label="SSSP">
+      <button type="button" data-v="0">Not done</button>
+      <button type="button" data-v="1">Done</button>
+    </div>
   </div>
   <div class="pnColors" id="pnColors"></div>
 </div>
@@ -2883,8 +2893,7 @@ function openProjectNote(jobId, anchorEl, ctx){
   pnArea.value = j.note || '';
   const wopEl = document.getElementById('pnWop');
   if(wopEl) wopEl.value = j.wop || '';
-  const ssspEl = document.getElementById('pnSssp');
-  if(ssspEl) ssspEl.value = j.sssp || '';
+  showSsspState(j);
   buildColorSwatches(j);
   buildTechPicker();
   projNotePop.classList.add('show');
@@ -3024,21 +3033,30 @@ document.getElementById('pnWopClear').onclick = ()=>{
   document.getElementById('pnWop').value = '';
   save(); renderCal(); renderPermits();
 };
-/* SSSP date editing (also set by Create SSSP when the PDF is made) */
-document.getElementById('pnSssp').addEventListener('change', ()=>{
-  const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
+/* SSSP Done / Not done. Create SSSP marks it Done when the PDF is made; the
+   day it was marked is kept in j.sssp (YYYY-MM-DD), Not done removes it. */
+function showSsspState(j){
+  document.querySelectorAll('#pnSssp button').forEach(b=>{
+    const on = (b.dataset.v === '1') === !!(j && j.sssp);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+document.getElementById('pnSssp').addEventListener('click', (e)=>{
+  const b = e.target.closest('button');
+  const j = b && pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
   if(!j) return;
-  const v = document.getElementById('pnSssp').value;
-  if(v) j.sssp = v; else delete j.sssp;
-  save(); renderJobs();
+  if(b.dataset.v === '1'){
+    if(j.sssp) return;
+    const d = new Date();
+    j.sssp = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  } else {
+    if(!j.sssp) return;
+    delete j.sssp;
+  }
+  showSsspState(j);
+  save();
 });
-document.getElementById('pnSsspClear').onclick = ()=>{
-  const j = pnCurrentJob && state.jobs.find(x=>x.id===pnCurrentJob);
-  if(!j) return;
-  delete j.sssp;
-  document.getElementById('pnSssp').value = '';
-  save(); renderJobs();
-};
 document.getElementById('pnClose').onclick = closeProjectNote;
 // click outside closes the popup (bubble phase; chip handlers stopPropagation when they open it)
 document.addEventListener('click', (e)=>{
@@ -3101,15 +3119,10 @@ function renderJobs(){
        that case — without the link buttons, so nothing shifts around when the
        badge expires three days later. */
     const newBadge = jobIsNew(j) ? '<span class="chipNew" title="Added in the last 3 days">N</span>' : '';
-    // SSSP made for it (SSSP ✓ in the project popup)
-    // SSSP done (the date is in the project popup), or not done yet for a project with a PRO number
-    const ssspMark = j.sssp
-      ? '<span class="chipSssp done" title="SSSP made '+esc(j.sssp.split('-').reverse().join('/'))+'">SSSP DONE</span>'
-      : (j.num ? '<span class="chipSssp todo" title="No SSSP made yet">SSSP NOT DONE</span>' : '');
     const numHtml = j.num
       ? '<span class="chipNumRow">'+newBadge+'<span class="chipNum">'+esc(j.num)+'</span>'+
-        '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button>'+ssspMark+'</span>'
-      : ((newBadge || ssspMark) ? '<span class="chipNumRow">'+newBadge+ssspMark+'</span>' : '');
+        '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button></span>'
+      : (newBadge ? '<span class="chipNumRow">'+newBadge+'</span>' : '');
     el.innerHTML = '<span class="chipBody">'+numHtml+'<span class="chipName">'+esc(j.name)+'</span></span>';
     const del = document.createElement('button');
     del.className='chipDel'; del.textContent='×'; del.title='Delete project';
@@ -3778,7 +3791,7 @@ function openSsspWithQuote(f){
    scheduler. The details for the new window are left under a one-off key (gone
    after a day); what those pages send back is put in an inbox that the
    scheduler window empties: the quotation details an SSSP read (for the next
-   VO), the day its PDF was made (SSSP ✓ in the project popup), and each VO
+   VO), the day its PDF was made (SSSP Done in the project popup), and each VO
    number used. A message that arrives while the scheduler is closed is picked
    up the next time it opens. */
 const HANDOFF_PREFIX = 'portal-handoff:';
@@ -3838,7 +3851,7 @@ function readInbox(){
       said.push('Quotation details kept for ' + j.name);
     }else if(m.type === 'sssp' && /^\d{4}-\d{2}-\d{2}$/.test(m.date || '')){
       j.sssp = m.date;
-      said.push('SSSP ✓ for ' + j.name);
+      said.push('SSSP done for ' + j.name);
     }else if(m.type === 'vo' && +m.num > 0){
       j.voLast = Math.max(+j.voLast || 0, +m.num);
       said.push('VO-' + String(m.num).padStart(2, '0') + ' used for ' + j.name);
@@ -3846,12 +3859,7 @@ function readInbox(){
   });
   if(!said.length) return;
   save();
-  renderJobs();
-  if(pnCurrentJob){
-    const j = state.jobs.find(x=>x.id===pnCurrentJob);
-    const el = document.getElementById('pnSssp');
-    if(j && el && document.activeElement !== el) el.value = j.sssp || '';
-  }
+  if(pnCurrentJob) showSsspState(state.jobs.find(x=>x.id===pnCurrentJob));
   toast(said.join(' · '));
 }
 window.addEventListener('storage', e=>{ if(e.key === INBOX_KEY) readInbox(); });
