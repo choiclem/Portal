@@ -66,7 +66,7 @@
     overflow:hidden;
   }
 
-  /* ===== single left column, split top / bottom ===== */
+  /* ===== project column (beside the right bar), split top / bottom ===== */
   #sidebar{
     overflow-x:hidden;
     width:225px;flex-shrink:0;
@@ -1028,6 +1028,16 @@
   .rActions a.rBtn{color:var(--ink);text-decoration:none}
   .rActions a.rBtn:hover{color:#fff}
   .rOut{margin-left:auto;font-size:var(--fs-sm);opacity:.55}
+  .rHead h2{
+    font-family:'Oswald',sans-serif;font-size:var(--fs-base);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink);font-weight:600;
+  }
+  .rTip{font-size:var(--fs-xs);line-height:1.35;color:var(--muted);margin-top:4px}
+  .rHead{margin-bottom:3px}
+  .rDivider{height:1px;background:var(--line);margin:4px 0}
+  /* dragging a project: only these three take it, and light up under the pointer */
+  body.dragActive .rActions .rBtn{pointer-events:none}
+  .rActions .rDrop.dropOn{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px) scale(1.03);box-shadow:var(--sh-2)}
   .rIcon{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .rbox:last-child{border-bottom:none}
 
@@ -1363,41 +1373,6 @@
 </head>
 <body>
 
-<!-- ===== LEFT COLUMN : Projects (top) / Technicians (bottom) ===== -->
-<aside id="sidebar">
-  <div class="section" id="projectSection">
-    <div class="panelHead">
-      <h2>Projects <span class="countBadge" id="jobCount">0</span>
-        <button class="manageBtn" id="manageBtn" title="Open the project list editor">Manage</button>
-      </h2>
-      <div class="panelTip">Drag or double-click to add the project</div>
-      <div class="addRow">
-        <textarea id="jobInput" rows="1"></textarea>
-        <button id="jobAdd">Add</button>
-      </div>
-    </div>
-    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search projects…">
-    <div class="searchDivider"></div>
-    <div class="itemList" id="jobList"></div>
-  </div>
-
-  <div class="sidebarResizer" id="sidebarResizer" title="Drag to resize"></div>
-
-  <div class="section" id="techSection">
-    <div class="panelHead">
-      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
-        <button class="manageBtn" id="techManageBtn" title="Open the technician list editor">Manage</button>
-      </h2>
-      <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
-    </div>
-    <div class="addRow techCollapsible">
-      <input id="personInput" type="text" placeholder="Name" maxlength="20">
-      <button id="personAdd">Add</button>
-    </div>
-    <div class="itemList" id="personList"></div>
-  </div>
-</aside>
-
 <!-- ===== CALENDAR ===== -->
 <main>
   <div class="topbar">
@@ -1459,13 +1434,53 @@
   </div>
 </main>
 
+<!-- ===== PROJECT COLUMN (beside the right bar) : Projects (top) / Technicians (bottom) ===== -->
+<aside id="sidebar">
+  <div class="section" id="projectSection">
+    <div class="panelHead">
+      <h2>Projects <span class="countBadge" id="jobCount">0</span>
+        <button class="manageBtn" id="manageBtn" title="Open the project list editor">Manage</button>
+      </h2>
+      <div class="panelTip">Drag or double-click to add the project</div>
+      <div class="addRow">
+        <textarea id="jobInput" rows="1"></textarea>
+        <button id="jobAdd">Add</button>
+      </div>
+    </div>
+    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search projects…">
+    <div class="searchDivider"></div>
+    <div class="itemList" id="jobList"></div>
+  </div>
+
+  <div class="sidebarResizer" id="sidebarResizer" title="Drag to resize"></div>
+
+  <div class="section" id="techSection">
+    <div class="panelHead">
+      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
+        <button class="manageBtn" id="techManageBtn" title="Open the technician list editor">Manage</button>
+      </h2>
+      <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
+    </div>
+    <div class="addRow techCollapsible">
+      <input id="personInput" type="text" placeholder="Name" maxlength="20">
+      <button id="personAdd">Add</button>
+    </div>
+    <div class="itemList" id="personList"></div>
+  </div>
+</aside>
+
 <!-- ===== RIGHT COLUMN : backlog drop zones + action buttons ===== -->
 <aside id="rightbar">
   <div class="rActions" id="rightActions">
-    <button class="pdfBtn rBtn" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
-    <button class="pdfBtn rBtn" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
+    <div class="rHead">
+      <h2>Other Project Tools</h2>
+      <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project</div>
+    </div>
+    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" data-soon title="Start an SSSP (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" data-soon title="Start a Variation (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="wop" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
+    <div class="rDivider"></div>
     <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
-    <button class="pdfBtn rBtn" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form and save it as a PDF"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
     <a class="pdfBtn rBtn" id="ps3Link" href="https://choiclem.github.io/PS3-document/" target="_blank" rel="noopener" title="ARGUS PS3 Generator (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l4 4v3"/><path d="M8 8h5M8 11.5h3"/><circle cx="16.5" cy="15" r="3"/><path d="M15 17.6L14.2 21l2.3-1.2 2.3 1.2-.8-3.4"/></svg><span>PS3 generator</span><span class="rOut" aria-hidden="true">↗</span></a>
     <a class="pdfBtn rBtn" id="signLink" href="https://choiclem.github.io/sign-doc/" target="_blank" rel="noopener" title="Argus e-Sign (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M4 21.5h16"/></svg><span>e-Sign</span><span class="rOut" aria-hidden="true">↗</span></a>
   </div>
@@ -1817,6 +1832,7 @@
    same page opened as ?wop: only the form shows, and what it remembers is
    saved into the same schedule. */
 const WOP_MODE = new URLSearchParams(location.search).has('wop');
+const WOP_JOB  = WOP_MODE ? (new URLSearchParams(location.search).get('wop') || '') : '';   // a project dropped on WOP form
 if(WOP_MODE){ document.body.classList.add('wopMode'); document.title = 'WOP form · Job Scheduler'; }
 const JOB_COLORS = ['#e8736a','#e89461','#e0b256','#c9c264','#9fbf6e','#73bd7e','#5cbf94','#56c0b3','#5cb8c4','#69a6d4','#7e95dd','#9183db','#a87fd1','#b97cc6','#cf7ab0','#d97a98','#dd7a82','#e07873'];
 let state = {
@@ -3322,6 +3338,10 @@ document.addEventListener('pointermove', e=>{
   const zone = under ? under.closest('.zone') : null;
   const group = under ? under.closest('.jobGroup') : null;
   const dropList = under ? under.closest('.dropList') : null;
+  const tool = (drag.mode === 'single' && drag.item.t === 'job') ? toolAt(under, e.clientX, e.clientY) : null;
+  if(drag.hoverTool && drag.hoverTool !== tool) drag.hoverTool.classList.remove('dropOn');
+  drag.hoverTool = tool;
+  if(tool) tool.classList.add('dropOn');
 
   if(drag.mode === 'sweep'){
     // paint every zone the pointer passes over
@@ -3386,6 +3406,13 @@ document.addEventListener('pointerup', e=>{
     if(n>0){ save(); renderCal(); toast('"'+d.item.label+'" extended to '+n+' more slot'+(n>1?'s':'')); }
     else { save(); renderCal(); }
   } else if(d.item.t === 'job'){
+    // dropped onto Create SSSP / Create VO / WOP form?
+    if(d.hoverTool){
+      d.hoverTool.classList.remove('dropOn');
+      if(d.hoverEl) d.hoverEl.classList.remove('paint');
+      openTool(d.hoverTool.dataset.drop, d.item.id);
+      return;
+    }
     // dropped into a right-sidebar backlog list?
     if(d.hoverList){
       d.hoverList.classList.remove('drop');
@@ -3423,12 +3450,34 @@ document.addEventListener('pointercancel', ()=>{
   if(drag.hoverEl) drag.hoverEl.classList.remove('paint','dropBad');
   if(drag.hoverGroup) drag.hoverGroup.classList.remove('paint');
   if(drag.hoverList) drag.hoverList.classList.remove('drop');
+  if(drag.hoverTool) drag.hoverTool.classList.remove('dropOn');
   drag.srcEl.classList.remove('dragging');
   document.body.classList.remove('dragActive');
   ghost.style.display='none';
   drag = null;
   setTimeout(()=>{ dragMoved = false; }, 0);
 });
+
+/* the right-bar tool under the pointer. The buttons ignore the pointer while a
+   drag is on (so the others don't light up), so this goes by their boxes. */
+function toolAt(under, x, y){
+  const box = document.getElementById('rightActions');
+  if(!box || !under || !box.contains(under)) return null;
+  return [...box.querySelectorAll('.rDrop')].find(b=>{
+    const r = b.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }) || null;
+}
+/* a right-bar tool for a project (dropped on it) or blank (clicked); each opens in a new window */
+function openTool(kind, jobId){
+  const j = jobId ? state.jobs.find(x=>x.id===jobId) : null;
+  if(kind === 'wop'){
+    window.open(location.pathname + '?wop' + (j ? '=' + encodeURIComponent(j.id) : ''), '_blank');
+    return;
+  }
+  const label = kind === 'sssp' ? 'Create SSSP' : 'Create VO';
+  toast(label + (j ? ' for "' + j.name + '"' : '') + ': coming in the next update');
+}
 
 /* ================= calendar ================= */
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -5655,6 +5704,13 @@ function openWop(){
   // the PM is almost always the same person, so carry that much over
   set('wPm', st.last.pm || '');
   set('wMobile', st.last.mobile || '');
+  // opened for a project: the address used for it last time, else its name
+  const job = WOP_JOB ? state.jobs.find(x=>x.id===WOP_JOB) : null;
+  if(job){
+    set('wAddress', (st.byJob && st.byJob[job.id]) || job.name);
+    wopLookupAddress();
+    document.title = 'WOP form · ' + job.name;
+  }
   wopUpdateCount();
   const el = document.getElementById('wopOverlay');
   el.classList.add('show');
@@ -5718,6 +5774,7 @@ function wopRemember(f){
   if(f.pm) st.pms[wopKey(f.pm)] = f.mobile || '';
   if(f.attention) st.contacts[wopKey(f.attention)] = {phone:f.phone||'', email:f.email||''};
   st.last.pm = f.pm; st.last.mobile = f.mobile; st.last.to = f.to;
+  if(WOP_JOB && f.address){ if(!st.byJob) st.byJob = {}; st.byJob[WOP_JOB] = f.address; }
   save();
 }
 
@@ -5769,7 +5826,7 @@ async function closeWopWindow(){
 }
 
 /* ---------- wiring ---------- */
-document.getElementById('wopFormBtn').onclick = ()=> window.open(location.pathname + '?wop', '_blank');
+document.getElementById('wopFormBtn').onclick = ()=> openTool('wop');
 document.querySelectorAll('#rightActions [data-soon]').forEach(b=>{
   b.onclick = ()=> toast(b.textContent.trim()+': coming in the next update');
 });
