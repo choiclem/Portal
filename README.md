@@ -10,7 +10,7 @@ PM용 작업 스케줄러: https://choiclem.github.io/Portal/
 - **테크니션**: Manage에서 SSSP 테크니션 목록 중 내가 쓰는 사람을 체크. 목록에 없는 사람(하청, 단기)은 + Add row 로 이 스케줄러에만 추가. 이메일과 전화는 내 스케줄에만 저장, SSSP 목록은 안 바뀜.
 - **예전 스케줄러에서 가져오기**: 예전 파일에서 🔗 Backup 으로 저장한 .json 을 고르면, 테크니션 이름을 SSSP 목록과 맞춰 보여준 뒤 가져옴.
 - **오른쪽 위 버튼**: Create SSSP, Create VO, PDF combine & PO (다음 단계에서 연결), WOP form, PS3 generator, e-Sign (새 탭으로 열림).
-- **공휴일, Business Central 링크, 스케줄 초기화**: SSSP Admin → Scheduler settings. 초기화하면 그 PM의 스케줄이 비고, 원래 스케줄은 그 PM의 History에 그날 사본으로 남음.
+- **공휴일, Business Central 링크, 스케줄 초기화**: SSSP Admin → Scheduler settings. 초기화는 90일보다 오래된 달력, 이번 달 이전 달력, 전부 중에서 고름 (달력만 지우면 프로젝트, 테크니션, Urgent/New는 남음). 원래 스케줄은 그 PM의 History에 그날 사본으로 남음.
 
 ## 처음 설정 (한 번만)
 
