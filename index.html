@@ -989,7 +989,7 @@
   /* ===== right sidebar (backlog + notes) ===== */
   #rightbar{
     width:230px;flex-shrink:0;
-    background:#fff;border-left:1px solid var(--line);
+    background:#fff;border-left:1px solid #11151a;
     display:flex;flex-direction:column;
   }
   .rbox{
@@ -1022,19 +1022,20 @@
   .backChip .x{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:var(--fs-base);line-height:1;padding:0 2px}
   .backChip .x:hover{color:#fff}
   /* action buttons at the top of the right bar */
-  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:12px;border-bottom:1px solid var(--line)}
-  .rActions .rBtn{width:100%;justify-content:flex-start;gap:9px;padding:7px 12px}
-  .rActions .rBtn:hover{transform:translateY(-1px)}
-  .rActions a.rBtn{color:var(--ink);text-decoration:none}
-  .rActions a.rBtn:hover{color:#fff}
+  /* dark like the Projects column beside it */
+  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:12px;background:var(--panel);color:#e9ecee}
+  .rActions .rBtn{width:100%;justify-content:flex-start;gap:9px;padding:7px 12px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e9ecee}
+  .rActions .rBtn:hover{background:#fff;border-color:#fff;color:var(--ink);transform:translateY(-1px)}
+  .rActions a.rBtn{text-decoration:none}
   .rOut{margin-left:auto;font-size:var(--fs-sm);opacity:.55}
   .rHead h2{
     font-family:'Oswald',sans-serif;font-size:var(--fs-base);letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink);font-weight:600;
+    text-transform:uppercase;color:#cfd5da;font-weight:600;
   }
-  .rTip{font-size:var(--fs-xs);line-height:1.35;color:var(--muted);margin-top:4px}
+  .rTip{font-size:var(--fs-xs);line-height:1.35;color:var(--grey-3);margin-top:4px}
   .rHead{margin-bottom:3px}
-  .rDivider{height:1px;background:var(--line);margin:4px 0}
+  .rDivider{height:1px;background:rgba(255,255,255,.1);margin:4px 0}
   /* dragging a project: only these three take it, and light up under the pointer */
   body.dragActive .rActions .rBtn{pointer-events:none}
   .rActions .rDrop.dropOn{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px) scale(1.03);box-shadow:var(--sh-2)}
