@@ -684,6 +684,8 @@
   .restoreBox p{font-size:var(--fs-base);line-height:1.5;color:var(--grey-1);margin-bottom:18px}
   .restoreBtns{display:flex;gap:8px;flex-wrap:wrap}
   .restoreOverlay.gate{z-index:3000;background:rgba(20,22,20,.72)}
+  body.wopMode #sidebar, body.wopMode main, body.wopMode #rightbar{display:none}
+  body.wopMode #wopOverlay{background:var(--bg)}
   .whoLine{font-size:var(--fs-xs);color:var(--grey-3);margin-top:2px}
   .whoLine a{color:inherit;text-decoration:underline;cursor:pointer}
   .whoLine a:hover{color:var(--accent)}
@@ -1811,6 +1813,11 @@
 
 <script>
 /* ================= state ================= */
+/* The right-bar buttons open their page in a new window. The WOP form is this
+   same page opened as ?wop: only the form shows, and what it remembers is
+   saved into the same schedule. */
+const WOP_MODE = new URLSearchParams(location.search).has('wop');
+if(WOP_MODE){ document.body.classList.add('wopMode'); document.title = 'WOP form · Job Scheduler'; }
 const JOB_COLORS = ['#e8736a','#e89461','#e0b256','#c9c264','#9fbf6e','#73bd7e','#5cbf94','#56c0b3','#5cb8c4','#69a6d4','#7e95dd','#9183db','#a87fd1','#b97cc6','#cf7ab0','#d97a98','#dd7a82','#e07873'];
 let state = {
   jobs: [],      // projects {id,name,color}
@@ -1942,7 +1949,11 @@ async function upload(){
   }catch(e){
     failed = true;
     dirty = true;
-    if(e.conflict){ stopped = true; showConflict(); }
+    if(e.conflict){
+      // saved in another window meanwhile: keep both when they changed different parts
+      if(await mergeNewer()){ failed = false; again = true; }
+      else { stopped = true; showConflict(); }
+    }
     else {
       saveError = e.message || 'Save failed.';
       retryT = setTimeout(upload, e.offline ? 10000 : 30000);
@@ -1951,6 +1962,40 @@ async function upload(){
   uploading = false;
   updateSavedStamp();
   if(!failed && (again || dirty)) uploadT = setTimeout(upload, 300);
+}
+
+/* Another window (or computer) saved first. Each part of the schedule (projects,
+   technicians, calendar, lists, comments, WOP memory…) is compared with the
+   copy this page last saved: a part changed only there is taken from there, a
+   part changed only here is kept. Only when both changed the same part does
+   this page stop and ask for a reload. */
+function canon(v){
+  return JSON.stringify(v, (k, x)=> x && typeof x === 'object' && !Array.isArray(x)
+    ? Object.keys(x).sort().reduce((o, key)=>{ o[key] = x[key]; return o; }, {}) : x);
+}
+async function mergeNewer(){
+  let got;
+  try{ got = await cloud.loadSchedule(); }catch(e){ return false; }
+  if(!got) return false;
+  const base = savedJson ? JSON.parse(savedJson) : {};
+  const theirs = got.data || {}, mine = state, merged = {};
+  let tookTheirs = false;
+  for(const k of new Set([...Object.keys(base), ...Object.keys(mine), ...Object.keys(theirs)])){
+    if(k === 'lastSaved'){ merged[k] = Math.max(mine[k]||0, theirs[k]||0); continue; }
+    if(k === 'drafts'){ merged[k] = mine[k]; continue; }   // what is being typed here
+    const b = canon(base[k]), m = canon(mine[k]), t = canon(theirs[k]);
+    if(m === t || t === b){ if(mine[k] !== undefined) merged[k] = mine[k]; continue; }
+    if(m === b){ if(theirs[k] !== undefined) merged[k] = theirs[k]; tookTheirs = true; continue; }
+    return false;                                          // both changed this part
+  }
+  serverVer = got.version;
+  savedJson = JSON.stringify(theirs);
+  if(tookTheirs){
+    setState(merged);
+    if(!WOP_MODE) renderAll();
+  }
+  lastSnapshot = snapshot();
+  return true;
 }
 
 /* ===== undo / redo =====
@@ -2023,7 +2068,7 @@ function updateSavedStamp(){
   const el = document.getElementById('savedStamp');
   if(!el) return;
   el.classList.toggle('bad', stopped || !!saveError);
-  if(stopped){ el.textContent = 'Not saved: changed on another computer'; return; }
+  if(stopped){ el.textContent = 'Not saved: changed in another window'; return; }
   if(saveError){ el.textContent = 'Not saved: '+saveError+' Trying again…'; return; }
   if(dirty || uploading){ el.textContent = 'Saving…'; return; }
   if(!state.lastSaved){ el.textContent=''; return; }
@@ -2087,10 +2132,10 @@ function ungate(){
   setTimeout(()=>el.classList.remove('show'), 320);
 }
 function showConflict(){
-  gate('Changed on another computer',
-    'This schedule was saved on another computer or in another tab after this page was opened. '+
-    'So that the newer schedule is not overwritten, your latest change here was not saved. '+
-    'Reload to carry on with the newest schedule.',
+  gate('Changed in another window',
+    'This schedule was saved in another window (or on another computer) after this page was opened, '+
+    'and the same part was changed here too. So that the newer schedule is not overwritten, '+
+    'your latest change here was not saved. Reload to carry on with the newest schedule.',
     [['Reload', ()=>location.reload()]]);
 }
 async function logOutNow(){
@@ -2144,6 +2189,7 @@ async function load(){
     copyDay = cloud.isoDay(new Date());
     cloud.keepDailyCopy(copyDay, JSON.parse(savedJson));
   }
+  if(WOP_MODE){ openWop(); return; }
   /* one-time: projects saved before links were generated automatically get
      their BC job link now, if they have a PRO number and no link yet.
      Runs once (flag in state), so a link cleared on purpose later stays clear.
@@ -2163,14 +2209,14 @@ async function load(){
   if(isStateEmpty()) showRestorePrompt();
 }
 
-/* a newer copy saved elsewhere: take it when nothing here is unsaved, else stop */
+/* a newer copy saved elsewhere: take it when nothing here is unsaved, else merge */
 async function checkServer(){
   if(!isLoaded || stopped || uploading || document.hidden) return;
   if(document.querySelector('.manageOverlay.show')) return;   // an editor is open
   try{
     const v = await cloud.serverVersion();
     if(v === serverVer || v === null) return;
-    if(dirty){ stopped = true; showConflict(); updateSavedStamp(); return; }
+    if(dirty || uploading){ upload(); return; }   // our save meets theirs and merges
     const got = await cloud.loadSchedule();
     if(!got || dirty || uploading) return;
     serverVer = got.version; savedJson = JSON.stringify(got.data);
@@ -2182,6 +2228,7 @@ async function checkServer(){
   }catch(e){ /* offline: try again later */ }
 }
 setInterval(checkServer, 60*1000);
+window.addEventListener('focus', checkServer);   // back from a window beside this one
 
 function isStateEmpty(){
   return (!state.jobs || !state.jobs.length) &&
@@ -5710,15 +5757,23 @@ function wopSaveAsPdf(){
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 4000);
   toast('Saved ' + a.download);
-  closeWop();
+  if(WOP_MODE){ upload(); openWop(); }   // the window stays, ready for the next one
+  else closeWop();
+}
+
+/* WOP window: × saves what it remembered, then closes the window */
+async function closeWopWindow(){
+  if(dirty || uploading) await upload();
+  window.close();
+  setTimeout(()=>{ location.href = location.pathname; }, 300);   // not opened by the scheduler
 }
 
 /* ---------- wiring ---------- */
-document.getElementById('wopFormBtn').onclick = openWop;
+document.getElementById('wopFormBtn').onclick = ()=> window.open(location.pathname + '?wop', '_blank');
 document.querySelectorAll('#rightActions [data-soon]').forEach(b=>{
   b.onclick = ()=> toast(b.textContent.trim()+': coming in the next update');
 });
-document.getElementById('wopClose').onclick = closeWop;
+document.getElementById('wopClose').onclick = ()=> WOP_MODE ? closeWopWindow() : closeWop();
 document.getElementById('wopClear').onclick = clearWop;
 document.getElementById('wopSave').onclick = wopSaveAsPdf;
 /* No click-outside and no Escape here on purpose: a half-filled form is easy to
