@@ -22,7 +22,7 @@
     /* ===== design tokens =====
        type: 7 steps, greys: 4 steps, elevation: 4 steps, spacing: 4px base.
        Everything below should use these rather than one-off values. */
-    --fs-xs:10px;   /* badges, tiny labels — nothing smaller than this */
+    --fs-xs:11px;   /* badges, tiny labels — same as --fs-sm: nothing smaller than this */
     --fs-sm:11px;   /* secondary text, chips */
     --fs-md:12px;   /* dense table/body text */
     --fs-base:13px; /* default body */
@@ -509,11 +509,11 @@
     background:#eceeec;border-radius:5px;padding:0 5px;
   }
   .sun .dayNum,.sat .dayNum{color:var(--accent)}
-  /* weekend boxes get an orange tint (a project drop will recolour it) */
-  .sun .cellInner,.sat .cellInner{background:#fdeede;border-color:#f0c9a8}
+  /* weekend boxes: a soft warm grey, the date number in orange (a project drop recolours the box) */
+  .sun .cellInner,.sat .cellInner{background:#f7f5f2;border-color:#e4e0da}
   /* public holidays read as days off: a green tint, distinct from the weekend
      orange, and the name on the box so nobody has to look it up */
-  .cell.holiday .cellInner{background:#e4f3e6;border-color:#a9d3b0}
+  .cell.holiday .cellInner{background:#eff7f0;border-color:#cbe3d0}
   .cell.holiday .dayNum{color:#2c7a43}
   /* the DAY/NIGHT button is lifted out of the row so the holiday name gets the
      width it needs; it only shows on hover, and the name steps aside then */
@@ -958,8 +958,8 @@
   }
   #summaryTable .commentInput:hover{background:rgba(0,0,0,.04)}
   #summaryTable .commentInput:focus{background:#fff;outline:1.5px solid var(--accent);}
-  #summaryTable tr.weekendRow td{background:#fdeede}
-  #summaryTable tr.holidayRow td{background:#e4f3e6}
+  #summaryTable tr.weekendRow td{background:#f7f5f2}
+  #summaryTable tr.holidayRow td{background:#eff7f0}
   .sumHol{
     display:block;font-family:'Oswald',sans-serif;font-size:var(--fs-xs);
     font-weight:600;letter-spacing:.02em;color:#1f6336;margin-top:1px;
@@ -3738,7 +3738,7 @@ function schedBuildPdf(y, m){
   function drawCell(x, yTop, hRow, plan, weekend){
     const hol = plan && plan.hol;
     d.rect(x, yTop, colW, hRow, {stroke:LINE, lw:0.6,
-      fill: hol ? [0.894,0.953,0.902] : (weekend ? [0.992,0.933,0.871] : null)});
+      fill: hol ? [0.937,0.969,0.941] : (weekend ? [0.969,0.961,0.949] : null)});
     if(!plan){ return; }
     let cy = yTop + 9;
     d.text(String(plan.day), x + 4, cy, {size:8, bold:true,
@@ -3920,8 +3920,8 @@ function schedBuildPdf(y, m){
     if(r.hol) h = Math.max(h, 22);                 // room for the holiday name
     if(yy + h > BOT){ yy = nextPage('Project Summary'); sumHeader(); }
 
-    if(r.isHol)        d.rect(M, yy, W, h, {fill:[0.894,0.953,0.902], stroke:false});
-    else if(r.weekend) d.rect(M, yy, W, h, {fill:[0.992,0.933,0.871], stroke:false});
+    if(r.isHol)        d.rect(M, yy, W, h, {fill:[0.937,0.969,0.941], stroke:false});
+    else if(r.weekend) d.rect(M, yy, W, h, {fill:[0.969,0.961,0.949], stroke:false});
     CW.forEach((w,i)=> d.rect(CX[i], yy, w, h, {stroke:LINE, lw:0.5}));
     if(r.top) d.rect(M, yy, W, 0.7, {fill:[0.6,0.62,0.6], stroke:false});
 
