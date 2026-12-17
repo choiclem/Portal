@@ -382,16 +382,14 @@
     min-width:150px;text-align:center;letter-spacing:.04em;
   }
   .hint{font-size:var(--fs-sm);color:var(--grey-2);margin-left:14px;line-height:1.4}
-  /* laptop widths: the two side columns take 455px, so the top bar tightens up
-     to keep the month on the same line */
-  @media (max-width:1360px){
-    .topbar{gap:8px;padding:10px 14px}
-    .topbar h1{font-size:var(--fs-xl)}
-    .topbar .saveBtn, .topbar .pdfBtn{padding-left:10px;padding-right:10px}
-    .monthNav{gap:6px}
-    .monthNav button{width:30px;height:30px}
-    #monthLabel{min-width:132px}
-  }
+  /* a narrow calendar (side columns open on a laptop): the top bar tightens up
+     to keep the month on the same line. main.tight is set from main's width. */
+  main.tight .topbar{gap:8px;padding:10px 14px}
+  main.tight .topbar h1{font-size:var(--fs-xl)}
+  main.tight .topbar .saveBtn, main.tight .topbar .pdfBtn{padding-left:10px;padding-right:10px}
+  main.tight .monthNav{gap:6px}
+  main.tight .monthNav button{width:30px;height:30px}
+  main.tight #monthLabel{min-width:132px}
 
   /* calendar */
   .calWrap{flex:1;overflow:auto;padding:14px 18px 20px}
@@ -708,7 +706,7 @@
   .restoreBox p{font-size:var(--fs-base);line-height:1.5;color:var(--grey-1);margin-bottom:18px}
   .restoreBtns{display:flex;gap:8px;flex-wrap:wrap}
   .restoreOverlay.gate{z-index:3000;background:rgba(20,22,20,.72)}
-  body.wopMode #sidebar, body.wopMode main, body.wopMode #rightbar{display:none}
+  body.wopMode #sidebar, body.wopMode #toolsCol, body.wopMode main, body.wopMode #rightbar{display:none}
   body.wopMode #wopOverlay{background:var(--bg)}
   .whoLine{font-size:var(--fs-xs);color:var(--grey-3);margin-top:2px}
   .whoLine a{color:inherit;text-decoration:underline;cursor:pointer}
@@ -1008,13 +1006,19 @@
 
   ::-webkit-scrollbar{width:9px;height:9px}
   ::-webkit-scrollbar-thumb{background:var(--grey-3);border-radius:5px}
-  #sidebar ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#4a525a}
+  #sidebar ::-webkit-scrollbar-thumb, #toolsCol ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#4a525a}
 
-  /* ===== second column (tools + backlog), dark like the first ===== */
+  /* ===== tools column (beside Projects; the Tools button hides it) ===== */
+  #toolsCol{
+    width:220px;flex-shrink:0;overflow-y:auto;
+    background:var(--panel);color:#e9ecee;border-left:1px solid #11151a;
+    display:flex;flex-direction:column;
+  }
+  body.toolsHidden #toolsCol{display:none}
+  /* ===== right column (backlog + notes), dark like the others ===== */
   #rightbar{
     width:230px;flex-shrink:0;
     background:var(--panel);color:#e9ecee;
-    border-left:1px solid #11151a;
     display:flex;flex-direction:column;
   }
   .rbox{
@@ -1022,6 +1026,16 @@
     border-top:1px solid rgba(255,255,255,.08);
     flex:1;
   }
+  .rbox:first-child{border-top:none}
+  .noteBox{flex:1.2}
+  #noteArea{
+    flex:1;margin:0 8px 12px;resize:none;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:5px;
+    padding:9px 10px;font-family:inherit;font-size:var(--fs-base);line-height:1.5;color:#e9ecee;
+    min-height:80px;
+  }
+  #noteArea::placeholder{color:var(--grey-3)}
+  #noteArea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   .rboxHead{
     font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
     letter-spacing:.06em;text-transform:uppercase;color:#cfd5da;
@@ -1086,6 +1100,7 @@
                transform var(--t-med) var(--ease-pop);
   }
   .manageBtn:hover{background:var(--accent);color:#fff;transform:scale(1.06)}
+  .manageBtn.on{background:var(--accent);color:#fff}
   .manageOverlay{
     display:none;position:fixed;inset:0;z-index:2100;
     background:rgba(20,22,20,.55);
@@ -1112,6 +1127,14 @@
   }
   .manageHead h3{font-family:'Oswald',sans-serif;font-size:var(--fs-xl);color:var(--ink)}
   .manageHint{font-size:var(--fs-sm);color:var(--muted)}
+  .manageTabs{display:flex;gap:2px;margin-left:-4px}
+  .mTab{
+    font-family:'Oswald',sans-serif;font-size:var(--fs-lg);font-weight:600;letter-spacing:.02em;
+    background:none;border:none;border-bottom:3px solid transparent;color:var(--grey-3);
+    padding:3px 8px 3px;cursor:pointer;transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
+  }
+  .mTab:hover{color:var(--ink)}
+  .mTab.on{color:var(--ink);border-bottom-color:var(--accent);cursor:default}
   .manageClose{
     margin-left:auto;background:none;border:none;
     font-size:var(--fs-2xl);line-height:1;color:var(--grey-3);cursor:pointer;padding:0 4px;
@@ -1398,12 +1421,12 @@
 </head>
 <body>
 
-<!-- ===== FIRST COLUMN : Projects (top) / Technicians (bottom) ===== -->
+<!-- ===== LEFT COLUMN : Projects (top) / Technicians (bottom) ===== -->
 <aside id="sidebar">
   <div class="section" id="projectSection">
     <div class="panelHead">
       <h2>Projects <span class="countBadge" id="jobCount">0</span>
-        <button class="manageBtn" id="manageBtn" title="Open the project list editor">Manage</button>
+        <button class="manageBtn toolsBtn" id="toolsBtn" title="Show or hide Other Project Tools" aria-pressed="true">Tools</button>
       </h2>
       <div class="panelTip">Drag or double-click to add the project</div>
       <div class="addRow">
@@ -1421,7 +1444,7 @@
   <div class="section" id="techSection">
     <div class="panelHead">
       <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
-        <button class="manageBtn" id="techManageBtn" title="Open the technician list editor">Manage</button>
+        <button class="manageBtn" id="techManageBtn" title="Edit the project and technician lists">Manage</button>
       </h2>
       <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
     </div>
@@ -1433,8 +1456,8 @@
   </div>
 </aside>
 
-<!-- ===== SECOND COLUMN : Other Project Tools + backlog drop zones ===== -->
-<aside id="rightbar">
+<!-- ===== TOOLS COLUMN : Other Project Tools (the Tools button shows / hides it) ===== -->
+<aside id="toolsCol">
   <div class="rActions" id="rightActions">
     <div class="rHead">
       <h2>Other Project Tools</h2>
@@ -1447,14 +1470,6 @@
     <button class="pdfBtn rBtn" id="poBtn" data-soon title="Combine PDFs and check a PO against the price list"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="9" height="12" rx="1.3"/><rect x="11.5" y="9" width="9" height="12" rx="1.3"/><path d="M6.5 7.5h3M6.5 10.5h3M14.5 13.5h3M14.5 16.5h3"/></svg><span>PDF combine &amp; PO</span></button>
     <a class="pdfBtn rBtn" id="ps3Link" href="https://choiclem.github.io/PS3-document/" target="_blank" rel="noopener" title="ARGUS PS3 Generator (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H14l4 4v3"/><path d="M8 8h5M8 11.5h3"/><circle cx="16.5" cy="15" r="3"/><path d="M15 17.6L14.2 21l2.3-1.2 2.3 1.2-.8-3.4"/></svg><span>PS3 generator</span><span class="rOut" aria-hidden="true">↗</span></a>
     <a class="pdfBtn rBtn" id="signLink" href="https://choiclem.github.io/sign-doc/" target="_blank" rel="noopener" title="Argus e-Sign (opens in a new tab)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M4 21.5h16"/></svg><span>e-Sign</span><span class="rOut" aria-hidden="true">↗</span></a>
-  </div>
-  <div class="rbox">
-    <div class="rboxHead">Urgent project to be scheduled</div>
-    <div class="dropList" id="urgentList" data-bucket="urgent"></div>
-  </div>
-  <div class="rbox">
-    <div class="rboxHead">New project waiting to be scheduled</div>
-    <div class="dropList" id="newList" data-bucket="new"></div>
   </div>
 </aside>
 
@@ -1519,6 +1534,22 @@
   </div>
 </main>
 
+<!-- ===== RIGHT COLUMN : backlog drop zones + notes ===== -->
+<aside id="rightbar">
+  <div class="rbox">
+    <div class="rboxHead">Urgent project to be scheduled</div>
+    <div class="dropList" id="urgentList" data-bucket="urgent"></div>
+  </div>
+  <div class="rbox">
+    <div class="rboxHead">New project waiting to be scheduled</div>
+    <div class="dropList" id="newList" data-bucket="new"></div>
+  </div>
+  <div class="rbox noteBox">
+    <div class="rboxHead">Notes</div>
+    <textarea id="noteArea" placeholder="Type any notes here…"></textarea>
+  </div>
+</aside>
+
 <div id="ghost"></div>
 <div id="toast"></div>
 <div id="chipTip"></div>
@@ -1564,7 +1595,11 @@
 <div id="manageOverlay" class="manageOverlay">
   <div class="manageBox">
     <div class="manageHead">
-      <h3>Manage projects</h3>
+      <h3>Manage</h3>
+      <div class="manageTabs" role="tablist">
+        <button class="mTab on" data-tab="projects" role="tab" aria-selected="true">Projects</button>
+        <button class="mTab" data-tab="techs" role="tab" aria-selected="false">Technicians</button>
+      </div>
       <span class="manageHint">Edit any cell, then press Save to apply</span>
       <button class="manageClose" id="manageClose" title="Discard changes and close">×</button>
     </div>
@@ -1594,7 +1629,11 @@
 <div id="techManageOverlay" class="manageOverlay">
   <div class="manageBox techBox">
     <div class="manageHead">
-      <h3>Manage technicians</h3>
+      <h3>Manage</h3>
+      <div class="manageTabs" role="tablist">
+        <button class="mTab" data-tab="projects" role="tab" aria-selected="false">Projects</button>
+        <button class="mTab on" data-tab="techs" role="tab" aria-selected="true">Technicians</button>
+      </div>
       <span class="manageHint">Edit any cell, then press Save to apply</span>
       <button class="manageClose" id="techManageClose" title="Discard changes and close">×</button>
     </div>
@@ -2052,6 +2091,7 @@ function applySnapshot(json){
   try{
     document.getElementById('jobInput').value = state.drafts && state.drafts.job || '';
     document.getElementById('personInput').value = state.drafts && state.drafts.person || '';
+    document.getElementById('noteArea').value = state.note || '';
   }catch(e){}
   renderAll();
   // save the restored state (without creating another undo entry)
@@ -2131,6 +2171,7 @@ function setState(data){
   if(!state.backlog.urgent) state.backlog.urgent = [];
   if(!state.backlog.new) state.backlog.new = [];
   if(!state.comments) state.comments = {};
+  if(typeof state.note !== 'string') state.note = '';
   migrateState();
   // technicians from the SSSP list carry its current spelling of their name
   state.people.forEach(p=>{
@@ -2139,6 +2180,7 @@ function setState(data){
   });
   document.getElementById('jobInput').value = state.drafts.job || '';
   document.getElementById('personInput').value = state.drafts.person || '';
+  document.getElementById('noteArea').value = state.note || '';
 }
 
 /* the settings the admin keeps on the SSSP Admin page */
@@ -2269,6 +2311,10 @@ async function checkServer(){
   }catch(e){ /* offline: try again later */ }
 }
 setInterval(checkServer, 60*1000);
+if(window.ResizeObserver){
+  const mainEl = document.querySelector('main');
+  new ResizeObserver(()=> mainEl.classList.toggle('tight', mainEl.clientWidth < 880)).observe(mainEl);
+}
 window.addEventListener('focus', checkServer);   // back from a window beside this one
 
 function isStateEmpty(){
@@ -3177,6 +3223,10 @@ function renderBacklog(){
 }
 
 
+
+/* notes box autosaves */
+const noteArea = document.getElementById('noteArea');
+noteArea.addEventListener('input', ()=>{ state.note = noteArea.value; save(); });
 
 document.getElementById('jobAdd').onclick = addJob;
 jobInput.addEventListener('keydown', e=>{
@@ -4668,7 +4718,16 @@ function saveManage(){
   toast('Projects updated');
 }
 
-document.getElementById('manageBtn').onclick = openManage;
+/* Tools: show or hide the Other Project Tools column (remembered on this computer) */
+const TOOLS_KEY = 'sched-tools-hidden';
+function setToolsShown(on){
+  document.body.classList.toggle('toolsHidden', !on);
+  const b = document.getElementById('toolsBtn');
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  try{ localStorage.setItem(TOOLS_KEY, on ? '0' : '1'); }catch(e){}
+}
+setToolsShown((()=>{ try{ return localStorage.getItem(TOOLS_KEY) !== '1'; }catch(e){ return true; } })());
+document.getElementById('toolsBtn').onclick = ()=> setToolsShown(document.body.classList.contains('toolsHidden'));
 document.getElementById('manageClose').onclick = closeManage;
 document.getElementById('manageSave').onclick = saveManage;
 document.getElementById('manageAddRow').onclick = ()=>{
@@ -4820,9 +4879,29 @@ function saveTechManage(){
   toast('Technicians updated');
 }
 
+/* One Manage button opens the lists editor on the tab used last (Projects at
+   first). The two tabs are the two editors, swapped in place. */
+let manageTab = 'projects';
+function switchManage(to){
+  const from = to === 'techs' ? 'projects' : 'techs';
+  const dirty = from === 'projects'
+    ? (manageDraft && JSON.stringify(manageDraft) !== JSON.stringify(state.jobs))
+    : (techDraft && JSON.stringify(techDraft) !== JSON.stringify(state.people));
+  if(dirty && !confirm('Your changes to the ' + (from === 'projects' ? 'projects' : 'technicians') +
+                       ' are not saved yet. Switch anyway and lose them?')) return;
+  document.getElementById(from === 'projects' ? 'manageOverlay' : 'techManageOverlay').classList.remove('in', 'show');
+  if(from === 'projects'){ manageGen++; manageDraft = null; manageOrder = []; manageBaseIds = new Set(); }
+  else { techGen++; techDraft = null; }
+  manageTab = to;
+  if(to === 'techs') openTechManage(); else openManage();
+  document.getElementById(to === 'techs' ? 'techManageOverlay' : 'manageOverlay').classList.add('in');   // no fade between tabs
+}
+document.querySelectorAll('.mTab').forEach(b=>{
+  b.onclick = ()=>{ if(!b.classList.contains('on')) switchManage(b.dataset.tab); };
+});
 document.getElementById('techManageBtn').onclick = (e)=>{
   e.stopPropagation();     // don't also collapse the Technicians panel
-  openTechManage();
+  if(manageTab === 'techs') openTechManage(); else openManage();
 };
 document.getElementById('techManageClose').onclick = closeTechManage;
 document.getElementById('techManageSave').onclick = saveTechManage;
