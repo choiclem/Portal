@@ -679,6 +679,12 @@
   .restoreBox h3{font-family:'Oswald',sans-serif;font-size:var(--fs-xl);margin-bottom:10px;color:var(--ink)}
   .restoreBox p{font-size:var(--fs-base);line-height:1.5;color:var(--grey-1);margin-bottom:18px}
   .restoreBtns{display:flex;gap:8px;flex-wrap:wrap}
+  #gateSel{
+    display:block;width:100%;margin-top:12px;height:38px;padding:0 10px;
+    border:1px solid var(--line);border-radius:6px;background:#fff;
+    font:var(--fs-base) 'IBM Plex Sans',sans-serif;color:var(--ink);
+  }
+  #gateSel:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #fdebe2}
   .restoreOverlay.gate{z-index:3000;background:rgba(20,22,20,.72)}
   body.wopMode #sidebar, body.wopMode #toolsCol, body.wopMode main, body.wopMode #rightbar{display:none}
   body.wopMode #wopOverlay{background:var(--bg)}
@@ -3971,33 +3977,119 @@ function ssspHandoff(j){
   });
   return {kind:'sssp', jobId:j.id, num:j.num||'', name:j.name, date:first, techs, others};
 }
-function readInbox(){
-  if(WOP_MODE || !isLoaded || stopped || !me) return;
+function inboxBox(){
   let box = [];
   try{ box = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]'); }catch(e){}
-  if(!Array.isArray(box)) box = [];
+  return Array.isArray(box) ? box : [];
+}
+/* the client, contact and site an SSSP had, for the project's VOs */
+function keepQuote(j, q){
+  if(!q) return false;
+  const v = {client: String(q.client||'').trim(), attention: String(q.attention||'').trim(), area: String(q.area||'').trim()};
+  if(!v.client && !v.attention && !v.area) return false;
+  j.quote = v;
+  return true;
+}
+/* an SSSP made without a project (a quotation dropped on Create SSSP, New, or
+   the SSSP opened on its own): its PRO number, or its exact name, finds it */
+function inboxMatch(m){
+  const t = String(m.title || '');
+  const pro = /PRO[-\s]?(\d+)/i.exec(t);
+  if(pro){
+    const j = state.jobs.find(x=>{ const n = /(\d+)/.exec(x.num || ''); return n && +n[1] === +pro[1]; });
+    if(j) return j;
+  }
+  const name = t.replace(/^\s*PRO[-\s]?\d+\s*[∙·•\-:|–—]*\s*/i, '').trim().toLowerCase();
+  return name ? state.jobs.find(x=>(x.name || '').trim().toLowerCase() === name) || null : null;
+}
+let inboxAsking = false;
+function readInbox(){
+  if(WOP_MODE || !isLoaded || stopped || !me) return;
+  const box = inboxBox();
   const mine = box.filter(m=>m && m.userId === me.id);
   if(!mine.length) return;
-  localStorage.setItem(INBOX_KEY, JSON.stringify(box.filter(m=>!(m && m.userId === me.id))));
+  // a report with no project that nothing matches waits in the box until asked about
+  const ask = [];
+  mine.forEach(m=>{
+    if(m.jobId) return;
+    const j = m.type === 'sssp' ? inboxMatch(m) : null;
+    if(j) m.jobId = j.id; else ask.push(m);
+  });
+  localStorage.setItem(INBOX_KEY, JSON.stringify(box.filter(m=>!(m && m.userId === me.id) || ask.includes(m))));
   const said = [];
   mine.forEach(m=>{
+    if(!m.jobId) return;
     const j = state.jobs.find(x=>x.id===m.jobId);
     if(!j) return;
-    if(m.type === 'quote' && m.quote){
-      j.quote = {client: m.quote.client||'', attention: m.quote.attention||'', area: m.quote.area||''};
+    if(m.type === 'quote' && keepQuote(j, m.quote)){
       said.push('Quotation details kept for ' + j.name);
     }else if(m.type === 'sssp' && /^\d{4}-\d{2}-\d{2}$/.test(m.date || '')){
       j.sssp = m.date;
+      keepQuote(j, m.quote);
       said.push('SSSP done for ' + j.name);
     }else if(m.type === 'vo' && +m.num > 0){
       j.voLast = Math.max(+j.voLast || 0, +m.num);
       said.push('VO-' + String(m.num).padStart(2, '0') + ' used for ' + j.name);
     }
   });
-  if(!said.length) return;
-  save();
-  if(pnCurrentJob) showSsspState(state.jobs.find(x=>x.id===pnCurrentJob));
-  toast(said.join(' · '));
+  if(said.length){
+    save();
+    if(pnCurrentJob) showSsspState(state.jobs.find(x=>x.id===pnCurrentJob));
+    toast(said.join(' · '));
+  }
+  if(ask.length) askSsspProject(ask[0]);
+}
+/* which project an SSSP made without one is for: the likeliest first */
+function askSsspProject(m){
+  const overlay = document.getElementById('gateOverlay');
+  if(inboxAsking) return;
+  // another message is up (or still closing): ask once it is gone
+  if(overlay.classList.contains('show')){ setTimeout(readInbox, overlay.classList.contains('in') ? 3000 : 400); return; }
+  inboxAsking = true;
+  const words = String((m.title || '') + ' ' + ((m.quote && m.quote.area) || '')).toLowerCase()
+    .replace(/PRO[-\s]?\d+/gi, ' ').split(/[^a-z0-9]+/)
+    .filter(w=>w.length >= 3 && !['the','and','for','new','level','road','street','drive','avenue','ltd','limited','fitout','fit','out'].includes(w));
+  const score = (j)=>{ const n = (j.name || '').toLowerCase(); return words.filter(w=>n.includes(w)).length; };
+  const ranked = state.jobs.map(j=>({j, s:score(j)})).sort((a,b)=>b.s - a.s);
+  const best = ranked[0] && ranked[0].s >= 2 ? ranked[0].j.id : '';
+  const done = (id)=>{
+    const box = inboxBox().filter(x=>!(x && x.userId === m.userId && !x.jobId && x.type === m.type && x.at === m.at));
+    try{ localStorage.setItem(INBOX_KEY, JSON.stringify(box)); }catch(e){}
+    const j = id && state.jobs.find(x=>x.id === id);
+    if(j){
+      j.sssp = m.date;
+      keepQuote(j, m.quote);
+      save();
+      if(pnCurrentJob) showSsspState(state.jobs.find(x=>x.id===pnCurrentJob));
+    }
+    ungate();
+    inboxAsking = false;
+    if(j) toast('SSSP done for ' + j.name);
+    setTimeout(readInbox, 400);   // the next one, if any
+  };
+  const client = m.quote && m.quote.client ? ' (client ' + m.quote.client + ')' : '';
+  gate('Which project is this SSSP for?',
+    'An SSSP was made for "' + (m.title || 'no project name') + '"' + client + ' without a scheduler project. '+
+    'Pick its project to mark the SSSP Done and keep the client and contact for its VOs.',
+    [['Mark Done', ()=>{ const sel = document.getElementById('gateSel'); if(sel.value) done(sel.value); else sel.focus(); }],
+     ['Not a scheduler project', ()=>done(null), true]]);
+  const sel = document.createElement('select');
+  sel.id = 'gateSel';
+  sel.setAttribute('aria-label', 'Project');
+  const opt = (v, t)=>{ const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
+  sel.appendChild(opt('', '— Pick the project —'));
+  const likely = ranked.filter(x=>x.s >= 1).map(x=>x.j);
+  const rest = state.jobs.filter(j=>!likely.includes(j));
+  const add = (list, label)=>{
+    if(!list.length) return;
+    const g = document.createElement('optgroup'); g.label = label;
+    list.forEach(j=>g.appendChild(opt(j.id, (j.num ? j.num + ' · ' : '') + j.name)));
+    sel.appendChild(g);
+  };
+  add(likely, 'Likely');
+  add(rest, likely.length ? 'All other projects' : 'Projects');
+  sel.value = best;
+  document.getElementById('gateText').appendChild(sel);
 }
 window.addEventListener('storage', e=>{ if(e.key === INBOX_KEY) readInbox(); });
 
