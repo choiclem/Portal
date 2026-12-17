@@ -220,9 +220,10 @@
   }
   .jobChip .chipSssp{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    background:#1f6336;color:#fff;
     border-radius:5px;padding:0 4px;line-height:1.4;flex-shrink:0;white-space:nowrap;
   }
+  .jobChip .chipSssp.done{background:#1f6336;color:#fff}
+  .jobChip .chipSssp.todo{background:#ffe9a8;color:#7a5a00;font-weight:700}
   .jobChip .chipNumRow{
     display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:3px;
     padding-bottom:3px;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:1px;
@@ -1555,9 +1556,9 @@
   <div class="rActions" id="rightActions">
     <div class="rHead">
       <h2>Other Project Tools</h2>
-      <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project</div>
+      <div class="rTip">Drop a project box on Create SSSP, Create VO or WOP form to fill it in for that project. A quotation PDF can go on Create SSSP too.</div>
     </div>
-    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" title="Start an SSSP in a new window (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
+    <button class="pdfBtn rBtn rDrop" data-drop="sssp" id="ssspBtn" title="Start an SSSP in a new window (drag a project or a quotation PDF here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>Create SSSP</span></button>
     <button class="pdfBtn rBtn rDrop" data-drop="vo" id="voBtn" title="Start a Variation in a new window (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5z"/><path d="M8 12h5M8 15.5h3"/><path d="M19.6 13.4l1.4 1.4-5.6 5.6-2.2.8.8-2.2z"/></svg><span>Create VO</span></button>
     <button class="pdfBtn rBtn rDrop" data-drop="wop" id="wopFormBtn" title="Fill in a Fire Protection System Shutdown (WOP) form (drag a project here to fill it in)"><svg class="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 3.4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.9-6.6 5.5-10z"/><path d="M4 4l16 16"/></svg><span>WOP form</span></button>
     <div class="rDivider"></div>
@@ -3101,7 +3102,10 @@ function renderJobs(){
        badge expires three days later. */
     const newBadge = jobIsNew(j) ? '<span class="chipNew" title="Added in the last 3 days">N</span>' : '';
     // SSSP made for it (SSSP ✓ in the project popup)
-    const ssspMark = j.sssp ? '<span class="chipSssp" title="SSSP made '+esc(j.sssp.split('-').reverse().join('/'))+'">SSSP ✓</span>' : '';
+    // SSSP done (the date is in the project popup), or not done yet for a project with a PRO number
+    const ssspMark = j.sssp
+      ? '<span class="chipSssp done" title="SSSP made '+esc(j.sssp.split('-').reverse().join('/'))+'">SSSP DONE</span>'
+      : (j.num ? '<span class="chipSssp todo" title="No SSSP made yet">SSSP NOT DONE</span>' : '');
     const numHtml = j.num
       ? '<span class="chipNumRow">'+newBadge+'<span class="chipNum">'+esc(j.num)+'</span>'+
         '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button>'+ssspMark+'</span>'
@@ -3705,6 +3709,69 @@ function openTool(kind, jobId){
     window.open('vo.html?from=' + handOff(h), '_blank');
   }
 }
+
+/* ================= a quotation PDF dropped on Create SSSP =================
+   A PDF dragged from the computer onto Create SSSP (Tools open) starts a new
+   SSSP with that quotation read in, as if attached there. The file is left
+   in this browser's IndexedDB (portal-files) under a one-off key, gone after
+   a day, and the SSSP opens with ?quote=<key>. A file let go anywhere else
+   on this page is ignored, so the browser does not open it in place of the
+   scheduler. */
+function stashQuoteFile(key, f){
+  return new Promise((resolve, reject)=>{
+    if(!window.indexedDB) return reject(new Error('this browser cannot pass files on'));
+    const req = indexedDB.open('portal-files', 1);
+    req.onupgradeneeded = ()=> req.result.createObjectStore('files');
+    req.onerror = ()=> reject(req.error);
+    req.onsuccess = ()=>{
+      const dbx = req.result;
+      const tx = dbx.transaction('files', 'readwrite'), st = tx.objectStore('files');
+      const cut = Date.now() - 86400000;
+      st.openCursor().onsuccess = (e)=>{
+        const c = e.target.result;
+        if(!c) return;
+        if(!c.value || !(c.value.at > cut)) c.delete();
+        c.continue();
+      };
+      st.put({file: f, name: f.name, userId: me.id, at: Date.now()}, key);
+      tx.oncomplete = ()=>{ dbx.close(); resolve(); };
+      tx.onerror = tx.onabort = ()=>{ dbx.close(); reject(tx.error || new Error('the file was not kept')); };
+    };
+  });
+}
+function openSsspWithQuote(f){
+  const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const url = cloud.ssspUrl + '?quote=' + key;
+  const w = window.open(url, '_blank');      // straight away: the SSSP waits a moment for the file
+  stashQuoteFile(key, f).then(()=>{
+    if(w) return;
+    gate('Open the SSSP',
+      'Your browser held back the new window. Open a new SSSP with '+f.name+' read in?',
+      [['Open SSSP', ()=>{ ungate(); window.open(url, '_blank'); }], ['Cancel', ungate, true]]);
+  }).catch(err=> toast('The quotation could not be passed on: '+(err.message || err)));
+}
+(function(){
+  const btn = document.getElementById('ssspBtn');
+  const hasFiles = (e)=> !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+  const onBtn = (e)=> !!(e.target && e.target.closest && e.target.closest('#ssspBtn'));
+  window.addEventListener('dragover', (e)=>{
+    if(!hasFiles(e)) return;
+    e.preventDefault();
+    const on = onBtn(e) && isLoaded;
+    e.dataTransfer.dropEffect = on ? 'copy' : 'none';
+    btn.classList.toggle('dropOn', on);
+  });
+  window.addEventListener('dragleave', (e)=>{ if(!e.relatedTarget) btn.classList.remove('dropOn'); });
+  window.addEventListener('drop', (e)=>{
+    if(!hasFiles(e)) return;
+    e.preventDefault();
+    btn.classList.remove('dropOn');
+    if(!onBtn(e) || !isLoaded) return;
+    const f = [...e.dataTransfer.files].find(x=> /\.pdf$/i.test(x.name) || x.type === 'application/pdf');
+    if(!f){ toast('Drop the quotation as a PDF'); return; }
+    openSsspWithQuote(f);
+  });
+})();
 
 /* ================= hand-over to the SSSP Generator and the VO form =================
    Both are on this same site, so they share this browser's storage with the
