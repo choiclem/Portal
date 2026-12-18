@@ -55,7 +55,7 @@
   /* allows width/height to transition to max-content / auto (Chrome).
      Safe as long as no rule releases a cell's right anchor on :hover — that
      was what made cells shrink to their content width. */
-  :root{interpolate-size:allow-keywords}
+  :root{interpolate-size:allow-keywords;--sideW:225px}
   html,body{height:100%}
   body{
     font-family:'IBM Plex Sans',sans-serif;
@@ -69,7 +69,7 @@
   /* ===== first column (Projects / Technicians), split top / bottom ===== */
   #sidebar{
     overflow-x:hidden;
-    width:225px;flex-shrink:0;
+    width:var(--sideW);flex-shrink:0;   /* 225px at the narrowest; drag #sideGrip for wider */
     background:var(--panel);
     color:#e9ecee;
     display:flex;flex-direction:column;
@@ -90,6 +90,18 @@
   }
   .sidebarResizer:hover::after{background:var(--accent)}
   body.resizingSidebar{cursor:row-resize;user-select:none}
+  /* the first column's right edge: drag for a wider column, double-click for the narrowest.
+     It takes no room of its own: a thin strip over the edge. */
+  #sideGrip{position:relative;flex:0 0 0;width:0;z-index:30}
+  #sideGrip::before{
+    content:"";position:absolute;top:0;bottom:0;left:-3px;width:7px;cursor:col-resize;
+  }
+  #sideGrip::after{
+    content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:transparent;
+    transition:background var(--t-fast) var(--ease);pointer-events:none;
+  }
+  #sideGrip:hover::after, body.resizingSideW #sideGrip::after{background:var(--accent)}
+  body.resizingSideW{cursor:col-resize;user-select:none}
 
   .panelHead{
     padding:12px 14px 8px;
@@ -698,7 +710,7 @@
   }
   #gateSel:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #fdebe2}
   .restoreOverlay.gate{z-index:3000;background:rgba(20,22,20,.72)}
-  body.wopMode #sidebar, body.wopMode #toolsCol, body.wopMode main, body.wopMode #rightbar{display:none}
+  body.wopMode #sidebar, body.wopMode #toolsCol, body.wopMode main, body.wopMode #rightbar, body.wopMode #sideGrip{display:none}
   body.wopMode #wopOverlay{background:var(--bg)}
   .whoLine{font-size:var(--fs-xs);color:var(--grey-3);margin-top:2px}
   .whoLine a{color:inherit;text-decoration:underline;cursor:pointer}
@@ -1014,7 +1026,7 @@
   /* ===== Other Project Tools: a panel that floats beside Projects, over the
      calendar (which keeps its size). Only as tall as its buttons. ===== */
   #toolsCol{
-    position:fixed;z-index:900;top:8px;left:233px;width:220px;
+    position:fixed;z-index:900;top:8px;left:calc(var(--sideW) + 8px);width:220px;
     max-height:calc(100vh - 16px);overflow-y:auto;
     background:var(--panel);color:#e9ecee;
     border:1px solid #11151a;border-radius:8px;box-shadow:var(--sh-3);
@@ -1124,7 +1136,7 @@
      calendar and the side columns are hidden then. */
   #mobileView, #mobileBack{display:none}
   body.mobile{display:block;height:auto;min-height:100%;overflow:visible}
-  body.mobile #sidebar, body.mobile #toolsCol, body.mobile main,
+  body.mobile #sidebar, body.mobile #toolsCol, body.mobile main, body.mobile #sideGrip,
   body.mobile #rightRail, body.mobile #rightbar{display:none}
   body.mobile #mobileView{display:block}
   #mobileView{
@@ -1334,7 +1346,8 @@
   }
 
   @media (max-width:860px){
-    #sidebar{width:170px}
+    :root{--sideW:170px !important}
+    #sideGrip{display:none}
     .hint{display:none}
   }
 
@@ -1708,6 +1721,8 @@
     <div class="itemList" id="personList"></div>
   </div>
 </aside>
+<div id="sideGrip" role="separator" aria-orientation="vertical" aria-label="Column width"
+     title="Drag to make this column wider · double-click for the narrowest"></div>
 
 <!-- ===== OTHER PROJECT TOOLS : floats over the calendar; the Tools button opens / closes it ===== -->
 <aside id="toolsCol">
@@ -3094,6 +3109,57 @@ document.getElementById('techToggle').onclick = ()=>{
     dragging = false;
     document.body.classList.remove('resizingSidebar');
     try{ localStorage.setItem('sidebar-proj-h', proj.style.height); }catch(e){}
+  });
+})();
+
+/* The first column's width: what it always was is the narrowest; drag its right
+   edge for wider (kept on this computer), double-click the edge to go back.
+   Never so wide that the calendar gets cramped. */
+(function(){
+  const grip = document.getElementById('sideGrip');
+  const sidebar = document.getElementById('sidebar');
+  if(!grip || !sidebar) return;
+  const MIN = 225, KEY = 'sidebar-w';
+  const maxW = ()=> Math.max(MIN, Math.min(600, window.innerWidth - 760));
+  let want = MIN;
+  try{ want = +localStorage.getItem(KEY) || MIN; }catch(e){}
+  const apply = ()=>{
+    const w = Math.round(Math.max(MIN, Math.min(maxW(), want)));
+    document.documentElement.style.setProperty('--sideW', w + 'px');
+    return w;
+  };
+  apply();
+  window.addEventListener('resize', apply);       // a smaller window: narrower for now, back when it grows
+  let drag = false, t = null;
+  const redraw = ()=>{ clearTimeout(t); t = setTimeout(renderCal, 80); };
+  grip.addEventListener('pointerdown', (e)=>{
+    if(e.button !== 0) return;
+    e.preventDefault();
+    drag = true;
+    document.body.classList.add('resizingSideW');
+    grip.setPointerCapture && grip.setPointerCapture(e.pointerId);
+  });
+  document.addEventListener('pointermove', (e)=>{
+    if(!drag) return;
+    want = e.clientX - sidebar.getBoundingClientRect().left;
+    apply();
+    redraw();
+  });
+  const end = ()=>{
+    if(!drag) return;
+    drag = false;
+    document.body.classList.remove('resizingSideW');
+    want = apply();
+    try{ if(want > MIN) localStorage.setItem(KEY, String(want)); else localStorage.removeItem(KEY); }catch(e){}
+    redraw();
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  grip.addEventListener('dblclick', ()=>{
+    want = MIN;
+    apply();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    redraw();
   });
 })();
 
