@@ -342,6 +342,18 @@
   }
   .savedStamp{font-size:var(--fs-xs);color:var(--grey-3);font-weight:500;letter-spacing:.02em;min-height:12px}
   .monthNavWrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+  /* the day's greeting, in the room between the buttons and the month */
+  .greet{
+    flex:1 1 0;min-width:0;margin-left:6px;padding:1px 0 1px 11px;
+    border-left:3px solid var(--accent);line-height:1.3;
+  }
+  .greet[hidden]{display:none}
+  .greetHi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* up to two lines when the window is narrower: as tall as the title beside it */
+  .greetLine{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+  .greetHi{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .greetLine{font-size:var(--fs-md);color:var(--grey-2);margin-top:1px}
+  main.tight .greet{display:none}
   .monthNav{display:flex;align-items:center;gap:8px}
   .monthNav button{
     width:32px;height:32px;border:1.5px solid var(--ink);background:#fff;
@@ -1728,6 +1740,10 @@
       <div class="techMailMenu" id="techMailMenu"></div>
     </div>
     <button class="pdfBtn" id="pdfBtn">Download PDF</button>
+    <div class="greet" id="greet" hidden aria-live="off">
+      <div class="greetHi" id="greetHi"></div>
+      <div class="greetLine" id="greetLine"></div>
+    </div>
     <div class="monthNavWrap">
       <div class="monthNav">
         <button id="prevM" aria-label="Previous month">‹</button>
@@ -2526,12 +2542,105 @@ function showWho(){
   el.append(name, ' · ', sssp, ' · ', out);
 }
 
+/* ================= the day's greeting =================
+   "Good morning, <first name>" and a short line that stays all day and changes
+   the next: its own lines on Mondays, Fridays, weekends and public holidays,
+   otherwise the next of a list of friendly lines with a site-safety one mixed in
+   every so often. Nothing is fetched: the lines are here. */
+const GREET_LINES = [
+  'Hope the coffee is strong today.',
+  'Let’s make it a smooth one.',
+  'Safety first: if in doubt, stop and ask.',
+  'One job at a time.',
+  'Good things are getting built.',
+  'Hard hat, hi-vis, good to go.',
+  'Plan it right, build it once.',
+  'Here’s to a day with no surprises.',
+  'Check the permits before work starts.',
+  'Keep the crew in the loop.',
+  'Small wins add up.',
+  'Ladders: three points of contact.',
+  'You’ve got this.',
+  'A tidy plan makes a calm day.',
+  'Tidy site, safe site.',
+  'Make today a good one.',
+  'Take a breather when you can.',
+  'Isolating? Call the monitoring first.',
+  'Nice work keeping it all together.',
+  'Big week? Break it into small bits.',
+  'Look out for each other on site.',
+  'Check the board, then crack on.',
+  'Every job done right counts.',
+  'Hot works? Permit first.',
+  'Stay sharp, stay kind.',
+  'A quick call can save a long day.',
+  'Report near misses: they matter.',
+  'The schedule is looking good.',
+  'Steady wins the day.',
+  'Drink plenty of water on site.',
+  'Don’t forget lunch.',
+  'Clear plans, happy crews.',
+  'Make sure the SSSP is on site.',
+  'Another day, another job well done.',
+  'Thanks for keeping things moving.',
+  'Know the way out before you start.',
+];
+const GREET_MON = ['New week, fresh start.', 'Plan the week, then go.', 'Fresh week. Let’s make it count.', 'Monday: one step at a time.'];
+const GREET_FRI = ['Nearly the weekend. Finish strong.', 'Happy Friday!', 'Wrap it up and rest well.', 'Friday already. Nice work this week.'];
+const GREET_WKND = ['Working the weekend? Take it easy.', 'It’s the weekend. Don’t stay too long.', 'Weekend shift? Thanks for the effort.'];
+function greetFirstName(){
+  const n = (me && (me.pmName || '').trim()) || '';
+  if(n) return n.split(/\s+/)[0];
+  const e = ((me && me.email) || '').split('@')[0].split(/[._-]/)[0];
+  return e ? e.charAt(0).toUpperCase() + e.slice(1) : '';
+}
+function greetLineFor(d){
+  const key = dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  const pick = (list)=> list[day % list.length];
+  const hol = NZ_HOLIDAYS[key];
+  if(hol){
+    if(/christmas day/i.test(hol[0])) return 'Merry Christmas! Enjoy the break.';
+    if(/^new year/i.test(hol[0])) return 'Happy New Year!';
+    const name = hol[1] && !/observed/i.test(hol[1]) ? hol[1] : hol[0];
+    return 'Public holiday: ' + name + '. Enjoy!';
+  }
+  const dow = d.getDay();
+  if(dow === 1) return pick(GREET_MON);
+  if(dow === 5) return pick(GREET_FRI);
+  if(dow === 0 || dow === 6) return pick(GREET_WKND);
+  return pick(GREET_LINES);
+}
+function renderGreeting(){
+  const box = document.getElementById('greet');
+  if(!box || !me) return;
+  const d = new Date(), h = d.getHours();
+  const name = greetFirstName();
+  const part = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  const hi = 'Good ' + part + (name ? ', ' + name : '');
+  const line = greetLineFor(d);
+  const hiEl = document.getElementById('greetHi');
+  box.hidden = false;
+  hiEl.textContent = hi;
+  // not enough room (a narrower window): the short form
+  if(hiEl.scrollWidth > hiEl.clientWidth) hiEl.textContent = part.charAt(0).toUpperCase() + part.slice(1) + (name ? ', ' + name : '');
+  document.getElementById('greetLine').textContent = line;
+  box.title = hi + '. ' + line;
+}
+setInterval(renderGreeting, 5 * 60 * 1000);
+if(window.ResizeObserver){
+  let greetW = 0;
+  new ResizeObserver((es)=>{ const w = Math.round(es[0].contentRect.width); if(w !== greetW){ greetW = w; renderGreeting(); } }).observe(document.getElementById('greet'));
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderGreeting(); });
+
 async function load(){
   try{
     cloud = await window.cloudReady;
     me = await cloud.who();
     if(!me){ location.replace(cloud.loginUrl()); return; }
     showWho();
+    renderGreeting();
     if(!me.managerId){
       gate('For PMs only',
         'The scheduler is for PM accounts. The admin links a login to a PM on the SSSP Admin page.',
@@ -2551,6 +2660,7 @@ async function load(){
   lastSnapshot = snapshot();   // baseline for undo
   updateSavedStamp();
   renderAll();
+  renderGreeting();      // the holidays from the settings are in now
   ungate();
   if(savedJson){              // today's first visit: keep the schedule as it was
     copyDay = cloud.isoDay(new Date());
