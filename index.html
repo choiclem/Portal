@@ -110,10 +110,13 @@
   }
   .panelHead h2{
     font-family:'Oswald',sans-serif;
-    font-size:var(--fs-base);letter-spacing:.14em;
+    font-size:var(--fs-base);letter-spacing:.08em;
     text-transform:uppercase;
     color:#cfd5da;font-weight:600;
   }
+  /* YOUR PROJECTS, the count and Tools on one line; Tools at the right edge */
+  #projectSection .panelHead h2{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
+  #projectSection .panelHead h2 .toolsBtn{float:none;margin:-2px 0 0 auto}
   .countBadge{
     font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;
     letter-spacing:0;color:#fff;background:#4b545c;
