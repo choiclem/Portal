@@ -7,7 +7,7 @@
 <script>window.cloudReady = new Promise(function(r){ window.resolveCloud = r; });</script>
 <script type="module" src="cloud.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f1f5f9;
@@ -15,15 +15,15 @@
     --panel2:#18223a;
     --ink:#0f172a;
     --line:#dde4ec;
-    --accent:#e8632b;
+    --accent:#cc4b17;   /* white text on it: 4.6:1 */
     --cell:#ffffff;
-    --muted:#64748b;
+    --muted:#5b6b80;    /* 4.9:1 on the page grey */
     --bad:#d23c2e;
     /* ===== design tokens =====
        type: 7 steps, greys: 4 steps, elevation: 4 steps, spacing: 4px base.
        Everything below should use these rather than one-off values. */
-    --fs-xs:11px;   /* badges, tiny labels — same as --fs-sm: nothing smaller than this */
-    --fs-sm:11px;   /* secondary text, chips */
+    --fs-xs:12px;   /* badges, tiny labels — same as --fs-sm: nothing smaller than this */
+    --fs-sm:12px;   /* secondary text, chips */
     --fs-md:12px;   /* dense table/body text */
     --fs-base:13px; /* default body */
     --fs-lg:15px;   /* section headings */
@@ -32,7 +32,7 @@
 
     --grey-1:#334155;  /* strong secondary text */
     --grey-2:#475569;  /* labels */
-    --grey-3:#64748b;  /* muted / placeholder */
+    --grey-3:#5b6b80;  /* muted / placeholder: 4.9:1 on the page grey */
     --grey-4:#94a3b8;  /* disabled, faint icons */
 
     --sh-1:0 2px 8px rgba(0,0,0,.08);    /* resting cards */
@@ -109,9 +109,8 @@
     flex-shrink:0;
   }
   .panelHead h2{
-    font-family:'Oswald',sans-serif;
-    font-size:var(--fs-base);letter-spacing:.08em;
-    text-transform:uppercase;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:var(--fs-base);
     color:#cbd5e1;font-weight:600;
   }
   /* YOUR PROJECTS, the count and Tools on one line; Tools at the right edge */
@@ -233,7 +232,7 @@
   /* a single letter, so the badge, the number and both shortcut buttons still
      fit on one row inside a sidebar chip */
   .jobChip .chipNew{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:700;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:700;
     background:#e2e8f0;color:#0f172a;
     border-radius:5px;padding:0 3px;line-height:1.4;flex-shrink:0;
     min-width:12px;text-align:center;
@@ -243,7 +242,7 @@
     margin-bottom:1px;
   }
   .jobChip .linkBtn{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;
     color:#cbd5e1;background:rgba(255,255,255,.12);
     border:none;border-radius:5px;padding:0 4px;cursor:pointer;
     flex-shrink:0;line-height:1.4;
@@ -282,7 +281,7 @@
   /* the PRO number is the link: quiet until the row is hovered */
   #jobList .proLink{
     font:500 var(--fs-sm)/1.3 'IBM Plex Sans',sans-serif;letter-spacing:.02em;
-    color:#64748b;background:none;border:none;padding:0;cursor:pointer;
+    color:#94a3b8;background:none;border:none;padding:0;cursor:pointer;
     border-radius:3px;transition:color var(--t-fast) var(--ease);
   }
   #jobList .jobChip:hover .proLink{color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
@@ -327,6 +326,18 @@
     cursor:pointer;font-size:var(--fs-md);padding:0 3px;line-height:1;
   }
   .chipMail+.chipDel{margin-left:0}
+  /* line icons (they replace the emoji ones) */
+  .ico{display:inline-block;vertical-align:-3px;flex-shrink:0}
+  #historyBtn{display:inline-flex;align-items:center;gap:6px}
+  #historyBtn .ico{vertical-align:0}
+  .chipMail{display:inline-flex;align-items:center}
+  .chipMail .ico{width:14px;height:14px}
+  .chipMail.unset{opacity:.55}
+  .chipMail.unset:hover{opacity:1}
+  .jobSearch, #pickerPop .pkSearch{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;
+    background-position:9px 50%;background-size:15px 15px;padding-left:31px;
+  }
   .chipMail:hover{color:#fff}
   .dragging{opacity:.4}
   /* the × buttons: same look, a bigger area to hit (all deletes still ask first
@@ -411,8 +422,7 @@
   }
   .titleBlock{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
   .topbar h1{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-2xl);font-weight:600;
-    letter-spacing:.05em;line-height:1;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-2xl);font-weight:600;line-height:1;
   }
   .savedStamp{font-size:var(--fs-xs);color:var(--grey-3);font-weight:500;letter-spacing:.02em;min-height:12px}
   .monthNavWrap{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -438,8 +448,8 @@
   .monthNav button:hover{background:var(--ink);color:#fff;transform:scale(1.12)}
   .monthNav button:active{transform:scale(.9)}
   #monthLabel{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xl);font-weight:600;
-    min-width:150px;text-align:center;letter-spacing:.04em;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xl);font-weight:600;
+    min-width:150px;text-align:center;
   }
   .hint{font-size:var(--fs-sm);color:var(--grey-2);margin-left:14px;line-height:1.4}
   /* a narrow calendar (side columns open on a laptop): the top bar tightens up
@@ -457,7 +467,7 @@
     display:grid;grid-template-columns:.55fr 1fr 1fr 1fr 1fr 1fr .55fr;gap:8px;margin-bottom:6px;
   }
   .weekHead div{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-md);letter-spacing:.12em;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-md);
     text-align:center;color:#475569;font-weight:600;padding:4px 0;
   }
 
@@ -589,8 +599,7 @@
   }
   .dayNum{font-size:var(--fs-md);font-weight:700;color:var(--grey-1)}
   .shiftBadge{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;
-    letter-spacing:.04em;color:var(--grey-2);
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;color:var(--grey-2);
     background:#edf1f6;border-radius:5px;padding:0 5px;
   }
   .sun .dayNum,.sat .dayNum{color:#64748b}
@@ -605,8 +614,7 @@
   .cellTop{position:relative}
   .cellTop .splitBtn{position:absolute;right:6px;top:3px;margin-left:0}
   .holBadge{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;
-    letter-spacing:.02em;color:#1f6336;background:#c6e6cd;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;color:#1f6336;background:#c6e6cd;
     border-radius:5px;padding:0 5px;line-height:1.5;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
   }
@@ -640,8 +648,8 @@
   .zoneTag{
     flex:0 0 100%;
     display:flex;align-items:center;gap:4px;
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);letter-spacing:.05em;
-    color:var(--grey-1);text-transform:uppercase;line-height:1.1;font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);
+    color:var(--grey-1);line-height:1.1;font-weight:600;
     margin-bottom:1px;
   }
   .zoneDel{
@@ -763,7 +771,7 @@
     transition:transform var(--t-slow) var(--ease-pop);
   }
   .restoreOverlay.show.in .restoreBox{transform:translateY(0) scale(1)}
-  .restoreBox h3{font-family:'Oswald',sans-serif;font-size:var(--fs-xl);margin-bottom:10px;color:var(--ink)}
+  .restoreBox h3{font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xl);margin-bottom:10px;color:var(--ink)}
   .restoreBox p{font-size:var(--fs-base);line-height:1.5;color:var(--grey-1);margin-bottom:18px}
   .restoreBtns{display:flex;gap:8px;flex-wrap:wrap}
   #gateSel{
@@ -800,7 +808,7 @@
      coloured one — so the "already set" state needs a visible grey fill */
   #projNotePop .pnNum .linkBtn,
   #projNotePop .pnNum .folderBtn{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;
     color:var(--grey-1);background:#edf1f6;
     border:none;border-radius:5px;padding:0 5px;cursor:pointer;
     flex-shrink:0;line-height:1.4;
@@ -839,8 +847,7 @@
   #projNotePop .pnArea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   #projNotePop .pnTech{display:none;margin-bottom:8px}
   #projNotePop .pnTechHead{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);letter-spacing:.06em;
-    text-transform:uppercase;color:var(--grey-2);margin-bottom:5px;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);color:var(--grey-2);margin-bottom:5px;
   }
   #projNotePop .pnTechList{display:flex;flex-wrap:wrap;gap:4px}
   #projNotePop .pnTechEmpty{font-size:var(--fs-sm);color:var(--grey-3)}
@@ -913,11 +920,10 @@
     gap:8px;
   }
   .noteCardsTitle{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-base);font-weight:600;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-base);font-weight:600;color:var(--ink);
     margin-bottom:8px;
     display:inline-flex;align-items:center;gap:8px;
-    background:none;border:none;cursor:pointer;padding:4px 0;font-family:'Oswald',sans-serif;
+    background:none;border:none;cursor:pointer;padding:4px 0;font-family:'IBM Plex Sans',sans-serif;
   }
   .noteCardsTitle .nccaret{font-size:var(--fs-sm);color:var(--accent);transition:transform var(--t-med) var(--ease-out);display:inline-block}
   .noteCardsWrap.collapsed .nccaret{transform:rotate(-90deg)}
@@ -1007,11 +1013,10 @@
   .permitCard.expired .pDate{color:#d12b2b}
   .permitEmpty{font-size:var(--fs-md);color:var(--grey-3);padding:10px 2px}
   .summaryTitle{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-lg);font-weight:600;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-lg);font-weight:600;color:var(--ink);
     margin-bottom:8px;
     display:inline-flex;align-items:center;gap:8px;
-    background:none;border:none;cursor:pointer;padding:4px 0;font-family:'Oswald',sans-serif;
+    background:none;border:none;cursor:pointer;padding:4px 0;font-family:'IBM Plex Sans',sans-serif;
   }
   .summaryTitle .caret{display:inline-block;transition:transform var(--t-med) var(--ease-out);font-size:var(--fs-md);color:var(--accent)}
   .summaryWrap:not(.collapsed) .summaryTitle .caret{transform:rotate(90deg)}
@@ -1035,8 +1040,7 @@
   body.colResizing{cursor:col-resize;user-select:none;}
   #summaryTable th{
     background:var(--ink);color:#f1f5f9;
-    font-family:'Oswald',sans-serif;font-weight:500;
-    letter-spacing:.06em;font-size:var(--fs-sm);text-transform:uppercase;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:var(--fs-sm);
     text-align:left;padding:7px 10px;
   }
   #summaryTable td{
@@ -1065,12 +1069,12 @@
   #summaryTable tr.weekendRow td{background:#f8fafc}
   #summaryTable tr.holidayRow td{background:#eff7f0}
   .sumHol{
-    display:block;font-family:'Oswald',sans-serif;font-size:var(--fs-xs);
-    font-weight:600;letter-spacing:.02em;color:#1f6336;margin-top:1px;
+    display:block;font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);
+    font-weight:600;color:#1f6336;margin-top:1px;
   }
   #summaryTable tr.sep td{border-top:2px solid #94a3b8}
   .sumDate{font-weight:700}
-  .sumShift{font-family:'Oswald',sans-serif;font-size:var(--fs-xs);letter-spacing:.06em;color:var(--grey-2);text-transform:uppercase}
+  .sumShift{font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);color:var(--grey-2);}
   /* night shift rows — dark red text */
   #summaryTable tr.nightRow .sumProj,
   #summaryTable tr.nightRow .sumTechCell{color:#8b0000}
@@ -1114,8 +1118,7 @@
   #rightRail .railChev{font-size:var(--fs-lg);line-height:1}
   #rightRail .railLabel{
     writing-mode:vertical-rl;white-space:nowrap;
-    font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
-    letter-spacing:.08em;text-transform:uppercase;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-sm);font-weight:600;
   }
   /* how many are waiting, so a hidden urgent project is not forgotten */
   #rightRail .railCount{
@@ -1147,8 +1150,7 @@
   #noteArea::placeholder{color:var(--grey-3)}
   #noteArea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   .rboxHead{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-sm);font-weight:600;color:#cbd5e1;
     padding:11px 14px 8px;flex-shrink:0;
   }
   .dropList{
@@ -1180,8 +1182,7 @@
   .rActions a.rBtn{text-decoration:none}
   .rOut{margin-left:auto;font-size:var(--fs-sm);opacity:.55}
   .rHead h2{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-base);letter-spacing:.14em;
-    text-transform:uppercase;color:#cbd5e1;font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-base);color:#cbd5e1;font-weight:600;
   }
   .rTip{font-size:var(--fs-xs);line-height:1.35;color:var(--grey-3);margin-top:4px}
   .rHead{margin-bottom:3px}
@@ -1213,7 +1214,7 @@
     margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
     box-shadow:0 1px 0 var(--line);
   }
-  .mBrand{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .mBrand{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;color:var(--accent)}
   .mHead{display:flex;align-items:center;gap:6px;margin-top:2px}
   .mTitleBox{flex:1;min-width:0}
   .mTitle{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
@@ -1232,7 +1233,7 @@
     font-family:inherit;color:var(--ink);cursor:pointer;
     box-shadow:0 0 0 1px rgba(16,24,32,.06);
   }
-  .mDay .dw{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-3)}
+  .mDay .dw{font-size:12px;font-weight:600;color:var(--grey-3)}
   .mDay.wknd .dw{color:#64748b}
   .mDay .dn{font-size:17px;font-weight:600;line-height:1.1}
   .mDay.hol .dn{color:#1f6336}
@@ -1247,7 +1248,7 @@
   .mSecDate{font-size:13px;font-weight:500;color:var(--grey-3)}
   .mSec.today .mSecDay{color:var(--accent)}
   .mSec.past{opacity:.6}
-  .mHol{font-size:11px;font-weight:600;color:#1f6336;background:#e3f1e6;border-radius:6px;padding:1px 7px;align-self:center}
+  .mHol{font-size:12px;font-weight:600;color:#1f6336;background:#e3f1e6;border-radius:6px;padding:1px 7px;align-self:center}
   .mCard{
     display:flex;gap:11px;background:#fff;border-radius:16px;padding:12px 13px;
     box-shadow:0 1px 2px rgba(16,24,32,.06),0 0 0 1px rgba(16,24,32,.05);
@@ -1261,7 +1262,7 @@
   .mBody{flex:1;min-width:0}
   .mName{font-size:15px;font-weight:600;line-height:1.3;word-break:break-word}
   .mMeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-  .mTag{font-size:11px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef2f6;color:var(--grey-1)}
+  .mTag{font-size:12px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef2f6;color:var(--grey-1)}
   .mTag.mShiftDay{background:#fdebe2;color:#a8441a}
   .mTag.mShiftNight{background:#18223a;color:#fff}
   .mNote{font-size:13px;line-height:1.4;color:var(--grey-1);margin-top:6px;white-space:pre-wrap;word-break:break-word}
@@ -1323,7 +1324,7 @@
   .mField{margin-top:16px}
   .mLabel{
     display:flex;align-items:center;gap:6px;margin-bottom:8px;
-    font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-3);
+    font-size:12px;font-weight:700;color:var(--grey-3);
   }
   .mLabel .mOpt{font-weight:500;letter-spacing:0;text-transform:none}
   .mWk{margin-left:auto;display:flex;align-items:center;gap:2px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--grey-1)}
@@ -1455,11 +1456,11 @@
     display:flex;align-items:center;gap:12px;
     padding:16px 20px;border-bottom:1px solid var(--line);flex-shrink:0;
   }
-  .manageHead h3{font-family:'Oswald',sans-serif;font-size:var(--fs-xl);color:var(--ink)}
+  .manageHead h3{font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xl);color:var(--ink)}
   .manageHint{font-size:var(--fs-sm);color:var(--muted)}
   .manageTabs{display:flex;gap:2px;margin-left:-4px}
   .mTab{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-lg);font-weight:600;letter-spacing:.02em;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-lg);font-weight:600;
     background:none;border:none;border-bottom:3px solid transparent;color:var(--grey-3);
     padding:3px 8px 3px;cursor:pointer;transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
   }
@@ -1476,8 +1477,7 @@
   .manageTable th{
     position:sticky;top:0;z-index:2;
     background:var(--ink);color:#f1f5f9;
-    font-family:'Oswald',sans-serif;font-weight:500;
-    letter-spacing:.06em;font-size:var(--fs-sm);text-transform:uppercase;
+    font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:var(--fs-sm);
     text-align:left;padding:8px 10px;
   }
   .manageTable td{border:1px solid var(--line);padding:0;vertical-align:middle}
@@ -1551,8 +1551,7 @@
   .wopBox{width:min(880px,94vw)}
   .wopBody{overflow:auto;flex:1;min-height:0;padding:4px 20px 14px}
   .wopSec{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-sm);letter-spacing:.09em;
-    text-transform:uppercase;color:var(--accent);font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-sm);color:var(--accent);font-weight:600;
     margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line);
   }
   .wopSec:first-child{margin-top:10px}
@@ -1560,8 +1559,7 @@
   .wopGrid .full{grid-column:1/-1}
   .wopF{display:flex;flex-direction:column;gap:3px;min-width:0}
   .wopF label{
-    font-size:var(--fs-xs);font-weight:700;letter-spacing:.05em;
-    text-transform:uppercase;color:var(--grey-2);
+    font-size:var(--fs-xs);font-weight:700;color:var(--grey-2);
   }
   .wopF input[type=text],.wopF input[type=date],.wopF input[type=email],.wopF select.wopTime{
     border:1px solid var(--line);border-radius:5px;background:#fff;
@@ -1631,8 +1629,7 @@
   #pickerPop.show.in{opacity:1;transform:translateY(0) scale(1)}
   #pickerPop .pkHead{display:flex;align-items:center;gap:8px;flex-shrink:0}
   #pickerPop .pkTitle{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-base);letter-spacing:.05em;
-    text-transform:uppercase;color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-base);color:var(--ink);
   }
   #pickerPop .pkSel{
     margin-left:auto;font-size:var(--fs-sm);color:var(--grey-3);font-weight:600;
@@ -1711,8 +1708,7 @@
   #pkTechPop.show{display:flex}
   #pkTechPop.show.in{opacity:1;transform:translateX(0) scale(1)}
   #pkTechPop .pkColHead{
-    font-family:'Oswald',sans-serif;font-size:var(--fs-xs);letter-spacing:.06em;
-    text-transform:uppercase;color:var(--grey-2);flex-shrink:0;
+    font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);color:var(--grey-2);flex-shrink:0;
   }
   #pkTechPop .pkColHint{
     font-family:'IBM Plex Sans',sans-serif;letter-spacing:0;
@@ -1777,7 +1773,7 @@
         <button id="jobAdd">Add</button>
       </div>
     </div>
-    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search or add a project…" title="Type to find a project; Enter adds it if it is not in the list (PRO number first, e.g. PRO-0012345 Site name)">
+    <input type="text" id="jobSearch" class="jobSearch" placeholder="Search or add a project…" title="Type to find a project; Enter adds it if it is not in the list (PRO number first, e.g. PRO-0012345 Site name)">
     <div class="searchDivider"></div>
     <div class="itemList" id="jobList"></div>
   </div>
@@ -1822,11 +1818,11 @@
 <main>
   <div class="topbar">
     <div class="titleBlock">
-      <h1>PROJECT SCHEDULER</h1>
+      <h1>Project scheduler</h1>
       <div class="savedStamp" id="savedStamp"></div>
       <div class="whoLine" id="whoLine"></div>
     </div>
-    <button class="saveBtn ghostBtn" id="historyBtn" title="Go back to how your schedule was on an earlier day (30 days are kept)">🕘 History</button>
+    <button class="saveBtn ghostBtn" id="historyBtn" title="Go back to how your schedule was on an earlier day (30 days are kept)"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button>
     <div class="techMailWrap">
       <button class="saveBtn ghostBtn" id="techMailBtn">Email to tech ▾</button>
       <div class="techMailMenu" id="techMailMenu"></div>
@@ -1846,7 +1842,7 @@
   </div>
   <div class="calWrap">
     <div class="weekHead">
-      <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
     </div>
     <div id="calGrid"></div>
 
@@ -1854,7 +1850,7 @@
 
     <div class="summaryWrap permitWrap" id="permitWrap">
       <button class="summaryTitle" id="permitToggle" aria-expanded="true">
-        <span class="caret">▸</span><span>Permit Summary</span>
+        <span class="caret">▸</span><span>Permit summary</span>
         <span class="permitCount" id="permitCount"></span>
       </button>
       <div id="permitBody"></div>
@@ -1862,7 +1858,7 @@
 
     <div class="summaryWrap" id="summaryWrap">
       <button class="summaryTitle" id="summaryToggle" aria-expanded="true">
-        <span class="caret">▸</span><span>Project Summary</span>
+        <span class="caret">▸</span><span>Project summary</span>
       </button>
       <table id="summaryTable">
         <colgroup>
@@ -1915,7 +1911,7 @@
     <button class="saveBtn pkAdd" id="pkAdd">Add</button>
     <button class="pkClose" id="pkClose" title="Close">×</button>
   </div>
-  <input type="text" id="pkSearch" class="pkSearch" placeholder="🔍 Search projects…">
+  <input type="text" id="pkSearch" class="pkSearch" placeholder="Search projects…">
   <div class="pkGrid" id="pkGrid"></div>
 </div>
 
@@ -3746,7 +3742,9 @@ function renderPeople(){
     el.appendChild(span);
     if(p.email) el.title = p.email;
     const mail = document.createElement('button');
-    mail.className='chipMail'; mail.textContent = p.email ? '✉' : '✉?';
+    mail.className='chipMail'+(p.email?'':' unset');
+    mail.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+    mail.setAttribute('aria-label', p.email ? 'Edit email' : 'Add email');
     mail.title = p.email ? ('Email: '+p.email+' (click to edit)') : 'Add email address';
     mail.onclick = (e)=>{
       e.stopPropagation();
@@ -5231,7 +5229,7 @@ function renderNoteCards(){
       <div class="ncNote">${esc(j.note)}</div>
     </div>`).join('');
   wrap.innerHTML =
-    `<button class="noteCardsTitle" id="noteCardsToggle"><span class="nccaret">▾</span>Project Notes</button>`+
+    `<button class="noteCardsTitle" id="noteCardsToggle"><span class="nccaret">▾</span>Project notes</button>`+
     `<div class="noteCardsGrid">${cards}</div>`;
   document.getElementById('noteCardsToggle').onclick = ()=>{
     wrap.classList.toggle('collapsed');
