@@ -312,7 +312,10 @@
   }
   .jobAddRow:hover, .jobAddRow:focus-visible{background:rgba(232,99,43,.22);color:#fed7aa;outline:none}
   #projectSection .panelTip, #projectSection .panelHead .addRow, .searchDivider, #techSection .sub{display:none}
-  #techSection{background:var(--panel)}
+  /* technicians: its own lighter panel under a clear divider */
+  #techSection{background:#1a2540;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  #techSection .panelHead{background:#202c4a;border-bottom:1px solid rgba(255,255,255,.10)}
+  .sidebarResizer{height:9px;background:#070d1a;border-top:1px solid rgba(255,255,255,.06)}
   .personChip::before{content:"⠿";color:#64748b;font-size:var(--fs-md)}
   .chipDel{
     margin-left:auto;background:none;border:none;color:rgba(255,255,255,.55);
