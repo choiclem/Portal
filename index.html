@@ -203,7 +203,12 @@
     filter:brightness(.92);
     transition-duration:var(--t-fast);
   }
-  .jobChip{color:#fff;position:relative}
+  /* a project card: dark like the technician cards, the project's colour as a bar */
+  .jobChip{
+    color:#eef1f3;position:relative;
+    background:#323a41;border-left:4px solid var(--c,#9aa4ad);
+    padding:6px 10px 6px 9px;
+  }
   /* the delete × is lifted out of the flow so the number row gets the chip's
      full width — otherwise the badge pushes the LINK button onto a second line */
   .jobChip .chipDel{position:absolute;top:2px;right:5px;margin-left:0;z-index:1}
@@ -224,22 +229,22 @@
   }
   .jobChip .chipBody{display:flex;flex-direction:column;min-width:0;gap:2px}
   .jobChip .chipName{overflow:hidden;white-space:normal;word-break:break-word;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
-  .jobChip .chipNum{font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;color:rgba(0,0,0,.72);white-space:nowrap;}
+  .jobChip .chipNum{font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;color:#b4bcc3;white-space:nowrap;}
   /* a single letter, so the badge, the number and both shortcut buttons still
      fit on one row inside a sidebar chip */
   .jobChip .chipNew{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:700;
-    background:var(--ink);color:#fff;
+    background:#e9ecee;color:#22272b;
     border-radius:5px;padding:0 3px;line-height:1.4;flex-shrink:0;
     min-width:12px;text-align:center;
   }
   .jobChip .chipNumRow{
     display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:3px;
-    padding-bottom:3px;border-bottom:1px solid rgba(0,0,0,.15);margin-bottom:1px;
+    margin-bottom:1px;
   }
   .jobChip .linkBtn{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    color:rgba(0,0,0,.6);background:rgba(255,255,255,.55);
+    color:#cfd5da;background:rgba(255,255,255,.12);
     border:none;border-radius:5px;padding:0 4px;cursor:pointer;
     flex-shrink:0;line-height:1.4;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-med) var(--ease-pop);
@@ -341,6 +346,7 @@
     font-size:var(--fs-base);font-weight:700;color:#fff;
     box-shadow:var(--sh-2);
     transform:translate(-50%,-130%);
+    border-left:0 solid transparent;
     display:none;white-space:nowrap;
   }
 
@@ -360,7 +366,7 @@
   /* the day's greeting, in the room between the buttons and the month */
   .greet{
     flex:1 1 0;min-width:0;margin-left:6px;padding:1px 0 1px 11px;
-    border-left:3px solid var(--accent);line-height:1.3;
+    border-left:3px solid #c9cdc8;line-height:1.3;
   }
   .greet[hidden]{display:none}
   .greetHi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -401,7 +407,6 @@
     font-family:'Oswald',sans-serif;font-size:var(--fs-md);letter-spacing:.12em;
     text-align:center;color:#5a6168;font-weight:600;padding:4px 0;
   }
-  .weekHead div:first-child,.weekHead div:last-child{color:var(--accent)}
 
   #calGrid{
     display:grid;grid-template-columns:.55fr 1fr 1fr 1fr 1fr 1fr .55fr;
@@ -519,9 +524,9 @@
 
   /* past dates — muted so focus stays on upcoming schedule */
   .cell.past .cellInner{background:#f0f0ef !important}
-  .cell.past .dayNum{color:#b0b4b8 !important}
-  .cell.past .jobTag{background:#c8cbca !important;color:#888 !important}
-  .cell.past .personTag{background:#e4e6e4 !important;color:#999 !important}
+  .cell.past .dayNum{color:#868d93 !important}
+  .cell.past .jobTag{background:var(--cp,#e4e6e4) !important;color:#5f666d !important;border-left-color:var(--cb,#c8cbca)}
+  .cell.past .personTag{background:#e4e6e4 !important;color:#6b7279 !important}
   .cell.past .personTag::before{background:#bbb !important}
   .cell.past .zoneTag span{background:#e0e2e0 !important;color:#aaa !important}
   .cell.past .splitBtn{opacity:0 !important}
@@ -535,7 +540,7 @@
     letter-spacing:.04em;color:var(--grey-2);
     background:#eceeec;border-radius:5px;padding:0 5px;
   }
-  .sun .dayNum,.sat .dayNum{color:var(--accent)}
+  .sun .dayNum,.sat .dayNum{color:#6b7279}
   /* weekend boxes: a soft warm grey, the date number in orange (a project drop recolours the box) */
   .sun .cellInner,.sat .cellInner{background:#f7f5f2;border-color:#e4e0da}
   /* public holidays read as days off: a green tint, distinct from the weekend
@@ -618,9 +623,11 @@
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
 
+  /* a light tint of the project's colour, the colour itself as a bar, dark text */
   .jobTag{
-    font-size:var(--fs-sm);font-weight:700;color:#fff;
-    border-radius:5px;padding:2px 6px;
+    font-size:var(--fs-sm);font-weight:700;color:var(--ink);
+    background:var(--ct,#eceeec);border-left:4px solid var(--c,#9aa4ad);
+    border-radius:5px;padding:2px 6px 2px 5px;
     display:flex;align-items:center;gap:4px;
     line-height:1.3;cursor:grab;touch-action:none;
     /* no movement on hover — the tag holds still so the × stays easy to hit */
@@ -630,8 +637,8 @@
   }
   /* highlight in place: a bright inner ring plus a lift in brightness */
   .jobTag:hover{
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);
-    filter:brightness(1.12);
+    box-shadow:inset 0 0 0 1px var(--c,#9aa4ad);
+    filter:brightness(.97);
   }
   .jobTag:active{cursor:grabbing;filter:brightness(.92);transition-duration:var(--t-fast)}
   .jobTag .x,.personTag .x{
@@ -1103,11 +1110,12 @@
   }
   .backChip{
     display:flex;align-items:center;gap:8px;
-    padding:7px 9px;border-radius:5px;color:#fff;
+    padding:7px 9px;border-radius:5px;color:#eef1f3;
+    background:#323a41;border-left:4px solid var(--c,#9aa4ad);
     font-size:var(--fs-md);font-weight:600;cursor:grab;user-select:none;touch-action:none;
     flex-shrink:0;
   }
-  .backChip .dot{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.85);flex-shrink:0}
+  .backChip .dot{display:none}
   .backChip .x{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:var(--fs-base);line-height:1;padding:0 2px}
   .backChip .x:hover{color:#fff}
   /* action buttons at the top of the right bar */
@@ -1172,7 +1180,7 @@
     box-shadow:0 0 0 1px rgba(16,24,32,.06);
   }
   .mDay .dw{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-3)}
-  .mDay.wknd .dw{color:var(--accent)}
+  .mDay.wknd .dw{color:#6b7279}
   .mDay .dn{font-size:17px;font-weight:600;line-height:1.1}
   .mDay.hol .dn{color:#1f6336}
   .mDay .dot{width:5px;height:5px;border-radius:50%;background:transparent}
@@ -3434,7 +3442,7 @@ function renderJobs(){
   state.jobs.forEach((j, idx)=>{
     const el = document.createElement('div');
     el.className = 'jobChip';
-    el.style.background = j.color;
+    setJobColour(el, j.color);
     el.dataset.idx = idx;
     el.dataset.search = ((j.num||'')+' '+j.name).toLowerCase();
     el.dataset.tip = j.name;
@@ -3688,7 +3696,7 @@ function renderBacklog(){
         state.backlog[bucket] = state.backlog[bucket].filter(x=>x!==jid); return;
       }
       const chip = document.createElement('div');
-      chip.className='backChip'; chip.style.background=j.color;
+      chip.className='backChip'; setJobColour(chip, j.color);
       chip.innerHTML = '<span class="dot"></span><span>'+esc(j.name)+'</span>';
       const x = document.createElement('button'); x.className='x'; x.textContent='×'; x.title='Remove from list';
       x.onclick = (e)=>{ e.stopPropagation(); state.backlog[bucket]=state.backlog[bucket].filter(id=>id!==jid); save(); renderBacklog(); };
@@ -3888,7 +3896,15 @@ document.addEventListener('pointermove', e=>{
     drag.srcEl.classList.add('dragging');
     document.body.classList.add('dragActive');
     ghost.textContent = drag.item.label + (drag.mode==='sweep' ? '  ⇄' : '');
-    ghost.style.background = drag.item.color;
+    if(drag.item.t === 'job' && /^#[0-9a-f]{6}$/i.test(drag.item.color || '')){
+      ghost.style.background = hexTint(drag.item.color, .24);
+      ghost.style.color = 'var(--ink)';
+      ghost.style.borderLeft = '4px solid ' + drag.item.color;
+    }else{
+      ghost.style.background = drag.item.color;
+      ghost.style.color = '';
+      ghost.style.borderLeft = '';
+    }
     ghost.style.display = 'block';
   }
   ghost.style.left = e.clientX+'px';
@@ -4646,10 +4662,6 @@ function buildOtherCell(key, d, dow, isPast){
   }
   inner.appendChild(zonesBox);
   attachPickerDblClick(cell, key);
-  if(!isPast){
-    const firstJob = firstJobOf(cellData);
-    if(firstJob) inner.style.background = hexTint(firstJob.color, .08);
-  }
   return cell;
 }
 
@@ -4721,12 +4733,7 @@ function renderCal(){
     inner.appendChild(zonesBox);
     attachPickerDblClick(cell, key);
 
-    const firstJob = firstJobOf(cellData);
-    if(isPast){
-      inner.style.background = '#f0f0ef';
-    } else if(firstJob){
-      inner.style.background = hexTint(firstJob.color, .12);
-    }
+    if(isPast) inner.style.background = '#f0f0ef';
 
     grid.appendChild(cell);
   }
@@ -4928,17 +4935,6 @@ document.getElementById('calGrid').addEventListener('mouseover', (e)=>{
   const tagCount = inner.querySelectorAll('.jobTag, .personTag').length;
   if(pxOverflow || tagCount > 2) cell.classList.add('overflowing');
 });
-function firstJobOf(cellData){
-  if(!cellData) return null;
-  const order = cellData.split ? ['day','night'] : ['all'];
-  for(const z of order){
-    const as = cellData.zones[z].assigns;
-    if(as && as.length){
-      return state.jobs.find(j=>j.id===as[0].jobId) || null;
-    }
-  }
-  return null;
-}
 
 /* Double-clicking a date box opens the project picker.
    The listener sits on the whole cell, not on each zone: in compact mode the
@@ -4990,7 +4986,7 @@ function buildZone(key, zoneName, label){
       group.dataset.key=key; group.dataset.zone=zoneName; group.dataset.job=j.id;
 
       const tag = document.createElement('div');
-      tag.className='jobTag'; tag.style.background=j.color;
+      tag.className='jobTag'; setJobColour(tag, j.color);
       tag.title = j.num ? ('No. '+j.num+' · click for notes, drag to extend') : 'Click for notes · drag across dates to extend';
       // any project with a WOP date gets a marker: green while valid, red once expired
       if(j.wop){
@@ -5097,6 +5093,14 @@ function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 /* Blend a project colour onto white and return a SOLID colour.
    It has to be opaque: an expanded date box sits on top of its neighbours,
    and a translucent background would let them show through. */
+/* sets --c (the colour), --ct (light tint), --cp / --cb (past tint and bar) */
+function setJobColour(el, color){
+  if(!/^#[0-9a-f]{6}$/i.test(color || '')){ el.style.removeProperty('--c'); return; }
+  el.style.setProperty('--c', color);
+  el.style.setProperty('--ct', hexTint(color, .24));
+  el.style.setProperty('--cp', hexTint(color, .13));
+  el.style.setProperty('--cb', hexTint(color, .45));
+}
 function hexTint(hex, a){
   const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
   const mix = (c)=> Math.round(c*a + 255*(1-a));
