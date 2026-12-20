@@ -10,14 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f3f4f2;
-    --panel:#22272b;
-    --panel2:#2b3137;
-    --ink:#1d2226;
-    --line:#d8dad6;
+    --bg:#f1f5f9;
+    --panel:#0f172a;
+    --panel2:#18223a;
+    --ink:#0f172a;
+    --line:#dde4ec;
     --accent:#e8632b;
     --cell:#ffffff;
-    --muted:#8a9097;
+    --muted:#64748b;
     --bad:#d23c2e;
     /* ===== design tokens =====
        type: 7 steps, greys: 4 steps, elevation: 4 steps, spacing: 4px base.
@@ -30,10 +30,10 @@
     --fs-xl:18px;   /* dialog titles, month label */
     --fs-2xl:22px;  /* app title */
 
-    --grey-1:#4a5158;  /* strong secondary text */
-    --grey-2:#6b7178;  /* labels */
-    --grey-3:#8a9097;  /* muted / placeholder */
-    --grey-4:#b9bdb7;  /* disabled, faint icons */
+    --grey-1:#334155;  /* strong secondary text */
+    --grey-2:#475569;  /* labels */
+    --grey-3:#64748b;  /* muted / placeholder */
+    --grey-4:#94a3b8;  /* disabled, faint icons */
 
     --sh-1:0 2px 8px rgba(0,0,0,.08);    /* resting cards */
     --sh-2:0 6px 18px rgba(0,0,0,.16);   /* hover lift */
@@ -71,7 +71,7 @@
     overflow-x:hidden;
     width:var(--sideW);flex-shrink:0;   /* 225px at the narrowest; drag #sideGrip for wider */
     background:var(--panel);
-    color:#e9ecee;
+    color:#e2e8f0;
     display:flex;flex-direction:column;
   }
   .section{
@@ -82,11 +82,11 @@
   #techSection{flex:1 1 0;background:var(--panel2);min-height:90px}
   .sidebarResizer{
     flex:0 0 auto;height:7px;cursor:row-resize;
-    background:#11151a;position:relative;
+    background:#0b1222;position:relative;
   }
   .sidebarResizer::after{
     content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:34px;height:3px;border-radius:5px;background:#4a525a;
+    width:34px;height:3px;border-radius:5px;background:#475569;
   }
   .sidebarResizer:hover::after{background:var(--accent)}
   body.resizingSidebar{cursor:row-resize;user-select:none}
@@ -112,14 +112,14 @@
     font-family:'Oswald',sans-serif;
     font-size:var(--fs-base);letter-spacing:.08em;
     text-transform:uppercase;
-    color:#cfd5da;font-weight:600;
+    color:#cbd5e1;font-weight:600;
   }
   /* YOUR PROJECTS, the count and Tools on one line; Tools at the right edge */
   #projectSection .panelHead h2{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
   #projectSection .panelHead h2 .toolsBtn{float:none;margin:-2px 0 0 auto}
   .countBadge{
     font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-sm);font-weight:700;
-    letter-spacing:0;color:#fff;background:#4b545c;
+    letter-spacing:0;color:#fff;background:#475569;
     border-radius:5px;padding:1px 7px;margin-left:4px;vertical-align:middle;
   }
   .panelTip{
@@ -141,7 +141,7 @@
   .addRow.addRowCol button{flex:0 0 auto;align-self:stretch;padding:0 16px}
   .addRow input,.addRow textarea{
     flex:1;min-width:0;
-    background:#171b1e;border:1px solid #3a4149;
+    background:#0b1222;border:1px solid #2a3650;
     color:#fff;border-radius:5px;
     padding:5px 8px;font-size:var(--fs-md);
     font-family:inherit;
@@ -150,7 +150,7 @@
 
   .jobSearch{
     display:block;margin:6px 12px 0;
-    background:#fff;border:1px solid #c8ccc6;color:var(--ink);
+    background:#fff;border:1px solid #cbd5e1;color:var(--ink);
     border-radius:5px;padding:5px 9px;font-size:var(--fs-md);font-family:inherit;
     width:calc(100% - 24px);flex-shrink:0;
     transition:border-color var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease);
@@ -161,13 +161,13 @@
     background:rgba(255,255,255,.12);
   }
   .jobSearch::placeholder{color:var(--grey-3)}
-  .jobSearch:hover{border-color:#a8ada6}
+  .jobSearch:hover{border-color:#94a3b8}
   .jobSearch:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;background:#fff}
-  .addRow .numInput{font-size:var(--fs-sm);padding:5px 9px;color:#cfd5da}
+  .addRow .numInput{font-size:var(--fs-sm);padding:5px 9px;color:#cbd5e1}
   .addRow input:focus,.addRow textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   /* quiet like Manage; Tools is the orange one */
   .addRow button{
-    background:rgba(255,255,255,.12);border:none;color:#cfd5da;
+    background:rgba(255,255,255,.12);border:none;color:#cbd5e1;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease);
     font-weight:700;font-size:var(--fs-md);
     border-radius:5px;padding:0 10px;cursor:pointer;
@@ -205,8 +205,8 @@
   }
   /* a project card: dark like the technician cards, the project's colour as a bar */
   .jobChip{
-    color:#eef1f3;position:relative;
-    background:#323a41;border-left:4px solid var(--c,#9aa4ad);
+    color:#f1f5f9;position:relative;
+    background:#263248;border-left:4px solid var(--c,#94a3b8);
     padding:6px 10px 6px 9px;
   }
   /* the delete × is lifted out of the flow so the number row gets the chip's
@@ -229,12 +229,12 @@
   }
   .jobChip .chipBody{display:flex;flex-direction:column;min-width:0;gap:2px}
   .jobChip .chipName{overflow:hidden;white-space:normal;word-break:break-word;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
-  .jobChip .chipNum{font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;color:#b4bcc3;white-space:nowrap;}
+  .jobChip .chipNum{font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;color:#94a3b8;white-space:nowrap;}
   /* a single letter, so the badge, the number and both shortcut buttons still
      fit on one row inside a sidebar chip */
   .jobChip .chipNew{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:700;
-    background:#e9ecee;color:#22272b;
+    background:#e2e8f0;color:#0f172a;
     border-radius:5px;padding:0 3px;line-height:1.4;flex-shrink:0;
     min-width:12px;text-align:center;
   }
@@ -244,7 +244,7 @@
   }
   .jobChip .linkBtn{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    color:#cfd5da;background:rgba(255,255,255,.12);
+    color:#cbd5e1;background:rgba(255,255,255,.12);
     border:none;border-radius:5px;padding:0 4px;cursor:pointer;
     flex-shrink:0;line-height:1.4;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-med) var(--ease-pop);
@@ -260,10 +260,10 @@
   }
   .jobChip .linkBtn.unset:hover{background:#ffdf85;color:#5c4300}
   .personChip{
-    background:#3a4149;color:#eef1f3;
-    border-left:3px solid #9aa4ad;
+    background:#2a3650;color:#f1f5f9;
+    border-left:3px solid #94a3b8;
   }
-  .personChip::before{content:"⠿";color:#7d8790;font-size:var(--fs-md)}
+  .personChip::before{content:"⠿";color:#64748b;font-size:var(--fs-md)}
   .chipDel{
     margin-left:auto;background:none;border:none;color:rgba(255,255,255,.55);
     cursor:pointer;font-size:var(--fs-base);padding:0 2px;line-height:1;
@@ -324,7 +324,7 @@
     padding:7px 9px;border-radius:5px;cursor:pointer;
     transition:background var(--t-fast) var(--ease),transform var(--t-fast) var(--ease-out);
   }
-  .techMailMenu .tmItem:hover{background:#f0f1ef;transform:translateX(2px)}
+  .techMailMenu .tmItem:hover{background:#eef2f6;transform:translateX(2px)}
   .techMailMenu .tmName{font-size:var(--fs-base);font-weight:600;color:var(--ink)}
   .techMailMenu .tmMail{font-size:var(--fs-sm);color:var(--grey-3)}
   .techMailMenu .tmMail.none{color:#c98a8a}
@@ -366,7 +366,7 @@
   /* the day's greeting, in the room between the buttons and the month */
   .greet{
     flex:1 1 0;min-width:0;margin-left:6px;padding:1px 0 1px 11px;
-    border-left:3px solid #c9cdc8;line-height:1.3;
+    border-left:3px solid #cbd5e1;line-height:1.3;
   }
   .greet[hidden]{display:none}
   .greetHi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -405,7 +405,7 @@
   }
   .weekHead div{
     font-family:'Oswald',sans-serif;font-size:var(--fs-md);letter-spacing:.12em;
-    text-align:center;color:#5a6168;font-weight:600;padding:4px 0;
+    text-align:center;color:#475569;font-weight:600;padding:4px 0;
   }
 
   #calGrid{
@@ -519,16 +519,16 @@
   .cell.overflowing:not(.expanded) .zoneTag{line-height:1;margin-bottom:0}
   .cell.overflowing:not(.expanded) .zoneTag span{padding:1px 5px}
   .cell.overflowing:not(.expanded) .initialsRow{padding:1px 2px 0}
-  .cell.other{border:1px solid #dde0db;border-radius:5px;opacity:.55}
+  .cell.other{border:1px solid #dde4ec;border-radius:5px;opacity:.55}
   .cell.today .cellInner{outline:2px solid var(--accent);outline-offset:-2px}
 
   /* past dates — muted so focus stays on upcoming schedule */
-  .cell.past .cellInner{background:#f0f0ef !important}
-  .cell.past .dayNum{color:#868d93 !important}
-  .cell.past .jobTag{background:var(--cp,#e4e6e4) !important;color:#5f666d !important;border-left-color:var(--cb,#c8cbca)}
-  .cell.past .personTag{background:#e4e6e4 !important;color:#6b7279 !important}
-  .cell.past .personTag::before{background:#bbb !important}
-  .cell.past .zoneTag span{background:#e0e2e0 !important;color:#aaa !important}
+  .cell.past .cellInner{background:#eef2f6 !important}
+  .cell.past .dayNum{color:#7b8aa0 !important}
+  .cell.past .jobTag{background:var(--cp,#e2e8f0) !important;color:#526075 !important;border-left-color:var(--cb,#cbd5e1)}
+  .cell.past .personTag{background:#e2e8f0 !important;color:#64748b !important}
+  .cell.past .personTag::before{background:#b6c2d1 !important}
+  .cell.past .zoneTag span{background:#e2e8f0 !important;color:#94a3b8 !important}
   .cell.past .splitBtn{opacity:0 !important}
   .cellTop{
     display:flex;align-items:center;gap:4px;
@@ -538,11 +538,11 @@
   .shiftBadge{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;
     letter-spacing:.04em;color:var(--grey-2);
-    background:#eceeec;border-radius:5px;padding:0 5px;
+    background:#edf1f6;border-radius:5px;padding:0 5px;
   }
-  .sun .dayNum,.sat .dayNum{color:#6b7279}
+  .sun .dayNum,.sat .dayNum{color:#64748b}
   /* weekend boxes: a soft warm grey, the date number in orange (a project drop recolours the box) */
-  .sun .cellInner,.sat .cellInner{background:#f7f5f2;border-color:#e4e0da}
+  .sun .cellInner,.sat .cellInner{background:#f8fafc;border-color:#e2e8f0}
   /* public holidays read as days off: a green tint, distinct from the weekend
      orange, and the name on the box so nobody has to look it up */
   .cell.holiday .cellInner{background:#eff7f0;border-color:#cbe3d0}
@@ -558,8 +558,8 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
   }
   .cell:hover .holBadge{max-width:calc(100% - 86px)}
-  .cell.past.holiday .cellInner{background:#eef2ef;border-color:#d4dad6}
-  .cell.past .holBadge{background:#e2e5e3;color:#9aa09c}
+  .cell.past.holiday .cellInner{background:#eef2f6;border-color:#d5dde7}
+  .cell.past .holBadge{background:#e2e8f0;color:#8391a5}
   .splitBtn{
     margin-left:auto;border:1px solid var(--line);background:#fff;
     font-size:var(--fs-xs);font-weight:600;color:var(--grey-2);
@@ -583,7 +583,7 @@
     position:relative;border-radius:5px;
     transition:background var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease);
   }
-  .zone+.zone{border-top:1px dashed #c8cbc6}
+  .zone+.zone{border-top:1px dashed #cbd5e1}
   .zoneTag{
     flex:0 0 100%;
     display:flex;align-items:center;gap:4px;
@@ -606,7 +606,7 @@
   .zoneDel:hover{background:var(--bad);color:#fff;transform:scale(1.2)}
   body.dragActive .zoneDel{opacity:0}
   .zoneTag span{
-    background:#dfe2dd;border-radius:5px;padding:2px 5px;display:inline-block;
+    background:#dde4ec;border-radius:5px;padding:2px 5px;display:inline-block;
   }
   .zone.paint{box-shadow:inset 0 0 0 2px var(--accent);background:rgba(232,99,43,.10)}
   .zone.dropBad{box-shadow:inset 0 0 0 2px var(--bad);background:rgba(210,60,46,.08)}
@@ -626,7 +626,7 @@
   /* a light tint of the project's colour, the colour itself as a bar, dark text */
   .jobTag{
     font-size:var(--fs-sm);font-weight:700;color:var(--ink);
-    background:var(--ct,#eceeec);border-left:4px solid var(--c,#9aa4ad);
+    background:var(--ct,#edf1f6);border-left:4px solid var(--c,#94a3b8);
     border-radius:5px;padding:2px 6px 2px 5px;
     display:flex;align-items:center;gap:4px;
     line-height:1.3;cursor:grab;touch-action:none;
@@ -637,7 +637,7 @@
   }
   /* highlight in place: a bright inner ring plus a lift in brightness */
   .jobTag:hover{
-    box-shadow:inset 0 0 0 1px var(--c,#9aa4ad);
+    box-shadow:inset 0 0 0 1px var(--c,#94a3b8);
     filter:brightness(.97);
   }
   .jobTag:active{cursor:grabbing;filter:brightness(.92);transition-duration:var(--t-fast)}
@@ -649,16 +649,16 @@
   .jobTag .x:hover,.personTag .x:hover{opacity:1;transform:scale(1.25)}
   .personTag{
     font-size:var(--fs-sm);font-weight:600;color:var(--grey-1);
-    background:#eceeec;border-radius:5px;padding:1.5px 6px 1.5px 10px;
+    background:#edf1f6;border-radius:5px;padding:1.5px 6px 1.5px 10px;
     display:flex;align-items:center;
     line-height:1.3;
     position:relative;
     transition:background var(--t-fast) var(--ease),transform var(--t-med) var(--ease-out);
   }
-  .personTag:hover{background:#e2e5e1;transform:translateX(1px)}
+  .personTag:hover{background:#e2e8f0;transform:translateX(1px)}
   .personTag::before{
     content:"";position:absolute;left:3px;top:3px;bottom:3px;width:3px;
-    border-radius:5px;background:var(--pcolor,#8d97a0);
+    border-radius:5px;background:var(--pcolor,#8391a5);
   }
 
   #toast{
@@ -685,7 +685,7 @@
   /* ===== project note popup ===== */
   #projNotePop{
     position:fixed;z-index:1200;display:none;
-    width:230px;background:#fff;border:1px solid #c8ccc6;border-radius:5px;
+    width:230px;background:#fff;border:1px solid #cbd5e1;border-radius:5px;
     box-shadow:var(--sh-3);
     padding:10px 11px 11px;
     opacity:0;transform:translateY(-8px) scale(.9);transform-origin:top left;
@@ -748,7 +748,7 @@
   #projNotePop .pnNum .linkBtn,
   #projNotePop .pnNum .folderBtn{
     font-family:'Oswald',sans-serif;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
-    color:var(--grey-1);background:#eceef0;
+    color:var(--grey-1);background:#edf1f6;
     border:none;border-radius:5px;padding:0 5px;cursor:pointer;
     flex-shrink:0;line-height:1.4;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-med) var(--ease-pop);
@@ -793,13 +793,13 @@
   #projNotePop .pnTechEmpty{font-size:var(--fs-sm);color:var(--grey-3)}
   .pnTechChip{
     display:inline-flex;align-items:center;gap:4px;
-    background:#eceeec;border:1px solid transparent;color:var(--grey-1);
+    background:#edf1f6;border:1px solid transparent;color:var(--grey-1);
     border-radius:5px;padding:3px 8px;
     font-family:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),
                transform var(--t-med) var(--ease-pop);
   }
-  .pnTechChip:hover{background:#dfe2dd;transform:scale(1.05)}
+  .pnTechChip:hover{background:#dde4ec;transform:scale(1.05)}
   .pnTechChip .pnTechTick{display:none;font-size:var(--fs-xs);font-weight:800}
   .pnTechChip.on{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
   .pnTechChip.on .pnTechTick{display:inline}
@@ -872,7 +872,7 @@
   .noteCard{
     background:#fff;border:1px solid var(--line);border-radius:5px;
     padding:10px 12px;
-    border-left:4px solid var(--cardColor,#ccc);
+    border-left:4px solid var(--cardColor,#cbd5e1);
     display:flex;flex-direction:column;gap:4px;
     min-width:0;overflow:hidden;
     transition:transform var(--t-med) var(--ease-pop),
@@ -882,7 +882,7 @@
   .noteCard:hover{
     transform:translateY(-5px) scale(1.03);
     box-shadow:var(--sh-2);
-    border-color:#c3c7c1;
+    border-color:#c5cfdc;
   }
   .noteCard{position:relative}
   .noteCard .ncClear{
@@ -910,7 +910,7 @@
   .permitWrap.collapsed #permitBody{display:none}
   .permitCount{
     font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;
-    background:#e6e8e4;color:var(--grey-2);
+    background:#e5eaf1;color:var(--grey-2);
     border-radius:10px;padding:1px 8px;margin-left:6px;
   }
   #permitBody{
@@ -921,7 +921,7 @@
   .permitCard{
     display:flex;align-items:flex-start;gap:8px;
     background:#fff;border:1px solid var(--line);
-    border-left:4px solid var(--pColor,#ccc);
+    border-left:4px solid var(--pColor,#cbd5e1);
     border-radius:5px;padding:8px 10px;
     position:relative;
     transition:transform var(--t-med) var(--ease-pop),box-shadow var(--t-med) var(--ease-out);
@@ -981,7 +981,7 @@
   #summaryTable .colResizer.dragging{background:var(--accent);}
   body.colResizing{cursor:col-resize;user-select:none;}
   #summaryTable th{
-    background:var(--ink);color:#eef1f3;
+    background:var(--ink);color:#f1f5f9;
     font-family:'Oswald',sans-serif;font-weight:500;
     letter-spacing:.06em;font-size:var(--fs-sm);text-transform:uppercase;
     text-align:left;padding:7px 10px;
@@ -1009,13 +1009,13 @@
   }
   #summaryTable .commentInput:hover{background:rgba(0,0,0,.04)}
   #summaryTable .commentInput:focus{background:#fff;outline:1.5px solid var(--accent);}
-  #summaryTable tr.weekendRow td{background:#f7f5f2}
+  #summaryTable tr.weekendRow td{background:#f8fafc}
   #summaryTable tr.holidayRow td{background:#eff7f0}
   .sumHol{
     display:block;font-family:'Oswald',sans-serif;font-size:var(--fs-xs);
     font-weight:600;letter-spacing:.02em;color:#1f6336;margin-top:1px;
   }
-  #summaryTable tr.sep td{border-top:2px solid #b9bcb7}
+  #summaryTable tr.sep td{border-top:2px solid #94a3b8}
   .sumDate{font-weight:700}
   .sumShift{font-family:'Oswald',sans-serif;font-size:var(--fs-xs);letter-spacing:.06em;color:var(--grey-2);text-transform:uppercase}
   /* night shift rows — dark red text */
@@ -1027,19 +1027,19 @@
   .sumProj+.sumProj{margin-top:3px}
   .sumProjCell>div+div{margin-top:3px}
   .sumTechCell>div+div{margin-top:3px}
-  .sumDash{color:#b3b8bd}
+  .sumDash{color:#a3b1c2}
 
   ::-webkit-scrollbar{width:9px;height:9px}
   ::-webkit-scrollbar-thumb{background:var(--grey-3);border-radius:5px}
-  #sidebar ::-webkit-scrollbar-thumb, #toolsCol ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#4a525a}
+  #sidebar ::-webkit-scrollbar-thumb, #toolsCol ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#475569}
 
   /* ===== Other Project Tools: a panel that floats beside Projects, over the
      calendar (which keeps its size). Only as tall as its buttons. ===== */
   #toolsCol{
     position:fixed;z-index:900;top:8px;left:calc(var(--sideW) + 8px);width:220px;
     max-height:calc(100vh - 16px);overflow-y:auto;
-    background:var(--panel);color:#e9ecee;
-    border:1px solid #11151a;border-radius:8px;box-shadow:var(--sh-3);
+    background:var(--panel);color:#e2e8f0;
+    border:1px solid #0b1222;border-radius:8px;box-shadow:var(--sh-3);
     display:none;opacity:0;transform:translateX(-8px);
     transition:opacity var(--t-med) var(--ease-out),transform var(--t-med) var(--ease-out);
   }
@@ -1050,7 +1050,7 @@
   body:not(.rightOpen) #rightbar{display:none}
   #rightRail{
     width:26px;flex-shrink:0;
-    background:var(--panel);color:#cfd5da;
+    background:var(--panel);color:#cbd5e1;
     border:none;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);
     display:flex;flex-direction:column;align-items:center;gap:8px;
     padding:12px 0;cursor:pointer;font-family:inherit;
@@ -1075,7 +1075,7 @@
   body.wopMode #rightRail{display:none}
   #rightbar{
     width:230px;flex-shrink:0;
-    background:var(--panel);color:#e9ecee;
+    background:var(--panel);color:#e2e8f0;
     display:flex;flex-direction:column;
   }
   .rbox{
@@ -1088,14 +1088,14 @@
   #noteArea{
     flex:1;margin:0 8px 12px;resize:none;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:5px;
-    padding:9px 10px;font-family:inherit;font-size:var(--fs-base);line-height:1.5;color:#e9ecee;
+    padding:9px 10px;font-family:inherit;font-size:var(--fs-base);line-height:1.5;color:#e2e8f0;
     min-height:80px;
   }
   #noteArea::placeholder{color:var(--grey-3)}
   #noteArea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
   .rboxHead{
     font-family:'Oswald',sans-serif;font-size:var(--fs-sm);font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;color:#cfd5da;
+    letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;
     padding:11px 14px 8px;flex-shrink:0;
   }
   .dropList{
@@ -1110,8 +1110,8 @@
   }
   .backChip{
     display:flex;align-items:center;gap:8px;
-    padding:7px 9px;border-radius:5px;color:#eef1f3;
-    background:#323a41;border-left:4px solid var(--c,#9aa4ad);
+    padding:7px 9px;border-radius:5px;color:#f1f5f9;
+    background:#263248;border-left:4px solid var(--c,#94a3b8);
     font-size:var(--fs-md);font-weight:600;cursor:grab;user-select:none;touch-action:none;
     flex-shrink:0;
   }
@@ -1120,15 +1120,15 @@
   .backChip .x:hover{color:#fff}
   /* action buttons at the top of the right bar */
   /* dark like the Projects column beside it */
-  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:12px;background:var(--panel);color:#e9ecee}
+  .rActions{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:12px;background:var(--panel);color:#e2e8f0}
   .rActions .rBtn{width:100%;justify-content:flex-start;gap:9px;padding:7px 12px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e9ecee}
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e2e8f0}
   .rActions .rBtn:hover{background:#fff;border-color:#fff;color:var(--ink);transform:translateY(-1px)}
   .rActions a.rBtn{text-decoration:none}
   .rOut{margin-left:auto;font-size:var(--fs-sm);opacity:.55}
   .rHead h2{
     font-family:'Oswald',sans-serif;font-size:var(--fs-base);letter-spacing:.14em;
-    text-transform:uppercase;color:#cfd5da;font-weight:600;
+    text-transform:uppercase;color:#cbd5e1;font-weight:600;
   }
   .rTip{font-size:var(--fs-xs);line-height:1.35;color:var(--grey-3);margin-top:4px}
   .rHead{margin-bottom:3px}
@@ -1180,7 +1180,7 @@
     box-shadow:0 0 0 1px rgba(16,24,32,.06);
   }
   .mDay .dw{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-3)}
-  .mDay.wknd .dw{color:#6b7279}
+  .mDay.wknd .dw{color:#64748b}
   .mDay .dn{font-size:17px;font-weight:600;line-height:1.1}
   .mDay.hol .dn{color:#1f6336}
   .mDay .dot{width:5px;height:5px;border-radius:50%;background:transparent}
@@ -1208,21 +1208,21 @@
   .mBody{flex:1;min-width:0}
   .mName{font-size:15px;font-weight:600;line-height:1.3;word-break:break-word}
   .mMeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-  .mTag{font-size:11px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef0ef;color:var(--grey-1)}
+  .mTag{font-size:11px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef2f6;color:var(--grey-1)}
   .mTag.mShiftDay{background:#fdebe2;color:#a8441a}
-  .mTag.mShiftNight{background:#2b3137;color:#fff}
+  .mTag.mShiftNight{background:#18223a;color:#fff}
   .mNote{font-size:13px;line-height:1.4;color:var(--grey-1);margin-top:6px;white-space:pre-wrap;word-break:break-word}
   .mPeople{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-  .mPerson{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef0ef;color:var(--ink)}
+  .mPerson{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef2f6;color:var(--ink)}
   .mNoCrew{font-size:12px;color:var(--grey-3);margin-top:8px}
   .mEmpty{
     display:flex;align-items:center;justify-content:space-between;width:100%;
     font-family:inherit;font-size:13px;color:var(--grey-3);text-align:left;
-    background:transparent;border:1.5px dashed #d3d6d1;border-radius:16px;padding:11px 13px;
+    background:transparent;border:1.5px dashed #d5dde7;border-radius:16px;padding:11px 13px;
     cursor:pointer;-webkit-tap-highlight-color:transparent;
   }
   .mEmpty .mAdd{font-weight:600;color:var(--accent)}
-  .mEmpty:active{background:#eceeeb}
+  .mEmpty:active{background:#edf1f6}
   .mFoot{margin-top:32px;text-align:center;font-size:13px;line-height:1.8;color:var(--grey-3)}
   .mFoot a{color:var(--grey-1);text-decoration:underline}
   /* + : book a project */
@@ -1254,11 +1254,11 @@
   }
   #mSheet.in .mPanel{transform:none}
   .mPanel.tall{height:92vh;height:92dvh}   /* the book sheet: no jumping while the search narrows the list */
-  .mGrab{width:40px;height:5px;border-radius:3px;background:#c9ccc8;margin:8px auto 0;flex-shrink:0}
+  .mGrab{width:40px;height:5px;border-radius:3px;background:#cbd5e1;margin:8px auto 0;flex-shrink:0}
   .mPanelHead{display:flex;align-items:center;gap:8px;padding:6px 16px 4px;flex-shrink:0}
   .mPanelTitle{flex:1;min-width:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
   .mX{
-    width:34px;height:34px;border:none;border-radius:50%;background:#e4e6e3;color:var(--grey-1);
+    width:34px;height:34px;border:none;border-radius:50%;background:#e2e8f0;color:var(--grey-1);
     font-size:15px;line-height:1;cursor:pointer;flex-shrink:0;
   }
   .mPanelBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px;-webkit-overflow-scrolling:touch}
@@ -1275,7 +1275,7 @@
   .mLabel .mOpt{font-weight:500;letter-spacing:0;text-transform:none}
   .mWk{margin-left:auto;display:flex;align-items:center;gap:2px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--grey-1)}
   .mWk button{width:30px;height:28px;border:none;border-radius:8px;background:none;font-size:18px;color:var(--grey-1);cursor:pointer}
-  .mWk button:active{background:#e4e6e3}
+  .mWk button:active{background:#e2e8f0}
   .mDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
   .mDays .mDay.past{opacity:.55}
   .mDays .mDay.today{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -1294,16 +1294,16 @@
   }
   .mProj{
     display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;
-    border:none;border-top:1px solid #eef0ef;background:none;text-align:left;
+    border:none;border-top:1px solid #eef2f6;background:none;text-align:left;
     font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
   }
   .mProj:first-child{border-top:none}
-  .mProj:active{background:#f5f6f4}
+  .mProj:active{background:#f4f7fa}
   .mProj .pdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
   .mProj .pnm{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3;word-break:break-word}
   .mProj .pno{display:block;font-size:12px;font-weight:500;color:var(--grey-3);margin-top:1px}
   .mProj .pck{
-    width:22px;height:22px;border-radius:50%;border:1.5px solid #c9ccc8;flex-shrink:0;
+    width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;
   }
   .mProj.sel{background:#fff6f1}
@@ -1311,7 +1311,7 @@
   .mProj.add .pnm{color:var(--accent)}
   .mProj.add .pck{border-style:dashed;border-color:var(--accent);color:var(--accent)}
   .mNone{padding:14px 12px;font-size:13px;color:var(--grey-3)}
-  .mSeg{display:flex;background:#e4e6e3;border-radius:12px;padding:3px}
+  .mSeg{display:flex;background:#e2e8f0;border-radius:12px;padding:3px}
   .mSeg button{
     flex:1;height:38px;border:none;border-radius:9px;background:none;cursor:pointer;
     font:600 14px 'IBM Plex Sans',sans-serif;color:var(--grey-1);
@@ -1337,7 +1337,7 @@
     flex:1;height:50px;border:none;border-radius:14px;background:var(--accent);color:#fff;cursor:pointer;
     font:700 16px 'IBM Plex Sans',sans-serif;
   }
-  .mGo:disabled{background:#d9dbd8;color:#8b9196;cursor:default}
+  .mGo:disabled{background:#dbe2ea;color:#7b8aa0;cursor:default}
   .mGhost{
     height:50px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;
     font:600 15px 'IBM Plex Sans',sans-serif;color:var(--ink);
@@ -1367,7 +1367,7 @@
     float:right;
     font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:700;
     letter-spacing:.04em;
-    background:rgba(255,255,255,.12);color:#cfd5da;
+    background:rgba(255,255,255,.12);color:#cbd5e1;
     border:none;border-radius:5px;padding:3px 9px;cursor:pointer;
     transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),
                transform var(--t-med) var(--ease-pop);
@@ -1422,7 +1422,7 @@
   .manageTable{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
   .manageTable th{
     position:sticky;top:0;z-index:2;
-    background:var(--ink);color:#eef1f3;
+    background:var(--ink);color:#f1f5f9;
     font-family:'Oswald',sans-serif;font-weight:500;
     letter-spacing:.06em;font-size:var(--fs-sm);text-transform:uppercase;
     text-align:left;padding:8px 10px;
@@ -1470,7 +1470,7 @@
   .manageTable .mFrom{width:92px;text-align:center}
   .tagSssp,.tagOwn{font-size:var(--fs-xs);font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
   .tagSssp{background:#e3f0e6;color:#2f6b3a}
-  .tagOwn{background:#eef0f2;color:#5b636b}
+  .tagOwn{background:#eef2f6;color:#475569}
   .manageTable .mLinked{display:block;padding:6px 9px;font-weight:600}
   .manageTable select{width:100%;border:none;background:transparent;font-family:inherit;font-size:var(--fs-md);padding:6px 6px;color:var(--ink)}
   .manageTable select:focus{outline:2px solid var(--accent);outline-offset:-2px;background:#fff}
@@ -1554,7 +1554,7 @@
   #pickerPop{
     position:fixed;z-index:1300;display:none;
     width:min(430px,92vw);max-height:70vh;
-    background:#fff;border:1px solid #c8ccc6;border-radius:5px;
+    background:#fff;border:1px solid #cbd5e1;border-radius:5px;
     box-shadow:var(--sh-4);
     padding:12px;
     flex-direction:column;gap:8px;
@@ -1606,7 +1606,7 @@
                color var(--t-fast) var(--ease),
                transform var(--t-med) var(--ease-pop);
   }
-  .pkCard:hover{background:#f0f1ef;color:var(--ink);transform:translateX(3px)}
+  .pkCard:hover{background:#eef2f6;color:var(--ink);transform:translateX(3px)}
   .pkCard .pkBody{display:flex;align-items:baseline;min-width:0;gap:8px;flex:1}
   .pkCard .pkNum{
     font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;
@@ -1635,7 +1635,7 @@
   #pkTechPop{
     position:fixed;z-index:1301;display:none;
     width:200px;max-height:60vh;
-    background:#fff;border:1px solid #c8ccc6;border-radius:5px;
+    background:#fff;border:1px solid #cbd5e1;border-radius:5px;
     box-shadow:var(--sh-3);
     padding:12px;
     flex-direction:column;gap:8px;
@@ -1670,7 +1670,7 @@
     cursor:pointer;min-width:0;
     transition:background var(--t-fast) var(--ease),transform var(--t-med) var(--ease-pop);
   }
-  .pkTechRow:hover{background:#f0f1ef;transform:translateX(3px)}
+  .pkTechRow:hover{background:#eef2f6;transform:translateX(3px)}
   .pkTechRow .pkTechName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
   .pkTechRow .pkTechTick{
     flex-shrink:0;width:17px;height:17px;border-radius:50%;
@@ -3649,7 +3649,7 @@ function renderPeople(){
     del.className='chipDel'; del.textContent='×'; del.title='Delete technician';
     del.onclick = (e)=>{ e.stopPropagation(); if(confirm('Delete "'+p.name+'"? They will also be removed from the calendar.')) removePerson(p.id); };
     el.appendChild(del);
-    attachDrag(el, {t:'person', id:p.id, label:p.name, color:'#3a4149'});
+    attachDrag(el, {t:'person', id:p.id, label:p.name, color:'#2a3650'});
     box.appendChild(el);
   });
 }
@@ -4733,7 +4733,7 @@ function renderCal(){
     inner.appendChild(zonesBox);
     attachPickerDblClick(cell, key);
 
-    if(isPast) inner.style.background = '#f0f0ef';
+    if(isPast) inner.style.background = '#eef2f6';
 
     grid.appendChild(cell);
   }
@@ -6013,7 +6013,7 @@ function mCard(key, b){
   if(b.zone === 'night') tags.push('<span class="mTag mShiftNight">Night</span>');
   const firstName = (n)=> String(n || '').trim().split(/\s+/)[0] || '?';
   return '<div class="mCard" role="button" tabindex="0" data-key="'+key+'" data-zone="'+b.zone+'" data-job="'+mEsc(b.j.id)+'"'+
-    ' aria-label="Change '+mEsc(b.j.name)+'"><span class="mBar" style="background:'+mEsc(b.j.color || '#9aa4ad')+'"></span><div class="mBody">'+
+    ' aria-label="Change '+mEsc(b.j.name)+'"><span class="mBar" style="background:'+mEsc(b.j.color || '#94a3b8')+'"></span><div class="mBody">'+
     '<div class="mName">'+mEsc(b.j.name)+'</div>'+
     (tags.length ? '<div class="mMeta">'+tags.join('')+'</div>' : '')+
     (note ? '<div class="mNote">'+mEsc(note)+'</div>' : '')+
@@ -6215,7 +6215,7 @@ function mProjDraw(){
   const q = st.q.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
   const row = (j, sel)=> '<button type="button" class="mProj'+(sel ? ' sel' : '')+'" data-act="proj" data-id="'+mEsc(j.id)+'">'+
-    '<span class="pdot" style="background:'+mEsc(j.color || '#9aa4ad')+'"></span>'+
+    '<span class="pdot" style="background:'+mEsc(j.color || '#94a3b8')+'"></span>'+
     '<span class="pnm">'+mEsc(j.name)+(j.num ? '<span class="pno">'+mEsc(j.num)+'</span>' : '')+'</span>'+
     '<span class="pck">'+(sel ? '✓' : '')+'</span></button>';
   let html = '';
@@ -6311,7 +6311,7 @@ function mOpenEdit(key, zone, jobId){
   const note = (state.comments && state.comments[key+'|'+zone+'|'+jobId]) || '';
   mSt = {mode:'edit', key, zone, jobId, people:new Set(a.people), note, date:key, shift:zone};
   mOpenSheet(mDayLabel(key)+(zone === 'all' ? '' : ' · '+M_SHIFT[zone]),
-    '<div class="mCard mEditHead"><span class="mBar" style="background:'+mEsc(j.color || '#9aa4ad')+'"></span><div class="mBody">'+
+    '<div class="mCard mEditHead"><span class="mBar" style="background:'+mEsc(j.color || '#94a3b8')+'"></span><div class="mBody">'+
       '<div class="mName">'+mEsc(j.name)+'</div>'+mEditTags(j, key)+'</div></div>'+
     '<div class="mField"><div class="mLabel">Technicians</div><div class="mChips" id="mShPeople">'+mPeopleHtml(mSt.people)+'</div></div>'+
     '<div class="mField"><div class="mLabel">Note <span class="mOpt">· for this day</span></div>'+
