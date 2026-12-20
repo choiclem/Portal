@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Scheduler</title>
 <script>window.cloudReady = new Promise(function(r){ window.resolveCloud = r; });</script>
+<script>(function(){ var t = localStorage.getItem('portal-theme'); if(!/^(slate|graphite|forest|blueprint)$/.test(t||'')) t = 'graphite';
+  document.documentElement.setAttribute('data-theme', t); if(t !== 'slate') document.documentElement.classList.add('themed'); })();</script>
 <script type="module" src="cloud.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +52,10 @@
     --t-fast:.22s;
     --t-med:.36s;
     --t-slow:.5s;
+      /* sidebar and dark surfaces: the themes below set these */
+    --panel3:#202c4a; --tech:#1a2540; --resizer:#070d1a; --deep:#0b1222;
+    --card:#263248; --chip:#2a3650; --avatar:#1e3a5f; --avatar-hi:#2b5183;
+    --thumb:#475569; --side-muted:#94a3b8; --today:var(--accent);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   /* allows width/height to transition to max-content / auto (Chrome).
@@ -82,11 +88,11 @@
   #techSection{flex:1 1 0;background:var(--panel2);min-height:90px}
   .sidebarResizer{
     flex:0 0 auto;height:7px;cursor:row-resize;
-    background:#0b1222;position:relative;
+    background:var(--deep);position:relative;
   }
   .sidebarResizer::after{
     content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:34px;height:3px;border-radius:5px;background:#475569;
+    width:34px;height:3px;border-radius:5px;background:var(--thumb);
   }
   .sidebarResizer:hover::after{background:var(--accent)}
   body.resizingSidebar{cursor:row-resize;user-select:none}
@@ -140,7 +146,7 @@
   .addRow.addRowCol button{flex:0 0 auto;align-self:stretch;padding:0 16px}
   .addRow input,.addRow textarea{
     flex:1;min-width:0;
-    background:#0b1222;border:1px solid #2a3650;
+    background:var(--deep);border:1px solid var(--chip);
     color:#fff;border-radius:5px;
     padding:5px 8px;font-size:var(--fs-md);
     font-family:inherit;
@@ -205,7 +211,7 @@
   /* a project card: dark like the technician cards, the project's colour as a bar */
   .jobChip{
     color:#f1f5f9;position:relative;
-    background:#263248;border-left:4px solid var(--c,#94a3b8);
+    background:var(--card);border-left:4px solid var(--c,#94a3b8);
     padding:6px 10px 6px 9px;
   }
   /* the delete × is lifted out of the flow so the number row gets the chip's
@@ -259,7 +265,7 @@
   }
   .jobChip .linkBtn.unset:hover{background:#ffdf85;color:#5c4300}
   .personChip{
-    background:#2a3650;color:#f1f5f9;
+    background:var(--chip);color:#f1f5f9;
     border-left:3px solid #94a3b8;
   }
   /* ===== calm lists: a colour dot and the name, actions only on hover ===== */
@@ -281,7 +287,7 @@
   /* the PRO number is the link: quiet until the row is hovered */
   #jobList .proLink{
     font:500 var(--fs-sm)/1.3 'IBM Plex Sans',sans-serif;letter-spacing:.02em;
-    color:#94a3b8;background:none;border:none;padding:0;cursor:pointer;
+    color:var(--side-muted);background:none;border:none;padding:0;cursor:pointer;
     border-radius:3px;transition:color var(--t-fast) var(--ease);
   }
   #jobList .jobChip:hover .proLink{color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
@@ -312,9 +318,9 @@
   .jobAddRow:hover, .jobAddRow:focus-visible{background:rgba(232,99,43,.22);color:#fed7aa;outline:none}
   #projectSection .panelTip, #projectSection .panelHead .addRow, .searchDivider, #techSection .sub{display:none}
   /* technicians: its own lighter panel under a clear divider */
-  #techSection{background:#1a2540;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
-  #techSection .panelHead{background:#202c4a;border-bottom:1px solid rgba(255,255,255,.10)}
-  .sidebarResizer{height:9px;background:#070d1a;border-top:1px solid rgba(255,255,255,.06)}
+  #techSection{background:var(--tech);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  #techSection .panelHead{background:var(--panel3);border-bottom:1px solid rgba(255,255,255,.10)}
+  .sidebarResizer{height:9px;background:var(--resizer);border-top:1px solid rgba(255,255,255,.06)}
   .personChip::before{content:"⠿";color:#64748b;font-size:var(--fs-md)}
   .chipDel{
     margin-left:auto;background:none;border:none;color:rgba(255,255,255,.55);
@@ -560,13 +566,13 @@
   }
   .initCircle{
     width:19px;height:19px;border-radius:50%;
-    background:#1e3a5f;color:#fff;
+    background:var(--avatar);color:#fff;
     font-size:var(--fs-xs);font-weight:700;letter-spacing:0;
     display:inline-flex;align-items:center;justify-content:center;
     flex-shrink:0;
     transition:transform var(--t-med) var(--ease-pop),background var(--t-fast) var(--ease);
   }
-  .initCircle:hover{transform:scale(1.28);background:#2b5183}
+  .initCircle:hover{transform:scale(1.28);background:var(--avatar-hi)}
   .cell.overflowing:not(.expanded) .personTag{display:none}
   .cell.overflowing:not(.expanded) .initialsRow{display:flex}
   .cell.overflowing:not(.expanded) .jobTag .x{display:none}
@@ -861,9 +867,9 @@
   }
   .pnTechChip:hover{background:#dde4ec;transform:scale(1.05)}
   .pnTechChip .pnTechTick{display:none;font-size:var(--fs-xs);font-weight:800}
-  .pnTechChip.on{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
+  .pnTechChip.on{background:var(--avatar);color:#fff;border-color:var(--avatar)}
   .pnTechChip.on .pnTechTick{display:inline}
-  .pnTechChip.on:hover{background:#2b5183}
+  .pnTechChip.on:hover{background:var(--avatar-hi)}
 
   #projNotePop .pnWop{
     display:flex;align-items:center;gap:8px;margin-top:8px;
@@ -1088,7 +1094,7 @@
 
   ::-webkit-scrollbar{width:9px;height:9px}
   ::-webkit-scrollbar-thumb{background:var(--grey-3);border-radius:5px}
-  #sidebar ::-webkit-scrollbar-thumb, #toolsCol ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:#475569}
+  #sidebar ::-webkit-scrollbar-thumb, #toolsCol ::-webkit-scrollbar-thumb, #rightbar ::-webkit-scrollbar-thumb{background:var(--thumb)}
 
   /* ===== Other Project Tools: a panel that floats beside Projects, over the
      calendar (which keeps its size). Only as tall as its buttons. ===== */
@@ -1096,7 +1102,7 @@
     position:fixed;z-index:900;top:8px;left:calc(var(--sideW) + 8px);width:220px;
     max-height:calc(100vh - 16px);overflow-y:auto;
     background:var(--panel);color:#e2e8f0;
-    border:1px solid #0b1222;border-radius:8px;box-shadow:var(--sh-3);
+    border:1px solid var(--deep);border-radius:8px;box-shadow:var(--sh-3);
     display:none;opacity:0;transform:translateX(-8px);
     transition:opacity var(--t-med) var(--ease-out),transform var(--t-med) var(--ease-out);
   }
@@ -1166,7 +1172,7 @@
   .backChip{
     display:flex;align-items:center;gap:8px;
     padding:7px 9px;border-radius:5px;color:#f1f5f9;
-    background:#263248;border-left:4px solid var(--c,#94a3b8);
+    background:var(--card);border-left:4px solid var(--c,#94a3b8);
     font-size:var(--fs-md);font-weight:600;cursor:grab;user-select:none;touch-action:none;
     flex-shrink:0;
   }
@@ -1264,7 +1270,7 @@
   .mMeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
   .mTag{font-size:12px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:#eef2f6;color:var(--grey-1)}
   .mTag.mShiftDay{background:#fdebe2;color:#a8441a}
-  .mTag.mShiftNight{background:#18223a;color:#fff}
+  .mTag.mShiftNight{background:var(--panel2);color:#fff}
   .mNote{font-size:13px;line-height:1.4;color:var(--grey-1);margin-top:6px;white-space:pre-wrap;word-break:break-word}
   .mPeople{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
   .mPerson{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef2f6;color:var(--ink)}
@@ -1736,7 +1742,7 @@
   .pkTechRow .pkTechName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
   .pkTechRow .pkTechTick{
     flex-shrink:0;width:17px;height:17px;border-radius:50%;
-    background:#1e3a5f;color:#fff;
+    background:var(--avatar);color:#fff;
     font-size:var(--fs-xs);font-weight:700;line-height:1;
     display:none;align-items:center;justify-content:center;
   }
@@ -1756,6 +1762,67 @@
 
   /* PDF/print export: freeze all motion so nothing renders mid-transition */
   .exporting *{transition:none !important;animation:none !important}
+
+  /* ===== colour themes =====
+     "slate" is the look before themes and keeps the rules above as they are.
+     The others set the colour variables, plus a few calmer rules (html.themed):
+     past days white with faded text, a thin line under the header. */
+  html[data-theme="graphite"]{--bg:#f6f6f3;--cell:#ffffff;--line:#e6e4de;--ink:#22211f;--grey-1:#3a3834;--grey-2:#55524b;--grey-3:#6b6860;--muted:#6b6860;
+    --panel:#262523;--panel2:#2f2d2a;--panel3:#38352f;--tech:#2f2d2a;--resizer:#1b1a18;--deep:#1b1a18;
+    --card:#34322e;--chip:#3a3834;--avatar:#3d3a35;--avatar-hi:#55524b;--thumb:#5a564f;
+    --side-ink:#ece9e3;--side-muted:#a8a399;--accent:#0f766e;--today:#0f766e;
+    --wk:#fafaf8;--hol:#eef5ef;--hol-line:#d3e5d7;--hol-ink:#2f6b40;--person:#f0eee9}
+  html[data-theme="forest"]{--bg:#f1f4f2;--cell:#ffffff;--line:#dce4df;--ink:#1b2420;--grey-1:#2f3b36;--grey-2:#4a5852;--grey-3:#5d6b65;--muted:#5d6b65;
+    --panel:#173630;--panel2:#1d4038;--panel3:#244a41;--tech:#1d4038;--resizer:#0f2621;--deep:#0f2621;
+    --card:#22473f;--chip:#285047;--avatar:#1f5c50;--avatar-hi:#2b7a6a;--thumb:#3f6b60;
+    --side-ink:#e6efeb;--side-muted:#9db5ad;--accent:#1f5c50;--today:#b45309;
+    --wk:#f8faf9;--hol:#fbf3e4;--hol-line:#efdcb6;--hol-ink:#8a5207;--person:#ebf0ed}
+  html[data-theme="blueprint"]{--bg:#f3f6fb;--cell:#ffffff;--line:#d9e2f0;--ink:#14213d;--grey-1:#26365a;--grey-2:#3f5175;--grey-3:#56688a;--muted:#56688a;
+    --panel:#142850;--panel2:#1a3160;--panel3:#213a6e;--tech:#1a3160;--resizer:#0c1b3a;--deep:#0c1b3a;
+    --card:#1f3868;--chip:#254177;--avatar:#2350b0;--avatar-hi:#2f63cf;--thumb:#3d5a92;
+    --side-ink:#e5ecf7;--side-muted:#9fb0cf;--accent:#2350b0;--today:#c8102e;
+    --wk:#f8fafd;--hol:#eef6f0;--hol-line:#cfe5d6;--hol-ink:#2c6b40;--person:#e9eef7}
+  html.themed .topbar{background:var(--cell);border-bottom:1px solid var(--line)}
+  html.themed .weekHead div{color:var(--grey-2)}
+  html.themed #sidebar, html.themed #toolsCol{color:var(--side-ink)}
+  html.themed #jobList .chipName, html.themed #personList .personChip{color:var(--side-ink)}
+  html.themed #rightRail{color:var(--side-muted)}
+  html.themed .cell.past .cellInner{background:var(--cell) !important}
+  html.themed .cell.past .cellInner > *{opacity:.5}
+  html.themed .cell.past .jobTag{background:var(--cp) !important;color:var(--grey-2) !important}
+  html.themed .cell.past .personTag{background:var(--person) !important;color:var(--muted) !important}
+  html.themed .cell.past .dayNum{color:var(--muted) !important}
+  html.themed .sun .cellInner, html.themed .sat .cellInner{background:var(--wk);border-color:var(--line)}
+  html.themed .sun .dayNum, html.themed .sat .dayNum{color:var(--muted)}
+  html.themed .cell.holiday .cellInner{background:var(--hol);border-color:var(--hol-line)}
+  html.themed .cell.holiday .dayNum{color:var(--hol-ink)}
+  html.themed .cell.today .cellInner{outline-color:var(--today)}
+  html.themed .cell.today .dayNum{color:var(--today)}
+  html.themed .personTag{background:var(--person);color:var(--grey-1)}
+  html.themed .cell.other{border-color:var(--line)}
+
+  /* Manage → Theme */
+  .themeBox{width:min(820px,94vw)}
+  .themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:20px;overflow-y:auto}
+  .themeCard{
+    display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;
+    font:inherit;color:var(--ink);transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);
+  }
+  .themeCard:hover{border-color:var(--grey-3)}
+  .themeCard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .themeCard.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .themeMini{display:flex;height:84px;border-radius:5px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+  .themeMini .tmSide{width:30%;display:flex;flex-direction:column;gap:5px;padding:8px 6px}
+  .themeMini .tmSide i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+  .themeMini .tmSide i:nth-child(2n){width:70%}
+  .themeMini .tmMain{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}
+  .themeMini .tmMain b{border-radius:3px;background:#fff;border:1px solid rgba(0,0,0,.07)}
+  .themeMini .tmMain b.tmToday{border:2px solid var(--tmToday)}
+  .themeName{font-weight:600;font-size:var(--fs-base);display:flex;align-items:center;gap:6px}
+  .themeName .tmTick{margin-left:auto;color:var(--ink);font-size:var(--fs-sm);font-weight:600;visibility:hidden}
+  .themeCard.on .tmTick{visibility:visible}
+  .themeDesc{font-size:var(--fs-sm);color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
@@ -1954,6 +2021,7 @@
       <div class="manageTabs" role="tablist">
         <button class="mTab on" data-tab="projects" role="tab" aria-selected="true">Projects</button>
         <button class="mTab" data-tab="techs" role="tab" aria-selected="false">Technicians</button>
+        <button class="mTab" data-tab="theme" role="tab" aria-selected="false">Theme</button>
       </div>
       <span class="manageHint">Edit any cell, then press Save to apply</span>
       <button class="manageClose" id="manageClose" title="Discard changes and close">×</button>
@@ -1992,6 +2060,22 @@
   </div>
 </div>
 
+<div id="themeOverlay" class="manageOverlay">
+  <div class="manageBox themeBox">
+    <div class="manageHead">
+      <h3>Manage</h3>
+      <div class="manageTabs" role="tablist">
+        <button class="mTab" data-tab="projects" role="tab" aria-selected="false">Projects</button>
+        <button class="mTab" data-tab="techs" role="tab" aria-selected="false">Technicians</button>
+        <button class="mTab on" data-tab="theme" role="tab" aria-selected="true">Theme</button>
+      </div>
+      <span class="manageHint">Colours for this scheduler. Your choice applies right away, on your phone too.</span>
+      <button class="manageClose" id="themeClose" title="Close">×</button>
+    </div>
+    <div class="themeGrid" id="themeGrid" role="radiogroup" aria-label="Colour theme"></div>
+  </div>
+</div>
+
 <div id="techManageOverlay" class="manageOverlay">
   <div class="manageBox techBox">
     <div class="manageHead">
@@ -1999,6 +2083,7 @@
       <div class="manageTabs" role="tablist">
         <button class="mTab" data-tab="projects" role="tab" aria-selected="false">Projects</button>
         <button class="mTab on" data-tab="techs" role="tab" aria-selected="true">Technicians</button>
+        <button class="mTab" data-tab="theme" role="tab" aria-selected="false">Theme</button>
       </div>
       <span class="manageHint">Edit any cell, then press Save to apply</span>
       <button class="manageClose" id="techManageClose" title="Discard changes and close">×</button>
@@ -2559,6 +2644,77 @@ function updateSavedStamp(){
                    ' '+h+':'+pad(d.getMinutes())+' '+ampm;
 }
 
+/* ===== colour themes =====
+   slate is the look from before themes; graphite is the default. The choice
+   is kept with the schedule (state.theme), so desktop and phone match, and in
+   localStorage so the right colours show before the schedule has loaded. */
+const THEMES = {
+  graphite:  {name:'Graphite',  desc:'Warm dark grey and white paper, teal for today. The calmest.',      side:'#262523', bg:'#f6f6f3', today:'#0f766e', sat:.62},
+  forest:    {name:'Forest',    desc:'Deep green, with amber for today and holidays. Easy on the eyes.',  side:'#173630', bg:'#f1f4f2', today:'#b45309', sat:.58},
+  blueprint: {name:'Blueprint', desc:'Ink blue like a fire-services drawing, red for today. The crispest.', side:'#142850', bg:'#f3f6fb', today:'#c8102e', sat:.68},
+  slate:     {name:'Slate',     desc:'The original look: navy sidebar and orange.',                        side:'#0f172a', bg:'#f1f5f9', today:'#cc4b17', sat:1},
+};
+const DEFAULT_THEME = 'graphite';
+function themeKey(){
+  const t = document.documentElement.getAttribute('data-theme');
+  return THEMES[t] ? t : DEFAULT_THEME;
+}
+function applyTheme(t){
+  if(!THEMES[t]) t = DEFAULT_THEME;
+  const html = document.documentElement;
+  html.setAttribute('data-theme', t);
+  html.classList.toggle('themed', t !== 'slate');
+  try{ localStorage.setItem('portal-theme', t); }catch(e){}
+}
+/* project colours: a little less saturated in the calmer themes */
+const _softCache = {};
+function themeJobColour(hex){
+  const k = THEMES[themeKey()].sat;
+  if(k >= 1) return hex;
+  const key = hex + k;
+  if(_softCache[key]) return _softCache[key];
+  let r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+  let h = 0, s = 0, l = (mx+mn)/2;
+  if(mx !== mn){
+    const d = mx-mn; s = l > .5 ? d/(2-mx-mn) : d/(mx+mn);
+    h = mx===r ? (g-b)/d + (g<b?6:0) : mx===g ? (b-r)/d + 2 : (r-g)/d + 4; h /= 6;
+  }
+  s *= k; l = Math.min(.6, Math.max(.46, l-.04));
+  const q = l < .5 ? l*(1+s) : l+s-l*s, p = 2*l-q;
+  const f = t=>{ t = (t+1)%1; return t<1/6 ? p+(q-p)*6*t : t<.5 ? q : t<2/3 ? p+(q-p)*(2/3-t)*6 : p; };
+  return _softCache[key] = '#'+[f(h+1/3), f(h), f(h-1/3)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
+}
+function renderThemePicker(){
+  const grid = document.getElementById('themeGrid');
+  const cur = themeKey();
+  grid.innerHTML = '';
+  Object.entries(THEMES).forEach(([k, t])=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'themeCard' + (k === cur ? ' on' : '');
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === cur));
+    b.innerHTML =
+      '<span class="themeMini" style="background:'+t.bg+';--tmToday:'+t.today+'">'+
+        '<span class="tmSide" style="background:'+t.side+'"><i></i><i></i><i></i><i></i></span>'+
+        '<span class="tmMain"><b></b><b class="tmToday"></b><b></b><b></b><b></b><b></b></span></span>'+
+      '<span class="themeName">'+t.name+(k === DEFAULT_THEME ? ' <span class="themeDesc">(default)</span>' : '')+'<span class="tmTick">✓ In use</span></span>'+
+      '<span class="themeDesc">'+t.desc+'</span>';
+    b.onclick = ()=>{
+      if(k === themeKey()) return;
+      applyTheme(k);
+      state.theme = k; save();
+      renderAll(); renderThemePicker();
+    };
+    grid.appendChild(b);
+  });
+}
+function openThemeManage(){ renderThemePicker(); openOverlay('themeOverlay'); }
+function closeThemeManage(){
+  const el = document.getElementById('themeOverlay');
+  el.classList.remove('in');
+  setTimeout(()=>{ if(!el.classList.contains('in')) el.classList.remove('show'); }, 360);
+}
+
 /* put a schedule (from the server, a daily copy or an old backup file) on screen */
 function setState(data){
   state = Object.assign({jobs:[], people:[], cells:{}, nextColor:0}, data || {});
@@ -2571,6 +2727,8 @@ function setState(data){
   if(!state.backlog.new) state.backlog.new = [];
   if(!state.comments) state.comments = {};
   if(typeof state.note !== 'string') state.note = '';
+  // the schedule's theme wins; one saved before themes keeps this browser's
+  if(THEMES[state.theme]) applyTheme(state.theme);
   migrateState();
   // technicians from the SSSP list carry its current spelling of their name
   state.people.forEach(p=>{
@@ -5204,6 +5362,7 @@ function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/
 /* sets --c (the colour), --ct (light tint), --cp / --cb (past tint and bar) */
 function setJobColour(el, color){
   if(!/^#[0-9a-f]{6}$/i.test(color || '')){ el.style.removeProperty('--c'); return; }
+  color = themeJobColour(color);
   el.style.setProperty('--c', color);
   el.style.setProperty('--ct', hexTint(color, .24));
   el.style.setProperty('--cp', hexTint(color, .13));
@@ -5802,27 +5961,29 @@ function saveTechManage(){
 /* One Manage button opens the lists editor on the tab used last (Projects at
    first). The two tabs are the two editors, swapped in place. */
 let manageTab = 'projects';
+const MANAGE_OVERLAY = {projects:'manageOverlay', techs:'techManageOverlay', theme:'themeOverlay'};
 function switchManage(to){
-  const from = to === 'techs' ? 'projects' : 'techs';
+  const from = manageTab;
   const dirty = from === 'projects'
     ? (manageDraft && JSON.stringify(manageDraft) !== JSON.stringify(state.jobs))
-    : (techDraft && JSON.stringify(techDraft) !== JSON.stringify(state.people));
+    : from === 'techs' ? (techDraft && JSON.stringify(techDraft) !== JSON.stringify(state.people)) : false;
   if(dirty && !confirm('Your changes to the ' + (from === 'projects' ? 'projects' : 'technicians') +
                        ' are not saved yet. Switch anyway and lose them?')) return;
-  document.getElementById(from === 'projects' ? 'manageOverlay' : 'techManageOverlay').classList.remove('in', 'show');
+  document.getElementById(MANAGE_OVERLAY[from]).classList.remove('in', 'show');
   if(from === 'projects'){ manageGen++; manageDraft = null; manageOrder = []; manageBaseIds = new Set(); }
-  else { techGen++; techDraft = null; }
+  else if(from === 'techs'){ techGen++; techDraft = null; }
   manageTab = to;
-  if(to === 'techs') openTechManage(); else openManage();
-  document.getElementById(to === 'techs' ? 'techManageOverlay' : 'manageOverlay').classList.add('in');   // no fade between tabs
+  if(to === 'techs') openTechManage(); else if(to === 'theme') openThemeManage(); else openManage();
+  document.getElementById(MANAGE_OVERLAY[to]).classList.add('in');   // no fade between tabs
 }
 document.querySelectorAll('.mTab').forEach(b=>{
   b.onclick = ()=>{ if(!b.classList.contains('on')) switchManage(b.dataset.tab); };
 });
 document.getElementById('techManageBtn').onclick = (e)=>{
   e.stopPropagation();     // don't also collapse the Technicians panel
-  if(manageTab === 'techs') openTechManage(); else openManage();
+  if(manageTab === 'techs') openTechManage(); else if(manageTab === 'theme') openThemeManage(); else openManage();
 };
+document.getElementById('themeClose').onclick = closeThemeManage;
 document.getElementById('techManageClose').onclick = closeTechManage;
 document.getElementById('techManageSave').onclick = saveTechManage;
 document.getElementById('techManageAddRow').onclick = ()=>{
