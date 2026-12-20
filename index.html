@@ -306,7 +306,22 @@
     background:transparent;border-left:none;border-radius:6px;
     padding:6px 8px;font-weight:500;color:#e2e8f0;
   }
-  #personList .personChip::before{display:none}
+  /* a small neutral dot, so a technician reads apart from a (coloured) project */
+  #personList .personChip{position:relative;padding-left:24px}
+  #personList .personChip::before{
+    content:"";display:block;position:absolute;left:10px;top:50%;margin-top:-3px;
+    width:6px;height:6px;border-radius:50%;background:var(--side-muted);
+  }
+  /* Manage: pinned to the bottom of the column */
+  .sideFoot{flex-shrink:0;padding:8px 10px;background:var(--deep);border-top:1px solid rgba(255,255,255,.08)}
+  .sideManage{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    font:600 var(--fs-base)/1 'IBM Plex Sans',sans-serif;color:#e2e8f0;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;
+    padding:8px 10px;cursor:pointer;transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
+  }
+  .sideManage:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24)}
+  .sideManage:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   /* typed something that is not in the list: add it */
   .jobAddRow{
     display:block;width:100%;text-align:left;cursor:pointer;flex-shrink:0;  /* a long list must not squash it */
@@ -1849,9 +1864,7 @@
 
   <div class="section" id="techSection">
     <div class="panelHead">
-      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians
-        <button class="manageBtn" id="techManageBtn" title="Edit the project and technician lists">Manage</button>
-      </h2>
+      <h2 class="techToggle" id="techToggle"><span class="tcaret">▾</span>Technicians</h2>
       <div class="sub techCollapsible">Drag a name onto the specific project inside a date box</div>
     </div>
     <div class="addRow techCollapsible">
@@ -1859,6 +1872,14 @@
       <button id="personAdd">Add</button>
     </div>
     <div class="itemList" id="personList"></div>
+  </div>
+
+  <!-- always at the bottom of the column, whatever is open or scrolled -->
+  <div class="sideFoot">
+    <button class="sideManage" id="techManageBtn" title="Edit the project and technician lists, or change the colours">
+      <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Manage
+    </button>
   </div>
 </aside>
 <div id="sideGrip" role="separator" aria-orientation="vertical" aria-label="Column width"
