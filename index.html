@@ -149,7 +149,7 @@
   .addRow textarea{resize:none;line-height:1.4;height:28px;overflow-y:hidden;}
 
   .jobSearch{
-    display:block;margin:6px 12px 0;
+    display:block;margin:2px 12px 8px;
     background:#fff;border:1px solid #cbd5e1;color:var(--ink);
     border-radius:5px;padding:5px 9px;font-size:var(--fs-md);font-family:inherit;
     width:calc(100% - 24px);flex-shrink:0;
@@ -263,6 +263,56 @@
     background:#2a3650;color:#f1f5f9;
     border-left:3px solid #94a3b8;
   }
+  /* ===== calm lists: a colour dot and the name, actions only on hover ===== */
+  #jobList, #personList{gap:1px;padding:2px 8px 10px}
+  #jobList .jobChip{
+    background:transparent;border-left:none;border-radius:6px;
+    padding:6px 8px 6px 24px;
+  }
+  #jobList .jobChip::before{
+    content:"";position:absolute;left:9px;top:50%;margin-top:-4px;
+    width:8px;height:8px;border-radius:50%;background:var(--c,#94a3b8);
+  }
+  #jobList .jobChip:hover, #personList .personChip:hover{
+    transform:none;box-shadow:none;filter:none;background:rgba(255,255,255,.07);
+  }
+  #jobList .chipBody{gap:1px}
+  #jobList .chipName{font-weight:500;color:#e2e8f0;-webkit-line-clamp:1;padding-right:14px}
+  #jobList .chipNumRow{border:none;padding:0;margin:0;gap:5px}
+  /* the PRO number is the link: quiet until the row is hovered */
+  #jobList .proLink{
+    font:500 var(--fs-sm)/1.3 'IBM Plex Sans',sans-serif;letter-spacing:.02em;
+    color:#64748b;background:none;border:none;padding:0;cursor:pointer;
+    border-radius:3px;transition:color var(--t-fast) var(--ease);
+  }
+  #jobList .jobChip:hover .proLink{color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
+  #jobList .proLink:hover{color:#dbeafe !important}
+  #jobList .proLink:hover::after{content:" ↗";text-decoration:none}
+  #jobList .jobChip:hover .proLink.unset{color:#fbbf24}
+  #jobList .proLink.unset:hover{color:#fde68a !important}
+  #jobList .proLink.unset:hover::after{content:" + link"}
+  #jobList .proLink:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #jobList .chipNew{font-size:0;background:none;padding:0;min-width:0;line-height:1}
+  #jobList .chipNew::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b}
+  #jobList .jobChip:not(:hover) .chipDel,
+  #personList .personChip:not(:hover) .chipDel,
+  #personList .personChip:not(:hover) .chipMail{opacity:0}
+  #personList .personChip{
+    background:transparent;border-left:none;border-radius:6px;
+    padding:6px 8px;font-weight:500;color:#e2e8f0;
+  }
+  #personList .personChip::before{display:none}
+  /* typed something that is not in the list: add it */
+  .jobAddRow{
+    display:block;width:100%;text-align:left;cursor:pointer;
+    margin:2px 0 4px;padding:7px 9px;border-radius:6px;
+    background:rgba(232,99,43,.12);border:1px dashed rgba(232,99,43,.55);
+    color:#fdba74;font:500 var(--fs-md)/1.35 'IBM Plex Sans',sans-serif;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .jobAddRow:hover, .jobAddRow:focus-visible{background:rgba(232,99,43,.22);color:#fed7aa;outline:none}
+  #projectSection .panelTip, #projectSection .panelHead .addRow, .searchDivider, #techSection .sub{display:none}
+  #techSection{background:var(--panel)}
   .personChip::before{content:"⠿";color:#64748b;font-size:var(--fs-md)}
   .chipDel{
     margin-left:auto;background:none;border:none;color:rgba(255,255,255,.55);
@@ -1711,7 +1761,7 @@
         <button id="jobAdd">Add</button>
       </div>
     </div>
-    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search projects…">
+    <input type="text" id="jobSearch" class="jobSearch" placeholder="🔍 Search or add a project…" title="Type to find a project; Enter adds it if it is not in the list (PRO number first, e.g. PRO-0012345 Site name)">
     <div class="searchDivider"></div>
     <div class="itemList" id="jobList"></div>
   </div>
@@ -3451,16 +3501,17 @@ function renderJobs(){
        that case — without the link buttons, so nothing shifts around when the
        badge expires three days later. */
     const newBadge = jobIsNew(j) ? '<span class="chipNew" title="Added in the last 3 days">N</span>' : '';
+    // the PRO number is the project's link: click it to open (or to set one)
     const numHtml = j.num
-      ? '<span class="chipNumRow">'+newBadge+'<span class="chipNum">'+esc(j.num)+'</span>'+
-        '<button type="button" class="linkBtn'+(j.link?'':' unset')+'" data-jid="'+j.id+'">'+(j.link?'LINK':'NO LINK')+'</button></span>'
+      ? '<span class="chipNumRow">'+newBadge+'<button type="button" class="proLink'+(j.link?'':' unset')+'" data-jid="'+j.id+'" title="'+
+        (j.link ? 'Open the project link' : 'No link yet: click to add one')+'">'+esc(j.num)+'</button></span>'
       : (newBadge ? '<span class="chipNumRow">'+newBadge+'</span>' : '');
     el.innerHTML = '<span class="chipBody">'+numHtml+'<span class="chipName">'+esc(j.name)+'</span></span>';
     const del = document.createElement('button');
     del.className='chipDel'; del.textContent='×'; del.title='Delete project';
     del.onclick = (e)=>{ e.stopPropagation(); if(confirm('Delete project "'+j.name+'"? It will also be removed from the calendar.')) removeJob(j.id); };
     el.appendChild(del);
-    const linkBtn = el.querySelector('.linkBtn');
+    const linkBtn = el.querySelector('.proLink');
     if(linkBtn){
       linkBtn.onclick = (e)=>{
         e.stopPropagation();
@@ -3560,8 +3611,24 @@ function applyJobSearchFilter(){
     chip.style.display = match ? '' : 'none';
     if(match) anyVisible = true;
   });
+  // typed something that is not a project yet: offer to add it
+  let addEl = box.querySelector('.jobAddRow');
+  const typed = input.value.trim();
+  const exact = q && state.jobs.some(j=> j.name.toLowerCase()===q || (j.num||'').toLowerCase()===q);
+  if(q && !exact){
+    if(!addEl){
+      addEl = document.createElement('button');
+      addEl.type = 'button'; addEl.className = 'jobAddRow';
+      addEl.onclick = addFromSearch;
+      box.prepend(addEl);
+    }
+    addEl.textContent = '+ Add "'+typed+'" as a new project';
+    addEl.title = 'Enter does this too';
+  } else if(addEl){
+    addEl.remove();
+  }
   let noteEl = box.querySelector('.searchEmptyNote');
-  if(q && !anyVisible && chips.length){
+  if(q && !anyVisible && chips.length && exact){
     if(!noteEl){
       noteEl = document.createElement('div');
       noteEl.className = 'emptyNote searchEmptyNote';
@@ -3573,6 +3640,22 @@ function applyJobSearchFilter(){
   }
 }
 document.getElementById('jobSearch').addEventListener('input', applyJobSearchFilter);
+document.getElementById('jobSearch').addEventListener('keydown', e=>{
+  if(e.key === 'Enter' && document.querySelector('#jobList .jobAddRow')){ e.preventDefault(); addFromSearch(); }
+  if(e.key === 'Escape'){ e.target.value = ''; applyJobSearchFilter(); }
+});
+/* one box for both: what was typed in the search becomes a new project
+   (addJob reads the old add box, which is kept, hidden, for that) */
+function addFromSearch(){
+  const input = document.getElementById('jobSearch');
+  const typed = input.value.trim();
+  if(!typed) return;
+  jobInput.value = typed;
+  addJob();
+  input.value = '';
+  applyJobSearchFilter();
+  input.focus();
+}
 
 /* reorder projects by dragging the ☰ handle up/down within the list */
 let reorder = null;
@@ -3867,7 +3950,7 @@ let dragMoved = false;   // true briefly after a real drag, so the click that
 
 function attachDrag(el, item){
   el.addEventListener('pointerdown', e=>{
-    if(e.target.classList.contains('chipDel') || e.target.classList.contains('x') || e.target.classList.contains('chipMail') || e.target.classList.contains('reorderHandle') || e.target.classList.contains('linkBtn') || e.target.classList.contains('folderBtn') || e.target.classList.contains('zoneDel')) return;
+    if(e.target.classList.contains('chipDel') || e.target.classList.contains('x') || e.target.classList.contains('chipMail') || e.target.classList.contains('reorderHandle') || e.target.classList.contains('linkBtn') || e.target.classList.contains('proLink') || e.target.classList.contains('folderBtn') || e.target.classList.contains('zoneDel')) return;
     if(e.button !== undefined && e.button !== 0) return;
     e.preventDefault();
     drag = {item, mode:'single', started:false, painted:new Set(), hoverEl:null, srcEl:el, sx:e.clientX, sy:e.clientY};
