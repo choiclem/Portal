@@ -304,7 +304,7 @@
   #personList .personChip::before{display:none}
   /* typed something that is not in the list: add it */
   .jobAddRow{
-    display:block;width:100%;text-align:left;cursor:pointer;
+    display:block;width:100%;text-align:left;cursor:pointer;flex-shrink:0;  /* a long list must not squash it */
     margin:2px 0 4px;padding:7px 9px;border-radius:6px;
     background:rgba(232,99,43,.12);border:1px dashed rgba(232,99,43,.55);
     color:#fdba74;font:500 var(--fs-md)/1.35 'IBM Plex Sans',sans-serif;
