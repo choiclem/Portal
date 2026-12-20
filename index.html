@@ -1513,6 +1513,19 @@
     padding:12px 20px;border-top:1px solid var(--line);flex-shrink:0;
   }
   .manageCount{font-size:var(--fs-sm);color:var(--muted);margin:0 auto}
+  /* Paste list: many projects at once, from Excel, BC or an email */
+  .pastePanel{display:none;padding:12px 20px;border-top:1px solid var(--line);background:#f8fafc;flex-shrink:0}
+  .pastePanel.open{display:block}
+  .pastePanel .ppHead{font-size:var(--fs-md);font-weight:700;color:var(--ink);margin-bottom:2px}
+  .pastePanel .ppTip{font-size:var(--fs-sm);color:var(--muted);margin-bottom:8px}
+  .pastePanel textarea{
+    width:100%;box-sizing:border-box;min-height:120px;max-height:40vh;resize:vertical;
+    border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;
+    font:var(--fs-md)/1.45 'IBM Plex Sans',sans-serif;color:var(--ink);background:#fff;
+  }
+  .pastePanel textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .pastePanel .ppRow{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .pastePanel .ppPreview{font-size:var(--fs-sm);color:var(--grey-2);margin-right:auto}
   .manageEmpty{text-align:center;color:var(--grey-3);font-size:var(--fs-md);padding:20px}
   .manageCount.bad{color:#c0392b;font-weight:700}
   .techPick{padding:12px 20px;border-bottom:1px solid var(--line);flex-shrink:0}
@@ -1964,8 +1977,19 @@
         <tbody id="manageBody"></tbody>
       </table>
     </div>
+    <div class="pastePanel" id="pastePanel">
+      <div class="ppHead">Paste a list of projects</div>
+      <div class="ppTip">One project per line, PRO number first, e.g. <b>PRO-0012345 21 Queen Street - Level 4</b>. Copy straight from Excel or BC works too. They go into the table below; press Save to keep them.</div>
+      <textarea id="pasteText" spellcheck="false" placeholder="PRO-0012345  21 Queen Street - Level 4 Fitout&#10;PRO-0012346  40 Example Road - Sprinklers&#10;…"></textarea>
+      <div class="ppRow">
+        <span class="ppPreview" id="pastePreview"></span>
+        <button class="saveBtn ghostBtn" id="pasteCancel">Cancel</button>
+        <button class="saveBtn" id="pasteAdd" disabled>Add to table</button>
+      </div>
+    </div>
     <div class="manageFoot">
       <button class="saveBtn ghostBtn" id="manageAddRow">+ Add row</button>
+      <button class="saveBtn ghostBtn" id="managePaste" title="Add many projects at once by pasting a list">Paste list</button>
       <span class="manageCount" id="manageCount"></span>
       <button class="saveBtn" id="manageSave">Save</button>
     </div>
@@ -5437,6 +5461,7 @@ function renderManage(){
 
 function openManage(){
   manageGen++;                       // cancel any pending close tidy-up
+  closePastePanel();
   // deep copy so note / WOP / anything not shown here survives untouched
   manageDraft = state.jobs.map(j=>({...j}));
   // remember what the list looked like on opening, so Save can tell the edits
@@ -5576,6 +5601,70 @@ document.getElementById('manageAddRow').onclick = ()=>{
     if(nameInput){ nameInput.focus(); }
     last.scrollIntoView({block:'nearest'});
   }
+};
+
+/* ----- Paste list: many projects into the Manage table at once ----- */
+function pasteEntries(){
+  const raw = document.getElementById('pasteText').value.replace(/\t/g, ' ');
+  const haveNum  = new Set((manageDraft||[]).filter(j=>(j.num||'').trim()).map(j=>j.num.trim().toLowerCase()));
+  const haveName = new Set((manageDraft||[]).map(j=>(j.name||'').trim().toLowerCase()).filter(Boolean));
+  const fresh = [], dups = [];
+  splitProjectEntries(raw).forEach(entry=>{
+    const { num, name } = parseProjectLine(entry);
+    const finalName = name || num;
+    if(!finalName) return;
+    const nk = num.toLowerCase(), mk = finalName.toLowerCase();
+    if((nk && haveNum.has(nk)) || haveName.has(mk)){ dups.push(num || finalName); return; }
+    fresh.push({num, name:finalName});
+    if(nk) haveNum.add(nk);
+    haveName.add(mk);
+  });
+  return { fresh, dups };
+}
+function updatePastePreview(){
+  const { fresh, dups } = pasteEntries();
+  const el = document.getElementById('pastePreview');
+  el.textContent = !fresh.length && !dups.length ? '' :
+    fresh.length+' new project'+(fresh.length===1?'':'s')+(dups.length ? ' · '+dups.length+' already in the list (skipped)' : '');
+  const btn = document.getElementById('pasteAdd');
+  btn.disabled = !fresh.length;
+  btn.textContent = fresh.length ? 'Add '+fresh.length+' to table' : 'Add to table';
+}
+function closePastePanel(){
+  document.getElementById('pastePanel').classList.remove('open');
+  document.getElementById('pasteText').value = '';
+  updatePastePreview();
+}
+document.getElementById('managePaste').onclick = ()=>{
+  if(!manageDraft) return;
+  const p = document.getElementById('pastePanel');
+  if(p.classList.contains('open')) return closePastePanel();
+  p.classList.add('open');
+  updatePastePreview();
+  document.getElementById('pasteText').focus();
+};
+document.getElementById('pasteText').addEventListener('input', updatePastePreview);
+document.getElementById('pasteCancel').onclick = closePastePanel;
+document.getElementById('pasteAdd').onclick = ()=>{
+  if(!manageDraft) return;
+  const { fresh } = pasteEntries();
+  if(!fresh.length) return;
+  const used = new Set(manageDraft.map(j=>j.color));
+  fresh.forEach(({num, name})=>{
+    // spread the colours: unused ones first, as in the sidebar
+    const free = JOB_COLORS.filter(c=>!used.has(c));
+    const pool = free.length ? free : JOB_COLORS;
+    const color = pool[Math.floor(Math.random()*pool.length)];
+    used.add(color);
+    const row = {id:uid(), name, num, color, created: Date.now()};
+    manageDraft.push(row);
+    manageOrder.push(row.id);      // land at the bottom, where they can be seen
+  });
+  closePastePanel();
+  renderManage();
+  const rows = document.querySelectorAll('#manageBody tr');
+  if(rows.length) rows[rows.length-1].scrollIntoView({block:'nearest'});
+  toast(fresh.length+' added to the table: press Save to keep them');
 };
 
 /* ===== Manage technicians: same draft-then-Save editor, name + email =====
