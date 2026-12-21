@@ -546,7 +546,8 @@
   }
   /* the first two columns would overflow the left edge — grow rightward instead */
   .cell.overflowing:nth-child(7n+1).expanded .cellInner,
-  .cell.overflowing:nth-child(7n+2).expanded .cellInner{
+  .cell.overflowing:nth-child(7n+2).expanded .cellInner,
+  .cell.overflowing.expanded.growRight .cellInner{
     left:0;right:auto;
   }
   /* while a project/technician is being dragged across the calendar, keep the
@@ -5219,9 +5220,17 @@ function scheduleOverflowCheck(){
 const EXPAND_DELAY = 500;   // ms the pointer must stay inside the date box
 let expandT = null, expandedCell = null, pendingCell = null;
 
+/* An open box grows to the left by default. When that would run past the
+   calendar's left edge (under the sidebar), grow it to the right instead. */
+function fitExpanded(cell){
+  const grid = document.getElementById('calGrid'), inner = cell.querySelector('.cellInner');
+  if(!grid || !inner) return;
+  const g = grid.getBoundingClientRect();
+  if(inner.getBoundingClientRect().left < g.left - 1) cell.classList.add('growRight');
+}
 function collapseExpanded(){
   clearTimeout(expandT); expandT = null; pendingCell = null;
-  if(expandedCell){ expandedCell.classList.remove('expanded'); expandedCell = null; }
+  if(expandedCell){ expandedCell.classList.remove('expanded','growRight'); expandedCell = null; }
 }
 
 (function(){
@@ -5240,6 +5249,7 @@ function collapseExpanded(){
       if(drag) return;
       cell.classList.add('expanded');
       expandedCell = cell;
+      fitExpanded(cell);
     }, EXPAND_DELAY);
   });
   grid.addEventListener('pointerleave', collapseExpanded);
