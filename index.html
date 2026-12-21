@@ -425,7 +425,7 @@
   .exporting .cell .jobGroup{flex-direction:column !important}
   .exporting .cutOff{visibility:visible !important}
   .exporting .moreTag{display:none !important}
-  .exporting .iniText,.exporting .jobNum,.exporting .techLine{display:none !important}
+  .exporting .iniText,.exporting .techLine{display:none !important}
   .emptyNote{font-size:var(--fs-md);color:var(--muted);padding:8px 4px;line-height:1.5}
 
   /* ghost that follows the pointer */
@@ -533,15 +533,12 @@
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='8' cy='5.5' r='2.8'/%3E%3Cpath d='M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3'/%3E%3C/svg%3E") center/13px no-repeat}
   .cell:not(.expanded):not(.roomy) .jobTag .iniText{display:inline-flex}
   .cell:not(.expanded):not(.roomy) .jobTag:hover .iniText{display:none}   /* room for the × */
-  .cell .jobNum{display:none}
-  /* One project: the whole story. Name over two lines, its PRO number, and
-     every technician by name. */
+  /* One project: the whole story. Name over two lines and every technician
+     by name (the PRO number stays in the sidebar and the notes). */
   .cell.roomy:not(.expanded) .jobTag{align-items:flex-start;padding-top:4px;padding-bottom:4px}
   .cell.roomy:not(.expanded) .jobTag::before{margin-top:5px}
   .cell.roomy:not(.expanded) .jobTag .jobName{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
-  .cell.roomy:not(.expanded) .jobNum{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--grey-2);padding:0 8px 2px 19px;margin-top:-1px}
   .cell.roomy:not(.expanded) .jobGroup .personTag{display:flex}   /* beats the full-box rule below */
-  .cell.roomy.tight:not(.expanded) .jobNum{display:none}
   /* Day / Night in detail: halves only as tall as their content, an empty
      half keeps room to drop onto; technicians as first names on one line */
   .cell.splitRoomy:not(.expanded) .zone{flex:0 0 auto;min-height:0;padding:2px 6px 3px;gap:2px}
@@ -5415,7 +5412,6 @@ function buildZone(key, zoneName, label){
       tag.appendChild(x);
       attachSweep(tag, {t:'job', id:j.id, label:j.name, color:j.color}, z);
       group.appendChild(tag);
-      if(j.num){ const no = document.createElement('div'); no.className='jobNum'; no.textContent=j.num; group.appendChild(no); }
       if(ini.length){
         // first names on one line, for a Day / Night day shown in detail
         const tl = document.createElement('div'); tl.className='techLine';
