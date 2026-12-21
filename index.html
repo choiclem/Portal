@@ -577,17 +577,17 @@
      hovering expands to the full detail as usual */
   .initialsRow{
     display:none;
-    flex-wrap:wrap;gap:4px;padding:2px 2px 1px;
+    flex-wrap:wrap;gap:3px;padding:1px 2px 1px;
   }
   .initCircle{
-    width:19px;height:19px;border-radius:50%;
-    background:var(--avatar);color:#fff;
-    font-size:var(--fs-xs);font-weight:700;letter-spacing:0;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--gt,var(--avatar));color:var(--grey-1);
+    font-size:var(--fs-xs);font-weight:600;letter-spacing:0;
     display:inline-flex;align-items:center;justify-content:center;
     flex-shrink:0;
     transition:transform var(--t-med) var(--ease-pop),background var(--t-fast) var(--ease);
   }
-  .initCircle:hover{transform:scale(1.28);background:var(--avatar-hi)}
+  .initCircle:hover{transform:translateY(-1px);box-shadow:0 0 0 1px var(--c,var(--grey-3))}
   .cell.overflowing:not(.expanded) .personTag{display:none}
   .cell.overflowing:not(.expanded) .initialsRow{display:flex}
   .cell.overflowing:not(.expanded) .jobTag .x{display:none}
@@ -601,10 +601,10 @@
   }
   .cell.overflowing:not(.expanded) .zone+.zone{border-top:none;margin-top:1px}
   .cell.overflowing:not(.expanded) .zoneTag{line-height:1;margin-bottom:0}
-  .cell.overflowing:not(.expanded) .zoneTag span{padding:1px 5px}
+  .cell.overflowing:not(.expanded) .zoneTag span{padding:1px 8px}
   .cell.overflowing:not(.expanded) .initialsRow{padding:1px 2px 0}
   .cell.other{border:1px solid #dde4ec;border-radius:5px;opacity:.55}
-  .cell.today .cellInner{outline:2px solid var(--accent);outline-offset:-2px}
+  .cell.today .cellInner{border-color:var(--today)}
 
   /* past dates — muted so focus stays on upcoming schedule */
   .cell.past .cellInner{background:#eef2f6 !important}
@@ -618,29 +618,32 @@
     display:flex;align-items:center;gap:4px;
     padding:4px 6px 2px;
   }
-  .dayNum{font-size:var(--fs-md);font-weight:700;color:var(--grey-1)}
+  .dayNum{font-size:13px;font-weight:600;color:var(--grey-1);line-height:22px}
+  /* today: the date in a filled circle, not an outline round the whole box */
+  .cell.today .dayNum, html.themed .cell.today .dayNum{
+    background:var(--today);color:#fff !important;border-radius:999px;
+    min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;
+  }
   .shiftBadge{
     font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;color:var(--grey-2);
-    background:#edf1f6;border-radius:5px;padding:0 5px;
+    background:var(--person,#edf1f6);border-radius:999px;padding:0 8px;
   }
   .sun .dayNum,.sat .dayNum{color:#64748b}
   /* weekend boxes: a soft warm grey, the date number in orange (a project drop recolours the box) */
   .sun .cellInner,.sat .cellInner{background:#f8fafc;border-color:#e2e8f0}
   /* public holidays read as days off: a green tint, distinct from the weekend
      orange, and the name on the box so nobody has to look it up */
-  .cell.holiday .cellInner{background:#eff7f0;border-color:#cbe3d0}
-  .cell.holiday .dayNum{color:#2c7a43}
+  .cell.holiday .dayNum{color:var(--hol-ink,#2c7a43)}
   /* the DAY/NIGHT button is lifted out of the row so the holiday name gets the
      width it needs; it only shows on hover, and the name steps aside then */
   .cellTop{position:relative}
   .cellTop .splitBtn{position:absolute;right:6px;top:3px;margin-left:0}
   .holBadge{
     font-family:'IBM Plex Sans',sans-serif;font-size:var(--fs-xs);font-weight:600;color:#1f6336;background:#c6e6cd;
-    border-radius:5px;padding:0 5px;line-height:1.5;
+    border-radius:999px;padding:0 8px;line-height:1.6;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
   }
   .cell:hover .holBadge{max-width:calc(100% - 86px)}
-  .cell.past.holiday .cellInner{background:#eef2f6;border-color:#d5dde7}
   .cell.past .holBadge{background:#e2e8f0;color:#8391a5}
   .splitBtn{
     margin-left:auto;border:1px solid var(--line);background:#fff;
@@ -688,13 +691,13 @@
   .zoneDel:hover{background:var(--bad);color:#fff;transform:scale(1.2)}
   body.dragActive .zoneDel{opacity:0}
   .zoneTag span{
-    background:#dde4ec;border-radius:5px;padding:2px 5px;display:inline-block;
+    background:var(--person,#edf1f6);color:var(--grey-2);border-radius:999px;padding:1px 8px;display:inline-block;
   }
   .zone.paint{box-shadow:inset 0 0 0 2px var(--accent);background:rgba(232,99,43,.10)}
   .zone.dropBad{box-shadow:inset 0 0 0 2px var(--bad);background:rgba(210,60,46,.08)}
 
   .jobGroup{
-    flex:1 1 0;min-width:0;          /* groups share the row equally, side by side */
+    flex:1 1 100%;min-width:0;       /* one project per line: names get the full width */
     display:flex;flex-direction:column;gap:2px;
     border-radius:5px;
     transition:background var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease);
@@ -707,9 +710,9 @@
 
   /* a light tint of the project's colour, the colour itself as a bar, dark text */
   .jobTag{
-    font-size:var(--fs-sm);font-weight:700;color:var(--ink);
-    background:var(--ct,#edf1f6);border-left:4px solid var(--c,#94a3b8);
-    border-radius:5px;padding:2px 6px 2px 5px;
+    font-size:var(--fs-sm);font-weight:600;color:var(--ink);
+    background:var(--ct,#edf1f6);border-left:none;
+    border-radius:6px;padding:3px 6px 3px 8px;
     display:flex;align-items:center;gap:4px;
     line-height:1.3;cursor:grab;touch-action:none;
     /* no movement on hover — the tag holds still so the × stays easy to hit */
@@ -717,10 +720,14 @@
     transition:box-shadow var(--t-fast) var(--ease),
                filter var(--t-fast) var(--ease);
   }
+  /* the project's colour as a dot at the start of the pill */
+  .cell .jobTag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#94a3b8);flex-shrink:0}
+  /* × only when the pointer is on that pill or name */
+  .cell .jobTag .x, .cell .personTag .x{opacity:0}
+  .cell .jobTag:hover .x, .cell .personTag:hover .x, .cell .jobTag .x:focus-visible, .cell .personTag .x:focus-visible{opacity:.7}
   /* highlight in place: a bright inner ring plus a lift in brightness */
   .jobTag:hover{
     box-shadow:inset 0 0 0 1px var(--c,#94a3b8);
-    filter:brightness(.97);
   }
   .jobTag:active{cursor:grabbing;filter:brightness(.92);transition-duration:var(--t-fast)}
   .jobTag .x,.personTag .x{
@@ -1810,11 +1817,14 @@
   html.themed .cell.past .dayNum{color:var(--muted) !important}
   html.themed .sun .cellInner, html.themed .sat .cellInner{background:var(--wk);border-color:var(--line)}
   html.themed .sun .dayNum, html.themed .sat .dayNum{color:var(--muted)}
-  html.themed .cell.holiday .cellInner{background:var(--hol);border-color:var(--hol-line)}
   html.themed .cell.holiday .dayNum{color:var(--hol-ink)}
-  html.themed .cell.today .cellInner{outline-color:var(--today)}
-  html.themed .cell.today .dayNum{color:var(--today)}
+  html.themed .cell.today .cellInner{border-color:var(--today)}
   html.themed .personTag{background:var(--person);color:var(--grey-1)}
+  /* technician names in a date box: a dot in the same tint as their initials, no box */
+  .cell .personTag, html.themed .cell .personTag{background:transparent;padding:1px 6px 1px 18px;font-weight:500}
+  .cell .personTag:hover{background:var(--person,#edf1f6)}
+  .cell .personTag::before, .cell.past .personTag::before{left:6px;top:50%;bottom:auto;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gt,var(--pcolor,#8391a5)) !important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .cell.past .personTag, html.themed .cell.past .personTag{background:transparent !important}
   html.themed .cell.other{border-color:var(--line)}
 
   /* Manage → Theme */
@@ -4937,14 +4947,14 @@ function buildOtherCell(key, d, dow, isPast){
   const num = document.createElement('span'); num.className='dayNum'; num.textContent = d;
   top.appendChild(num);
   if(cellData && cellData.split){
-    const dayBadge = document.createElement('span'); dayBadge.className='shiftBadge'; dayBadge.textContent='DAY';
+    const dayBadge = document.createElement('span'); dayBadge.className='shiftBadge'; dayBadge.textContent='Day';
     top.appendChild(dayBadge);
   }
   inner.appendChild(top);
   const zonesBox = document.createElement('div'); zonesBox.className='zones';
   if(cellData && cellData.split){
     zonesBox.appendChild(buildZone(key,'day',null));
-    zonesBox.appendChild(buildZone(key,'night','NIGHT'));
+    zonesBox.appendChild(buildZone(key,'night','Night'));
   } else {
     zonesBox.appendChild(buildZone(key,'all',null));
   }
@@ -5000,12 +5010,12 @@ function renderCal(){
       top.appendChild(hb);
     }
     if(cellData && cellData.split){
-      const dayBadge = document.createElement('span'); dayBadge.className='shiftBadge'; dayBadge.textContent='DAY';
+      const dayBadge = document.createElement('span'); dayBadge.className='shiftBadge'; dayBadge.textContent='Day';
       top.appendChild(dayBadge);
     }
     const sp = document.createElement('button');
     sp.className='splitBtn';
-    sp.textContent = (cellData && cellData.split) ? 'DEL' : 'DAY / NIGHT';
+    sp.textContent = (cellData && cellData.split) ? 'Clear' : 'Day / Night';
     sp.title = (cellData && cellData.split) ? 'Clear this date and merge back into one empty box' : 'Split into Day & Night';
     sp.onclick = ()=> toggleSplit(key);
     top.appendChild(sp);
@@ -5014,7 +5024,7 @@ function renderCal(){
     const zonesBox = document.createElement('div'); zonesBox.className='zones';
     if(cellData && cellData.split){
       zonesBox.appendChild(buildZone(key,'day',null));
-      zonesBox.appendChild(buildZone(key,'night','NIGHT'));
+      zonesBox.appendChild(buildZone(key,'night','Night'));
     } else {
       zonesBox.appendChild(buildZone(key,'all',null));
     }
@@ -5271,6 +5281,7 @@ function buildZone(key, zoneName, label){
       const j = state.jobs.find(x=>x.id===a.jobId); if(!j) return;
       const group = document.createElement('div');
       group.className='jobGroup' + (zd.assigns.length===1 ? ' solo' : '');
+      if(/^#[0-9a-f]{6}$/i.test(j.color||'')) group.style.setProperty('--gt', hexTint(themeJobColour(j.color), .45));
       group.dataset.key=key; group.dataset.zone=zoneName; group.dataset.job=j.id;
 
       const tag = document.createElement('div');
