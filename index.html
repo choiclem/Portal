@@ -526,8 +526,12 @@
      text at the end of the pill. Full names show when the box opens on hover. */
   .cell:not(.expanded) .personTag{display:none}
   .cell:not(.expanded) .jobGroup > .initialsRow{display:none !important}
-  .cell .jobTag .iniText{display:none;margin-left:auto;flex-shrink:0;padding-left:5px;font-size:var(--fs-xs);font-weight:600;color:var(--grey-2);white-space:nowrap}
-  .cell:not(.expanded):not(.roomy) .jobTag .iniText{display:inline}
+  .cell .jobTag .iniText{display:none;margin-left:auto;flex-shrink:0;padding-left:5px;font-size:var(--fs-xs);font-weight:600;color:var(--grey-2);white-space:nowrap;align-items:center;gap:3px}
+  /* a small person outline before the head count */
+  .cell .jobTag .iniText::before{content:"";width:13px;height:13px;flex-shrink:0;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='8' cy='5.5' r='2.8'/%3E%3Cpath d='M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3'/%3E%3C/svg%3E") center/13px no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='8' cy='5.5' r='2.8'/%3E%3Cpath d='M2.8 14c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3'/%3E%3C/svg%3E") center/13px no-repeat}
+  .cell:not(.expanded):not(.roomy) .jobTag .iniText{display:inline-flex}
   .cell:not(.expanded):not(.roomy) .jobTag:hover .iniText{display:none}   /* room for the × */
   .cell .jobNum{display:none}
   /* One project: the whole story. Name over two lines, its PRO number, and
@@ -5398,11 +5402,11 @@ function buildZone(key, zoneName, label){
       }
       const nm = document.createElement('span'); nm.className='jobName'; nm.textContent=j.name; nm.style.cursor='pointer';
       tag.appendChild(nm);
-      // the technicians' initials as text, for a busy day's one-line summary
+      // how many technicians, for a busy day's one-line summary (names on hover)
       const ini = a.people.map(pid => state.people.find(x=>x.id===pid)).filter(Boolean);
       if(ini.length){
         const it = document.createElement('span'); it.className='iniText';
-        it.textContent = ini.map(p => initialsOf(p.name)).join(' ');
+        it.textContent = String(ini.length);
         it.title = ini.map(p => p.name).join(', ');
         tag.appendChild(it);
       }
