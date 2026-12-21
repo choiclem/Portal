@@ -425,7 +425,7 @@
   .exporting .cell .jobGroup{flex-direction:column !important}
   .exporting .cutOff{visibility:visible !important}
   .exporting .moreTag{display:none !important}
-  .exporting .iniText,.exporting .jobNum{display:none !important}
+  .exporting .iniText,.exporting .jobNum,.exporting .techLine{display:none !important}
   .emptyNote{font-size:var(--fs-md);color:var(--muted);padding:8px 4px;line-height:1.5}
 
   /* ghost that follows the pointer */
@@ -538,6 +538,17 @@
   .cell.roomy:not(.expanded) .jobNum{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--grey-2);padding:0 8px 2px 19px;margin-top:-1px}
   .cell.roomy:not(.expanded) .jobGroup .personTag{display:flex}   /* beats the full-box rule below */
   .cell.roomy.tight:not(.expanded) .jobNum{display:none}
+  /* Day / Night in detail: halves only as tall as their content, an empty
+     half keeps room to drop onto; technicians as first names on one line */
+  .cell.splitRoomy:not(.expanded) .zone{flex:0 0 auto;min-height:0;padding:2px 6px 3px;gap:2px}
+  .cell.splitRoomy:not(.expanded) .zone:not(:has(.jobGroup)){flex:1 1 auto;min-height:22px}
+  .cell.splitRoomy:not(.expanded) .zone+.zone{border-top:1px dashed var(--line);margin-top:0}
+  .cell.splitRoomy:not(.expanded) .jobGroup{gap:1px}
+  .cell.roomy.splitRoomy:not(.expanded) .jobTag{padding-top:3px;padding-bottom:3px}
+  .cell.roomy.splitRoomy:not(.expanded) .jobTag::before{margin-top:4px}
+  .cell.roomy.splitRoomy:not(.expanded) .jobGroup .personTag{display:none}
+  .cell .techLine{display:none}
+  .cell.splitRoomy:not(.expanded) .techLine{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--grey-2);padding:0 6px 0 19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cell.roomy.tight:not(.expanded) .jobTag .jobName{-webkit-line-clamp:1}
   /* projects that don't fit a full box are hidden whole, never as a sliver */
   .cell:not(.expanded) .cutOff{visibility:hidden}
@@ -5207,16 +5218,25 @@ function checkOverflow(){
    when there is more to see (technician names, a cut-off project). */
 function measureCell(cell){
   const inner = cell.querySelector('.cellInner');
-  if(!inner){ cell.classList.remove('overflowing','roomy','tight'); return; }
+  if(!inner){ cell.classList.remove('overflowing','roomy','tight','splitRoomy'); return; }
   if(cell.classList.contains('expanded')) return;
   const fits = () => inner.scrollHeight <= inner.clientHeight + 1;
   cell.classList.remove('overflowing','tight');
-  // a Day / Night box keeps the summary: its two halves have no room to spare
+  cell.classList.remove('splitRoomy');
   const split = !!inner.querySelector('.zone[data-zone="night"]');
-  cell.classList.toggle('roomy', !split && inner.querySelectorAll('.jobGroup').length === 1);
-  // too tall in full: first drop the PRO number and keep the name to one line
-  if(cell.classList.contains('roomy') && !fits()) cell.classList.add('tight');
-  if(cell.classList.contains('roomy') && !fits()) cell.classList.remove('roomy','tight');
+  if(split){
+    // Day / Night: in detail when each half holds at most one project. The
+    // halves are small, so no PRO number and first names on one line.
+    const zones = [...inner.querySelectorAll('.zone')];
+    const one = zones.every(z => z.querySelectorAll('.jobGroup').length <= 1) && inner.querySelector('.jobGroup');
+    if(one) cell.classList.add('roomy','tight','splitRoomy');
+    if(one && !fits()) cell.classList.remove('roomy','tight','splitRoomy');
+  } else {
+    cell.classList.toggle('roomy', inner.querySelectorAll('.jobGroup').length === 1);
+    // too tall in full: first drop the PRO number and keep the name to one line
+    if(cell.classList.contains('roomy') && !fits()) cell.classList.add('tight');
+    if(cell.classList.contains('roomy') && !fits()) cell.classList.remove('roomy','tight');
+  }
   const moreToSee = cell.classList.contains('tight') || (!cell.classList.contains('roomy') && inner.querySelector('.personTag'));
   cell.classList.toggle('overflowing', !fits() || !!moreToSee);
   markHiddenProjects(cell, inner);
@@ -5392,6 +5412,13 @@ function buildZone(key, zoneName, label){
       attachSweep(tag, {t:'job', id:j.id, label:j.name, color:j.color}, z);
       group.appendChild(tag);
       if(j.num){ const no = document.createElement('div'); no.className='jobNum'; no.textContent=j.num; group.appendChild(no); }
+      if(ini.length){
+        // first names on one line, for a Day / Night day shown in detail
+        const tl = document.createElement('div'); tl.className='techLine';
+        tl.textContent = ini.map(p => String(p.name).trim().split(/\s+/)[0]).join(', ');
+        tl.title = ini.map(p => p.name).join(', ');
+        group.appendChild(tl);
+      }
 
       // compact mode: row of initial circles shown below the project tag
       if(a.people.length){
