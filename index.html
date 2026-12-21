@@ -518,6 +518,15 @@
   /* hover: only cells whose content overflows expand, and they grow as much
      as the content needs. Default is to grow LEFTWARD (right edge stays put). */
   .cell.overflowing.expanded{z-index:200}
+  /* "+N more": projects that don't fit in a full box */
+  .moreTag{
+    position:absolute;left:1px;right:1px;bottom:1px;height:18px;z-index:3;
+    display:flex;align-items:center;padding:0 9px;
+    font-size:var(--fs-xs);font-weight:600;color:var(--grey-1);
+    background:var(--cell);border-top:1px solid var(--line);border-radius:0 0 4px 4px;
+    pointer-events:none;
+  }
+  .cell.expanded .moreTag{display:none}
   .cell.overflowing.expanded .cellInner{
     bottom:auto;left:auto;right:0;
     height:auto;min-height:100%;
@@ -5174,7 +5183,27 @@ function checkOverflow(){
     // count fallback: enough tags that the fixed box likely can't show them all
     const tagCount = inner.querySelectorAll('.jobTag, .personTag').length;
     cell.classList.toggle('overflowing', pxOverflow || tagCount > 2);
+    markHiddenProjects(cell, inner);
   });
+}
+/* A full box can hide whole projects below its bottom edge. Count the
+   projects that don't fit and say so on the box: "+1 more". Hovering opens
+   the box as before, and the line goes away while it is open. */
+const MORE_H = 18;   // height the "+N more" line takes at the bottom of the box
+function markHiddenProjects(cell, inner){
+  inner.querySelector('.moreTag')?.remove();
+  if(!cell.classList.contains('overflowing') || cell.classList.contains('expanded')) return;
+  const box = inner.getBoundingClientRect();
+  const tags = [...inner.querySelectorAll('.jobTag')];
+  const cut = limit => tags.filter(t => t.getBoundingClientRect().bottom > limit + 0.5).length;
+  if(!cut(box.bottom - 1) && inner.scrollHeight <= inner.clientHeight + 1) return;
+  const n = cut(box.bottom - 1 - MORE_H);
+  if(!n) return;
+  const m = document.createElement('div');
+  m.className = 'moreTag';
+  m.textContent = '+' + n + ' more';
+  m.title = n === 1 ? 'One more project on this date: hover to see it' : n + ' more projects on this date: hover to see them';
+  inner.appendChild(m);
 }
 let overflowT=null;
 function scheduleOverflowCheck(){
