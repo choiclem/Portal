@@ -422,6 +422,9 @@
   .exporting .splitBtn,.exporting .x,.exporting .zoneDel{display:none !important}
   .exporting .personTag{display:flex !important}
   .exporting .initialsRow{display:none !important}
+  .exporting .cell .jobGroup{flex-direction:column !important}
+  .exporting .cutOff{visibility:visible !important}
+  .exporting .moreTag{display:none !important}
   .emptyNote{font-size:var(--fs-md);color:var(--muted);padding:8px 4px;line-height:1.5}
 
   /* ghost that follows the pointer */
@@ -517,6 +520,15 @@
   }
   /* hover: only cells whose content overflows expand, and they grow as much
      as the content needs. Default is to grow LEFTWARD (right edge stays put). */
+  /* one line per project: the pill, then the technicians' initials beside it.
+     Full names show when the box opens on hover (and in the PDF). */
+  .cell:not(.expanded) .jobGroup{flex-direction:row;align-items:center;gap:4px}
+  .cell:not(.expanded) .jobGroup .jobTag{flex:1 1 auto;min-width:0}
+  .cell:not(.expanded) .personTag{display:none}
+  .cell:not(.expanded) .initialsRow{display:flex;flex-wrap:nowrap;flex-shrink:0;gap:2px;padding:0}
+  .cell.overflowing:not(.expanded) .initialsRow{padding:0}
+  /* projects that don't fit a full box are hidden whole, never as a sliver */
+  .cell:not(.expanded) .cutOff{visibility:hidden}
   .cell.overflowing.expanded{z-index:200}
   /* "+N more": projects that don't fit in a full box */
   .moreTag{
@@ -5193,13 +5205,22 @@ function checkOverflow(){
 const MORE_H = 18;   // height the "+N more" line takes at the bottom of the box
 function markHiddenProjects(cell, inner){
   inner.querySelector('.moreTag')?.remove();
+  inner.querySelectorAll('.cutOff').forEach(e => e.classList.remove('cutOff'));
   if(!cell.classList.contains('overflowing') || cell.classList.contains('expanded')) return;
   const box = inner.getBoundingClientRect();
-  const tags = [...inner.querySelectorAll('.jobTag')];
-  const cut = limit => tags.filter(t => t.getBoundingClientRect().bottom > limit + 0.5).length;
-  if(!cut(box.bottom - 1) && inner.scrollHeight <= inner.clientHeight + 1) return;
-  const n = cut(box.bottom - 1 - MORE_H);
+  const groups = [...inner.querySelectorAll('.jobGroup')];
+  const past = limit => groups.filter(g => g.getBoundingClientRect().bottom > limit + 0.5);
+  if(!past(box.bottom - 1).length && inner.scrollHeight <= inner.clientHeight + 1) return;
+  const hidden = past(box.bottom - 1 - MORE_H);
+  const n = hidden.length;
   if(!n) return;
+  hidden.forEach(g => g.classList.add('cutOff'));
+  // a Day / Night label with all its projects hidden goes too
+  inner.querySelectorAll('.zone').forEach(z => {
+    const gs = [...z.querySelectorAll('.jobGroup')];
+    const tag = z.querySelector('.zoneTag');
+    if(tag && gs.length && gs.every(g => g.classList.contains('cutOff'))) tag.classList.add('cutOff');
+  });
   const m = document.createElement('div');
   m.className = 'moreTag';
   m.textContent = '+' + n + ' more';
